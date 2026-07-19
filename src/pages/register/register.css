@@ -1,0 +1,31 @@
+body {
+  font-family: "Lato", sans-serif;
+  background-image: url(/src/assets/img-foto-login-reg/bg-register.jpg);
+  color: #333333;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  line-height: 1.6;
+  width: 100%;
+  height: 100vh;
+  background-position: top center;
+}
+
+.form-login {
+    padding-top: 37px
+}
+
+
+
+.container-daftar {
+  background-color: rgba(24, 26, 28, 0.84);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  align-items: center;
+  width: 529px;
+  height: auto;
+}
+ 
+

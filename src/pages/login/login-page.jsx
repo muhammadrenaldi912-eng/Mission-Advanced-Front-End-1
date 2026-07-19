@@ -5,12 +5,37 @@ import iconGogle from "../../assets/img-foto-login-reg/logo-google.png";
 import EyeOpen from "../../assets/svg-global/eye-open.svg";
 import EyeClosed from "../../assets/svg-global/eye-closed.svg";
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
+
+
+
+
 function Index() {
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePassword = () => {
     setShowPassword(!showPassword);
   };
+
+
+const [username, setUsername] = useState("");
+const [password, setPassword] = useState("");
+
+
+const handleLogin = (e) => {
+  e.preventDefault(); // Mencegah layar refresh
+
+  const dataLogin = {
+    username: username,
+    password: password,
+  };
+
+  console.log("Data Login dikirim ke Backend:", dataLogin);
+  alert("Berhasil! Data login siap dikirim.");
+};
+
+
+
 
   return (
     <div>
@@ -26,7 +51,12 @@ function Index() {
           <div className="wraper-input">
             <div className="form-login">
               <label>Username</label>
-              <input type="text" placeholder="Masukan username" />
+              <input
+                type="text"
+                placeholder="Masukan username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+              />
             </div>
 
             <div className="form-login">
@@ -35,9 +65,11 @@ function Index() {
               <div className="input-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Masukan pasword"
+                  placeholder="Masukan password"
                   name="password"
                   id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <img
                   src={showPassword ? EyeClosed : EyeOpen}
@@ -51,9 +83,8 @@ function Index() {
 
           <div className="form-daftar">
             <div className="a-daftar">
-              <span>
-                Belum punya akun?<a href="#">Daftar</a>
-              </span>
+              <span>Belum punya akun?</span>
+              <NavLink to="/register">Daftar</NavLink>
             </div>
 
             <div className="link-lupa-sandi">
@@ -61,7 +92,7 @@ function Index() {
             </div>
           </div>
 
-          <button className="btn-masuk" type="submit">
+          <button className="btn-masuk" type="submit" onClick={handleLogin}>
             Masuk
           </button>
 
