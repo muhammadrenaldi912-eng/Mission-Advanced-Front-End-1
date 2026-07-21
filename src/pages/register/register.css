@@ -1,4 +1,4 @@
-body {
+.bg-register {
   font-family: "Lato", sans-serif;
   background-image: url(/src/assets/img-foto-login-reg/bg-register.jpg);
   color: #333333;
@@ -6,16 +6,24 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   line-height: 1.6;
+  padding: 40px 20px;
+  background-position: center;
+
+  background-position: top center;
+
   width: 100%;
   height: 100vh;
-  background-position: top center;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
 }
 
 .form-login {
-    padding-top: 37px
+  padding-top: 37px;
 }
-
-
 
 .container-daftar {
   background-color: rgba(24, 26, 28, 0.84);
@@ -26,6 +34,5 @@ body {
   align-items: center;
   width: 529px;
   height: auto;
+  
 }
- 
-

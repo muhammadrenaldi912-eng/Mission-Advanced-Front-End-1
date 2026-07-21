@@ -2,15 +2,13 @@
 
 * {
   margin: 0;
-
   padding: 0;
-
   box-sizing: border-box;
 }
 
-body {
+.bg-login {
   font-family: "Lato", sans-serif;
-  background-image: url(/src/assets/img-foto-login-reg/bg-login.jpg);
+  background-image: url("../../assets/img-foto-login-reg/bg-login.jpg");
   color: #333333;
   background-size: cover;
   background-position: center;
@@ -37,7 +35,8 @@ main {
   border-radius: 16px;
   align-items: center;
   width: 529px;
-  height: 663px;
+  height: auto;
+  
 }
 
 .logo-child {
@@ -63,17 +62,14 @@ main {
   font-size: 16px;
 }
 
-.a-daftar{
+.a-daftar {
   display: flex;
   gap: 6px;
 }
 
-
-.a-daftar span{
+.a-daftar span {
   color: rgba(157, 158, 161, 1);
 }
-
-
 
 .wraper-input {
   display: flex;
@@ -86,7 +82,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 6px;
- position: relative;
+  position: relative;
   width: 100%;
 }
 
@@ -99,11 +95,11 @@ main {
   border-radius: 24px;
   border-color: 2px solid rgb(16, 122, 228);
   background-color: transparent;
-  border: 2px solid rgba(231, 227, 252, 0.23);
+  border: 1px solid rgba(231, 227, 252, 0.23);
   padding: 0 20px;
   padding-right: 45px;
   width: 100%;
-  color: white; 
+  color: white;
   font-size: 16px;
 }
 
@@ -111,16 +107,11 @@ main {
   width: 20px;
   height: 20px;
   position: absolute;
-  right: 16px; 
-  bottom: 15px; 
-  cursor: pointer; 
+  right: 16px;
+  bottom: 15px;
+  cursor: pointer;
   z-index: 10;
 }
-
-
-
-
-
 
 .form-login ::placeholder {
   padding: 20px 14px 20px 14px;
@@ -153,17 +144,14 @@ main {
   margin-top: 37px;
   background-color: rgba(231, 227, 252, 0.23);
   color: white;
-  border: 2px solid rgba(231, 227, 252, 0.23);
+  border: 1px solid rgba(231, 227, 252, 0.23);
   font-size: 16px;
   cursor: pointer;
 }
 
-
-.btn-masuk:hover{
+.btn-masuk:hover {
   background-color: #333333;
 }
-
-
 
 .text-atau {
   color: rgba(157, 158, 161, 1);
@@ -177,7 +165,7 @@ main {
   border-radius: 24px;
   background-color: transparent;
   color: white;
-  border: 2px solid rgba(231, 227, 252, 0.23);
+  border: 1px solid rgba(231, 227, 252, 0.23);
   display: flex;
   align-items: center;
   gap: 14.5px;
@@ -185,14 +173,10 @@ main {
   font-size: 16px;
 }
 
-
-.btn-google:hover{
+.btn-google:hover {
   background-color: rgba(231, 227, 252, 0.23);
   cursor: pointer;
 }
-
-
-
 
 .logo-gogle {
   width: 18px;
@@ -201,29 +185,119 @@ main {
   align-items: center;
 }
 
-
-
-
-@media screen and (max-width: 768px) {
-  .container {
-    width: 90%;
+@media (max-width: 650px) {
+  /* 1. Reset Area Luar */
+  .bg-login {
     height: auto;
-    padding: 32px 20px;
+    min-height: 100vh;
+    padding: 20px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
+
+  main {
+    height: auto;
+  }
+
+  .container {
+    width: 306px;
+    height: auto;
+    min-height: 384px;
+    padding: 24px;
+    border-radius: 8px;
+  }
+
+  .logo-child {
+    width: 94px;
+    height: 24px;
+    margin: 0 auto;
+  }
+
+ 
+  .text-masuk {
+    padding-top: 12px;
+    margin-bottom: 16px;
+  }
+
+  .btn-masuk {
+    margin-top: 16px !important;
+  }
+
+  .text-masuk h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .text-masuk p {
+    font-size: 10px;
+    margin-bottom: -30px;
+  }
+
 
   .wraper-input {
     width: 100%;
   }
 
-  .text-masuk h3 {
-    font-size: 24px;
+  .form-login input::placeholder {
+    font-size: 9px;
   }
 
-  .text-masuk p {
-    font-size: 14px;
+  .form-login input {
+
+  line-height: 28px; 
+  
+
   }
+
+
+  .form-login label {
+    font-size: 10px;
+     margin-top: -10px;
+  }
+
+  .form-login input {
+    height: 28px;
+    font-size: 13px;
+    border-radius: 19px;
+    justify-content: center;
+  }
+
+
+  .eye-icon {
+    width: 12px;
+    height: 12px;
+    bottom: 8px;
+    right: 12px;
+    position: absolute;
+  }
+
 
   .form-daftar {
+    padding-top: 6px;
+    font-size: 10px;
+  }
+
+  .form-login {
+    gap: 3px;
+  }
+
+
+  .btn-masuk,
+  .btn-google {
+    height: 30px;
+    border-radius: 19px;
     font-size: 13px;
+    font-size: 10px;
+  }
+
+  .logo-gogle {
+    width: 10px;
+    height: 10px;
+  }
+
+  .text-atau {
+    padding: 8px 0;
+    margin: 0;
+    font-size: 11px;
   }
 }

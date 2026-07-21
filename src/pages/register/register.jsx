@@ -1,4 +1,3 @@
-import "../global.css";
 import "./register.css";
 import logoChild from "../../assets/svg-global/logo-child.svg";
 import iconGogle from "../../assets/img-foto-login-reg/logo-google.png";
@@ -23,7 +22,6 @@ const toggleConfirmPassword = () => {
   setShowConfirmPassword(!showConfirmPassword);
 };
 
-// 👇 INI WADAH BARU YANG KAMU PASTE DI BARIS 25 👇
 const [username, setUsername] = useState("");
 const [password, setPassword] = useState("");
 const [confirmPassword, setConfirmPassword] = useState("");
@@ -53,7 +51,7 @@ const handleRegister = (e) => {
 
 
 return (
-  <div>
+  <div className="bg-register">
     <main>
       <div className="container-daftar">
         <img src={logoChild} alt="Logo Utama" className="logo-child" />

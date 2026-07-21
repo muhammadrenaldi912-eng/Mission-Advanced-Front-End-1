@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Lingkaran Luar (Border dipertipis) -->
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#d1d1d1" stroke-width="1.2"/>
+
+  <!-- Speaker Mute (Bagian belakang lebih proporsional & tidak gepeng) -->
+  <path fill="#d1d1d1" d="M33 42h8l9-7v31l-9-7h-8z"/>
+
+  <!-- Gelombang Suara Dalam -->
+  <path fill="none" stroke="#d1d1d1" stroke-width="2" stroke-linecap="round" d="M57 44c2 2 2 10 0 12"/>
+
+  <!-- Gelombang Suara Luar -->
+  <path fill="none" stroke="#d1d1d1" stroke-width="2" stroke-linecap="round" d="M62 39c4 5 4 17 0 22"/>
+
+  <!-- Garis Coretan Miring -->
+  <line x1="32" y1="32" x2="68" y2="68" fill="none" stroke="#d1d1d1" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

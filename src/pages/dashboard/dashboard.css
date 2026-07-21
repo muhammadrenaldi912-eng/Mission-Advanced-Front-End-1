@@ -1,0 +1,352 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+nav {
+  position: relative;
+  z-index: 999;
+}
+.dashboard-layout {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #181818;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-nav {
+  background-color: #181818;
+  width: 100%;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 60px;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.logochild {
+  height: 32px;
+  cursor: pointer;
+}
+
+.menu-nav {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link-text {
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-link-text:hover {
+  color: #ffffff;
+}
+
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.icon-profile {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background-color: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  padding: 10px 0;
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+}
+
+.dropdown-menu a.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.dropdown-menu a.menu-item span {
+  font-size: 14px;
+  color: #e5e5e5;
+  font-weight: 500;
+}
+
+.dropdown-menu a.menu-item:hover {
+  background-color: #2b2b2b;
+}
+
+.dropdown-menu a.menu-item:hover span {
+  color: #ffffff;
+}
+
+.dropdown-menu a.menu-item.active span {
+  color: #3b82f6;
+}
+
+.container-top {
+  display: grid;
+  width: 100%;
+  min-height: 85vh;
+  overflow: hidden;
+  background-color: #121212;
+}
+
+.container-top .img-bg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  object-position: center 20%;
+}
+
+.content-overlay {
+  grid-area: 1 / 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 80px 100px 80px;
+  color: white;
+
+  background: linear-gradient(
+    to top,
+    #121212 0%,
+    rgba(18, 18, 18, 0.6) 40%,
+    transparent 100%
+  );
+}
+
+.content-overlay h1 {
+  font-size: 3rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.content-overlay p {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+  margin-bottom: 2.9rem;
+  max-width: 790px;
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.btn-mulai {
+  background-color: #24378e;
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-weight: 300;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-selengkapnya {
+  background-color: rgba(60, 60, 60, 0.5);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 26px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.badge-age {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 45px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-right: auto;
+}
+
+.banner-actions > img {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   5. resposive Navbar
+========================================= */
+@media (max-width: 768px) {
+  .container-nav {
+    padding: 0px 15px;
+    height: 60px;
+  }
+
+  .nav-left {
+    gap: 15px;
+  }
+
+  .logochild {
+    height: 18px;
+  }
+
+  .menu-nav {
+    gap: 12px;
+  }
+
+  .nav-link-text {
+    font-size: 11px;
+  }
+
+  .profile-trigger {
+    gap: 6px;
+  }
+
+  .icon-profile {
+    width: 26px;
+    height: 26px;
+  }
+
+  .arrow-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .dropdown-menu {
+    top: 45px;
+    width: 140px;
+  }
+
+  .dropdown-menu a.menu-item span {
+    font-size: 12px;
+  }
+
+  .menu-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* =========================================
+   5. resposive Main
+========================================= */
+@media (max-width: 768px) {
+  .container-top {
+    min-height: unset;
+    width: auto;
+    height: 85vh;
+  }
+
+  .container-top .img-bg {
+    height: 100%;
+    object-position: center;
+  }
+
+  .content-overlay {
+    padding: 0 16px 24px 16px;
+  }
+
+  .content-overlay h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .content-overlay p {
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .banner-actions {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .btn-mulai {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .btn-selengkapnya {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+
+  .badge-age {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    min-width: 32px;
+    font-size: 0.75rem;
+    margin-right: auto !important;
+  }
+
+  .banner-actions > img {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+}

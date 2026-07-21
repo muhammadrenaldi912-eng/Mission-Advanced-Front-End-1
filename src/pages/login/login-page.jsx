@@ -1,44 +1,38 @@
-import "../global.css";
 import "./login.css";
 import logoChild from "../../assets/svg-global/logo-child.svg";
 import iconGogle from "../../assets/img-foto-login-reg/logo-google.png";
 import EyeOpen from "../../assets/svg-global/eye-open.svg";
 import EyeClosed from "../../assets/svg-global/eye-closed.svg";
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
 
-
-
+import { NavLink, useNavigate } from "react-router-dom";
 
 function Index() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePassword = () => {
     setShowPassword(!showPassword);
   };
 
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
-const [username, setUsername] = useState("");
-const [password, setPassword] = useState("");
+  const handleLogin = (e) => {
+    e.preventDefault();
 
+    const dataLogin = {
+      username: username,
+      password: password,
+    };
 
-const handleLogin = (e) => {
-  e.preventDefault(); // Mencegah layar refresh
-
-  const dataLogin = {
-    username: username,
-    password: password,
+    console.log("Data Login dikirim ke Backend:", dataLogin);
+    alert("Berhasil! Data login siap dikirim.");
+    navigate("/dashboard");
   };
 
-  console.log("Data Login dikirim ke Backend:", dataLogin);
-  alert("Berhasil! Data login siap dikirim.");
-};
-
-
-
-
   return (
-    <div>
+    <div className="bg-login">
       <main>
         <div className="container">
           <img src={logoChild} alt="Logo Utama" className="logo-child" />
