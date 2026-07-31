@@ -1,0 +1,177 @@
+.card-portrait-container {
+  position: relative;
+  width: 294px;  /* KUNCI: Sesuaikan dengan Width di Figma */
+  height: 365px; /* KUNCI: Sesuaikan dengan Height di Figma */
+  border-radius: 8px;
+z-index: 999;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card-portrait-container:hover {
+  transform: scale(1.05); /* Sedikit membesar saat disentuh mouse */
+}
+
+/* KUNCI: Agar gambar tidak gepeng, penuhi wadah dan potong rapi */
+.foto-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* Desain Label Biru */
+.label-episode-portrait {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #3b82f6; /* Warna biru */
+  color: white;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Desain Label Merah */
+.label-top10-portrait {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  background-color: #e50914; /* Warna merah ala Netflix */
+  color: white;
+  font-size: 11px;
+  padding: 6px 4px;
+  text-align: center;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+
+
+
+
+
+/* Pastikan foto aslinya tetap melengkung rapi walau overflow:hidden dihapus */
+.foto-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ========================================== */
+/* DESAIN KARTU POP-UP (HOVER SERIES)         */
+/* ========================================== */
+.popup-card {
+  position: absolute;
+  /* Posisi ditarik ke tengah agar menutupi kartu asli */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* Ukuran persis sesuai desain Figma Koh Rey! */
+  width: 408px;
+  height: 460px;
+  background-color: rgba(24, 26, 28, 1); 
+  border-radius: 20px;
+  
+  /* Efek Bayangan persis Figma */
+  box-shadow: 0px 20px 48px rgba(0, 0, 0, 0.7); 
+  z-index: 999; /* Muncul paling depan, tidak tertindih kartu lain */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: default;
+  
+  /* Animasi mulus saat pop-up muncul */
+  animation: munculPopup 0.2s ease-out forwards;
+}
+
+@keyframes munculPopup {
+  from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.popup-gambar {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+object-position: center 5%;
+
+}
+
+.popup-konten {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+}
+
+/* Desain Tombol Pop-up */
+.popup-tombol {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tombol-kiri {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-play, .btn-check, .btn-more {
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(30, 30, 30, 0.6);
+  color: white;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-play {
+  background-color: white;
+  color: black;
+  border: none;
+}
+
+.btn-play:hover, .btn-check:hover, .btn-more:hover {
+  border-color: white;
+  transform: scale(1.1);
+}
+
+/* Desain Info & Genre */
+.popup-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+
+ 
+}
+
+.umur {
+  border: 1px solid #9CA3AF;
+  padding: 3px 7px;
+  border-radius: 4px;
+  color: #d1d5db;
+  font-size: 13px;
+}
+
+.popup-genre {
+  color: white;
+  font-size: 14px;
+    display: flex;
+padding: 0px 20px 0px 20px;
+  justify-content: space-between;
+  
+}
