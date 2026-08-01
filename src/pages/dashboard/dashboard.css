@@ -260,10 +260,7 @@ nav {
 }
 
 /* Efek Hover Tanda 18+ (Teks jadi hitam, background putih) */
-.container-top span:hover {
-  background-color: white;
-  color: black;
-}
+
 
 /* 6. ICON SPEAKER + HOVER */
 .speaker-aktive {
@@ -342,12 +339,15 @@ nav {
   width: 16px;
   height: 16px;
   object-fit: contain;
+ 
 }
 
 /* Container teks judul agar berada di depan container kartu */
 .container-deretan-film h3 {
   position: relative; /* Wajib untuk z-index */
   z-index: 100; /* Beri kasta tumpukan tinggi */
+   font-size: 32px;
+   padding-top: 40px
 }
 
 /* Container kartu agar berada di belakang container teks */

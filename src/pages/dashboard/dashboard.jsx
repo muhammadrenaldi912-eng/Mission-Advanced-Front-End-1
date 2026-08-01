@@ -1,9 +1,14 @@
 import "./dashboard.css";
-
 import { NavLink } from "react-router-dom";
 import CardLandscape from "../../component/CardLandscape";
 import { useState, useRef } from "react";
 import CardPortrait from "../../component/CardPortrait";
+import {
+  dataFilm,
+  dataTopRating,
+  dataTrending,
+  dataRilisBaru,
+} from "../data-film/data-film-dashboard";
 // Import Assets
 import logoChild from "../../assets/svg-global/logo-child.svg";
 import iconProfile from "../../assets/icon-dashboard/icon-profile.png";
@@ -19,31 +24,11 @@ import nonAktiveSpeaker from "../../assets/svg-global/speaker-nonaktive.svg";
 import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
-//daftar film
-import DontLockMe from "../../assets/img-dasboar-film/dont-look-up-1.png";
-import theBatman from "../../assets/img-dasboar-film/the-batman-T1.png";
-import blueLock from "../../assets/img-dasboar-film/blue-lock-3.png";
-import aManOttoCalledOtto from "../../assets/img-dasboar-film/a-man-called-T4.png";
-//TOP RANTING ..//
-import Suzume from "../../assets/img-dasboar-film/suzume-t1.png";
-import jurassikWorlf from "../../assets/img-dasboar-film/jurassic-world-t2.png";
-import bigHero from "../../assets/img-dasboar-film/big-hero-t4.png";
-import Sonic from "../../assets/img-dasboar-film/sonic-2-t3.png";
-//TOP TRENDING //
-import theTomorow from "../../assets/img-dasboar-film/the-tommorow-war-f1.png";
-import quantuMania from "../../assets/img-dasboar-film/quantumania-f3.png";
-import guardiansGalaxy from "../../assets/img-dasboar-film/guardiant-of-galaxy-f3.png";
-import aManCalled from "../../assets/img-dasboar-film/a-man-called-otto-f4.png";
-import littleMermaid from "../../assets/img-dasboar-film/little-mermaid-f5.png";
-
-// RILIS BARU //
-import dutyAfterSchool from "../../assets/img-dasboar-film/duty-after-school-b2.png";
-import allOfUsAreDead from "../../assets/img-dasboar-film/all-of-us-are-dead-B4.png";
-import missing from "../../assets/img-dasboar-film/missing-b5.png";
-
 function Dashboard() {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  // Sakelar untuk melacak kartu mana yang sedang terbuka (cuma 1 yang aktif)
+  const [activeCard, setActiveCard] = useState(null);
 
   // 1. Siapkan 4 tuas untuk masing-masing deretan
   const sliderLanjut = useRef(null);
@@ -51,175 +36,59 @@ function Dashboard() {
   const sliderTrending = useRef(null);
   const sliderRilis = useRef(null);
 
-  const geserKanan = (tuas) => {
-    tuas.current.scrollLeft += 299;
-  };
+  // ==========================================
+  // FUNGSI GESER KIRI (SEAMLESS SEMPURNA)
+  // ==========================================
+  const geserKiri = (sliderRef) => {
+    if (sliderRef.current) {
+      const slider = sliderRef.current;
 
-  const geserKiri = (tuas) => {
-    // Sensor: Jika posisi sudah mentok di 0 (paling kiri), lempar dulu ke ujung kanan
-    if (tuas.current.scrollLeft <= 0) {
-      tuas.current.scrollLeft = tuas.current.scrollWidth;
-    } else {
-      // Jika belum mentok, geser ke kiri normal
-      tuas.current.scrollLeft -= 299;
+      // Hitung persis titik tengah dari total 2 set data
+      const setengahScroll = slider.scrollWidth / 2;
+
+      if (slider.scrollLeft <= 0) {
+        // 1. Matikan animasi
+        slider.style.scrollBehavior = "auto";
+
+        // 2. Lompat ke titik tengah (karena gambarnya sama persis, ini tidak akan berkedip)
+        slider.scrollLeft = setengahScroll;
+
+        // 3. Beri jeda sejenak agar browser merender lompatan, lalu geser
+        setTimeout(() => {
+          slider.style.scrollBehavior = "smooth";
+          slider.scrollLeft -= 500;
+        }, 20);
+      } else {
+        slider.style.scrollBehavior = "smooth";
+        slider.scrollLeft -= 500;
+      }
     }
   };
 
-  const dataFilm = [
-    {
-      id: 1,
-      judul: "Don't Look Up",
-      gambar: DontLockMe,
-      rating: "4.8",
-    },
-    {
-      id: 2,
-      judul: "The Batman",
-      gambar: theBatman,
-      rating: "4.7",
-    },
-    {
-      id: 3,
-      judul: "Blue Lock",
-      gambar: blueLock,
-      rating: "4.5",
-      epesodebaru: true,
-    },
-    {
-      id: 4,
-      judul: "A Man Called Otto",
-      gambar: aManOttoCalledOtto,
-      rating: "4.2",
-    },
-  ];
+  // ==========================================
+  // FUNGSI GESER KANAN (SEAMLESS SEMPURNA)
+  // ==========================================
+  const geserKanan = (sliderRef) => {
+    if (sliderRef.current) {
+      const slider = sliderRef.current;
 
-  // ==========================================
-  // DATA UNTUK BARIS 2: Top Rating
-  // ==========================================
-  const dataTopRating = [
-    {
-      id: 1,
-      judul: "Suzume",
-      gambar: Suzume,
-      epesodebaru: true, // Menyalakan label biru
-    },
-    {
-      id: 2,
-      judul: "Jurassic World",
-      gambar: jurassikWorlf,
-    },
-    {
-      id: 3,
-      judul: "Sonic The Hedgehog 2",
-      gambar: Sonic,
-    },
-    {
-      id: 4,
-      judul: "Big Hero 6",
-      gambar: bigHero,
-    },
-    {
-      id: 5,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 6,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },   {
-      id: 2,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 3,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },
-  ];
+      const setengahScroll = slider.scrollWidth / 2;
 
-  // ==========================================
-  // DATA UNTUK BARIS 3: Film Trending
-  // ==========================================
-  const dataTrending = [
-    {
-      id: 1,
-      judul: "A Man Called Otto",
-      gambar: aManCalled,
-      top10: true, // Menyalakan label merah
-    },
-    {
-      id: 2,
-      judul: "The Little Mermaid",
-      gambar: littleMermaid,
-      top10: true,
-    },
-    {
-      id: 2,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 3,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },
-    {
-      id: 2,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 3,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },
-  ];
+      if (slider.scrollLeft >= setengahScroll) {
+        slider.style.scrollBehavior = "auto";
 
-  // ==========================================
-  // DATA UNTUK BARIS 4: Rilis Baru
-  // ==========================================
-  const dataRilisBaru = [
-    {
-      id: 1,
-      judul: "Duty After School",
-      gambar: dutyAfterSchool,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 2,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 3,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },
-    {
-      id: 2,
-      judul: "All of Us Are Dead",
-      gambar: allOfUsAreDead,
-      epesodebaru: true, // Label biru
-    },
-    {
-      id: 3,
-      judul: "Missing",
-      gambar: missing,
-      top10: true, // Label merah
-    },
-  ];
+        slider.scrollLeft = slider.scrollLeft - setengahScroll;
+
+        setTimeout(() => {
+          slider.style.scrollBehavior = "smooth";
+          slider.scrollLeft += 500;
+        }, 20);
+      } else {
+        slider.style.scrollBehavior = "smooth";
+        slider.scrollLeft += 500;
+      }
+    }
+  };
 
   return (
     <div className="dashboard-layout">
@@ -319,15 +188,17 @@ function Dashboard() {
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
-
           <div
             ref={sliderLanjut}
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "15px",
-              overflowX: "auto",
+              gap: "24px",
+              overflowX: "hidden",
               scrollBehavior: "smooth",
+              paddingTop: "130px",
+              paddingBottom: "140px",
+              margin: "-110px 0",
             }}
           >
             {[...dataFilm, ...dataFilm].map((film, index) => (
@@ -336,6 +207,11 @@ function Dashboard() {
                   gambar={film.gambar}
                   judul={film.judul}
                   rating={film.rating}
+                  // Kita kirim pengontrol aktif ke komponen Card
+                  isOpen={activeCard === index}
+                  onToggle={() =>
+                    setActiveCard(activeCard === index ? null : index)
+                  }
                 />
               </div>
             ))}
@@ -373,9 +249,11 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "15px",
+              gap: "24px",
               overflowX: "auto",
               scrollBehavior: "smooth",
+              padding: "80px 0px  ",
+              margin: "-50px 0",
             }}
           >
             {[...dataTopRating, ...dataTopRating].map((film, index) => (
@@ -420,9 +298,11 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "15px",
+              gap: "24px",
               overflowX: "auto",
               scrollBehavior: "smooth",
+              padding: "80px 0px  ",
+              margin: "-50px 0",
             }}
           >
             {[...dataTrending, ...dataTrending].map((film, index) => (
@@ -467,10 +347,11 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "20px",
+              gap: "24px",
               overflowX: "auto",
               scrollBehavior: "smooth",
-              padding: "50px 0",
+              padding: "80px 0px  ",
+
               margin: "-50px 0",
             }}
           >

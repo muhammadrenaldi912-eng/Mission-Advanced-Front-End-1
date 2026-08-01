@@ -1,9 +1,9 @@
 .card-portrait-container {
   position: relative;
-  width: 294px;  /* KUNCI: Sesuaikan dengan Width di Figma */
+  width: 294px; /* KUNCI: Sesuaikan dengan Width di Figma */
   height: 365px; /* KUNCI: Sesuaikan dengan Height di Figma */
   border-radius: 8px;
-z-index: 999;
+  z-index: 999;
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -16,7 +16,7 @@ z-index: 999;
 .foto-portrait {
   width: 100%;
   height: 100%;
-  object-fit: cover; 
+  object-fit: cover;
 }
 
 /* Desain Label Biru */
@@ -48,11 +48,6 @@ z-index: 999;
   line-height: 1.2;
 }
 
-
-
-
-
-
 /* Pastikan foto aslinya tetap melengkung rapi walau overflow:hidden dihapus */
 .foto-portrait {
   width: 100%;
@@ -66,39 +61,45 @@ z-index: 999;
 /* ========================================== */
 .popup-card {
   position: absolute;
-  /* Posisi ditarik ke tengah agar menutupi kartu asli */
+
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  
+  height: fit-content;
   /* Ukuran persis sesuai desain Figma Koh Rey! */
-  width: 408px;
-  height: 460px;
-  background-color: rgba(24, 26, 28, 1); 
+  width: 388px;
+  height: 500px;
+  background-color: rgba(24, 26, 28, 1);
   border-radius: 20px;
-  
+
   /* Efek Bayangan persis Figma */
-  box-shadow: 0px 20px 48px rgba(0, 0, 0, 0.7); 
+  box-shadow: 0px 20px 48px rgba(0, 0, 0, 0.7);
   z-index: 999; /* Muncul paling depan, tidak tertindih kartu lain */
   display: flex;
   flex-direction: column;
   overflow: hidden;
   cursor: default;
-  
+
   /* Animasi mulus saat pop-up muncul */
   animation: munculPopup 0.2s ease-out forwards;
 }
 
 @keyframes munculPopup {
-  from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
-  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
 
 .popup-gambar {
   width: 100%;
-  height: 300px;
+  height: 341px;
   object-fit: cover;
-object-position: center 5%;
+  object-position: center 20%;
 
 }
 
@@ -107,7 +108,6 @@ object-position: center 5%;
   display: flex;
   flex-direction: column;
   gap: 20px;
-
 }
 
 /* Desain Tombol Pop-up */
@@ -122,7 +122,9 @@ object-position: center 5%;
   gap: 10px;
 }
 
-.btn-play, .btn-check, .btn-more {
+.btn-play,
+.btn-check,
+.btn-more {
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.5);
   background-color: rgba(30, 30, 30, 0.6);
@@ -142,7 +144,9 @@ object-position: center 5%;
   border: none;
 }
 
-.btn-play:hover, .btn-check:hover, .btn-more:hover {
+.btn-play:hover,
+.btn-check:hover,
+.btn-more:hover {
   border-color: white;
   transform: scale(1.1);
 }
@@ -155,12 +159,10 @@ object-position: center 5%;
   color: white;
   font-weight: 500;
   font-size: 15px;
-
- 
 }
 
 .umur {
-  border: 1px solid #9CA3AF;
+  border: 1px solid #9ca3af;
   padding: 3px 7px;
   border-radius: 4px;
   color: #d1d5db;
@@ -168,10 +170,8 @@ object-position: center 5%;
 }
 
 .popup-genre {
-  color: white;
+  color:#9ca3af;
   font-size: 14px;
-    display: flex;
-padding: 0px 20px 0px 20px;
-  justify-content: space-between;
-  
+  display: flex;
+ gap:20px;
 }

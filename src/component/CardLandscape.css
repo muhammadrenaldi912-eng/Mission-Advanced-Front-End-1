@@ -1,29 +1,69 @@
-
-.wadah-landscape {
+/* ==================================================== */
+/* 1. PEMBUNGKUS PALING LUAR                             */
+/* ==================================================== */
+.card-landscape-container {
   position: relative;
   width: 445px;
   height: 250px;
-  border-radius: 8px;
-  overflow: hidden;
   flex-shrink: 0;
-  background-color: #181a1c;
+  border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.2s;
-  left: 0px;
-  margin-top: 15px;
+  transition: transform 0.2s ease;
 }
 
-.wadah-landscape:hover {
+.card-landscape-container:hover {
   transform: scale(1.05);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* ==================================================== */
+/* 2. KARTU ASLI BAWAHAN                                */
+/* ==================================================== */
+.wadah-landscape {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #181a1c;
 }
 
 .foto-landscape {
   width: 100%;
   height: 100%;
-  object-fit:cover;
-  
+  object-fit: cover;
 }
 
+/* LABEL EPISODE BARU & TOP 10 */
+.epesode-baru {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #1a3673;
+  color: white;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 20px;
+  z-index: 5;
+}
+
+.top10 {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #e50914;
+  color: white;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 4px;
+  z-index: 5;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* INFO JUDUL & RATING */
 .info-landscape {
   position: absolute;
   bottom: 0;
@@ -32,62 +72,156 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
+  padding: 15px 14px 10px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
   color: white;
-  
 }
-
 .judul-landscape {
   font-size: 0.95rem;
   font-weight: 500;
 }
-
 .rating-landscape {
   font-size: 0.85rem;
   font-weight: 600;
 }
 
+/* ==================================================== */
+/* 3. KARTU POP-UP ALA NETFLIX (SUPER SMOOTH)           */
+/* ==================================================== */
+.popup-card-landscape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
 
+  /* Ukuran dibuat pas menutupi kartu dengan proporsi elegan */
+  width: 100%;
+  height: fit-content;
 
+  background-color: #181a1c;
+  border-radius: 18px;
 
-
-
-
-
-
-/* Pastikan wadah utamanya memiliki position relative agar label tidak terbang ke luar kartu */
-.wadah-landscape {
-  position: relative; 
-  /* (Jika di kodemu sudah ada .wadah-landscape, cukup tambahkan baris position: relative; di dalamnya) */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 999;
+  animation: smoothPopup 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-/* 1. Desain Label Episode Baru (Pojok Kiri Atas) */
-.epesode-baru {
-  position: absolute;
-  top: 10px;           /* Jarak dari atas */
-  left: 10px;          /* Jarak dari kiri */
-  background-color: #1a3673; /* Warna biru gelap ala Netflix */
-  color: white;
-  padding: 4px 12px;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 20px; /* Bikin ujungnya melengkung */
-  z-index: 5;          /* Memastikan letaknya selalu di atas gambar */
+.popup-gambar-landscape {
+  width: 100%;
+  height: 250px; /* Perbesar sedikit tingginya biar gambar makin jelas */
+  object-fit: cover; /* KUNCI: Membuat seluruh isi foto kelihatan semua tanpa ada yang terpotong */
+  background-color: #000; /* Memberikan latar hitam rapi jika ada sisa ruang di pinggir foto */
 }
 
-/* 2. Desain Label Top 10 (Pojok Kanan Atas) */
-.top10 {
-  position: absolute;
-  top: 10px;           /* Jarak dari atas */
-  right: 10px;         /* Jarak dari kanan (bukan left) */
-  background-color: #e50914; /* Warna merah Netflix */
+.popup-konten-landscape {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Kerapian Tombol & Info PopUp --- */
+.popup-tombol-landscape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tombol-kiri {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-play,
+.btn-check,
+.btn-more {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(40, 40, 40, 0.6);
   color: white;
-  padding: 4px 8px;
-  font-size: 14px;
-  font-weight: bold;
-  border-radius: 4px;  
-  z-index: 5;          /* Memastikan letaknya selalu di atas gambar */
-  text-align: center;
-  line-height: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-play {
+  background-color: white;
+  color: black;
+  border: none;
+  font-size: 16px;
+}
+.btn-play:hover,
+.btn-check:hover,
+.btn-more:hover {
+  transform: scale(1.1);
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.epesode {
+  color: white;
+  font-size: 20px;
+}
+/* Pembungkus utama agar garis dan teks sejajar horizontal */
+.durasi-wrapper {
+  display: flex;
+  align-items: center; /* Menjajarkan posisi vertikal agar persis di tengah */
+  gap: 12px; /* Jarak antara garis durasi dan teks menit */
+  width: 100%;
+}
+
+/* Garis durasi dibuat fleksibel mengisi sisa ruang */
+.line-durasi-container {
+  flex-grow: 1; /* KUNCI: Membuat garis memanjang memenuhi ruang kosong */
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.line-durasi-aktif {
+  width: 40%; /* Sesuaikan persentase durasi tonton */
+  height: 100%;
+  background-color: rgba(50, 84, 255, 1);
+  border-radius: 2px;
+}
+
+/* Teks menit di sebelah kanan */
+.teks-durasi {
+  font-size: 18px;
+  color: #b3b3b3;
+  white-space: nowrap; /* Mencegah teks menit turun ke bawah */
+}
+
+.umur {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.popup-genre-landscape {
+  color: #b3b3b3;
+  font-size: 13px;
+  gap: 18px;
+  display: flex;
+}
+
+/* ==================================================== */
+/* 4. MESIN ANIMASI KENYAL & HALUS (KEYFRAMES)          */
+/* ==================================================== */
+@keyframes smoothPopup {
+  0% {
+    transform: translate(-50%, -10%) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    /* Sedikit memantul mulus ke ukuran 1.15 */
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
 }

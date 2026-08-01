@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./CardPortrait.css";
 
+import arrowBottom from "../assets/svg-global/panah-bawah.svg";
 export default function CardPortrait({ gambar, epesodebaru, top10 }) {
   // Sakelar untuk mendeteksi apakah kartu sedang diklik/dibuka
   const [isPopUp, setIsPopUp] = useState(false);
@@ -41,7 +42,7 @@ export default function CardPortrait({ gambar, epesodebaru, top10 }) {
                 <button className="btn-play">▶</button>
                 <button className="btn-check">✓</button>
               </div>
-              <button className="btn-more">v</button>
+              <button className="btn-more"><img src={arrowBottom}/></button>
             </div>
 
             {/* Area Info Umur & Episode */}
