@@ -2,7 +2,8 @@ import { useState } from "react";
 import "./CardPortrait.css";
 
 import arrowBottom from "../assets/svg-global/panah-bawah.svg";
-export default function CardPortrait({ gambar, epesodebaru, top10 }) {
+
+export default function CardPortrait({ gambar, epesodebaru, top10, premium }) {
   // Sakelar untuk mendeteksi apakah kartu sedang diklik/dibuka
   const [isPopUp, setIsPopUp] = useState(false);
 
@@ -14,9 +15,12 @@ export default function CardPortrait({ gambar, epesodebaru, top10 }) {
       /* KUNCI PERBAIKANNYA DI SINI: Naikkan kasta saat pop-up aktif */
       style={{ zIndex: isPopUp ? 999 : 1 }}
     >
-      {/* ... (kode gambar dan label di bawahnya biarkan tetap sama) ... */}
       {/* KARTU ASLI (BAWAHAN) */}
       <img src={gambar} alt="poster-film" className="foto-portrait" />
+
+      {/* LABEL PREMIUM (Hanya muncul jika premium={true} dipanggil dari data series) */}
+      {premium && <div className="label-premium-portrait">Premium</div>}
+
       {epesodebaru && (
         <div className="label-episode-portrait">Episode Baru</div>
       )}
@@ -29,7 +33,7 @@ export default function CardPortrait({ gambar, epesodebaru, top10 }) {
       )}
 
       {/* ========================================== */}
-      {/* KARTU POP-UP (MUNCUL KALAU DIKLIK)           */}
+      {/* KARTU POP-UP (MUNCUL KALAU DIKLIK)          */}
       {/* ========================================== */}
       {isPopUp && (
         <div className="popup-card">
@@ -42,7 +46,9 @@ export default function CardPortrait({ gambar, epesodebaru, top10 }) {
                 <button className="btn-play">▶</button>
                 <button className="btn-check">✓</button>
               </div>
-              <button className="btn-more"><img src={arrowBottom}/></button>
+              <button className="btn-more">
+                <img src={arrowBottom} />
+              </button>
             </div>
 
             {/* Area Info Umur & Episode */}

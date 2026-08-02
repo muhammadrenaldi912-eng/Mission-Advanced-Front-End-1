@@ -1,12 +1,13 @@
 import "./CardLandscape.css";
 import ArrowBottom from "../assets/svg-global/panah-bawah.svg";
-import rectangle from "../assets/svg-global/rectangle-film.svg";
+
 export default function CardLandscape({
   gambar,
   judul,
   rating,
   epesodebaru,
   top10,
+  premium, 
   isOpen,
   onToggle,
 }) {
@@ -24,8 +25,13 @@ export default function CardLandscape({
       {/* KARTU BIASA */}
       <div className="wadah-landscape">
         <img src={gambar} alt={judul} className="foto-landscape" />
+
+        {/* LABEL PREMIUM (Hanya muncul jika premium={true}) */}
+        {premium && <div className="label-premium-landscape">Premium</div>}
+
         {epesodebaru && <div className="epesode-baru">Episode Baru</div>}
         {top10 && <div className="top10">Top 10</div>}
+
         <div className="info-landscape">
           <span className="judul-landscape">{judul}</span>
           <span className="rating-landscape">⭐ {rating}/4.5</span>
@@ -56,7 +62,7 @@ export default function CardLandscape({
               <div className="line-durasi-container">
                 <div className="line-durasi-aktif"></div>
               </div>
-              <span className="teks-durasi">1 J 50 M</span>
+              <span className="teks-durasi">1j 50m</span>
             </div>
             <div className="popup-genre-landscape">
               <span>• Misteri</span>

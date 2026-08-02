@@ -211,6 +211,20 @@
   display: flex;
 }
 
+
+.label-premium-landscape {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: #E5B80B; /* Warna kuning premium */
+  color: #000;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
 /* ==================================================== */
 /* 4. MESIN ANIMASI KENYAL & HALUS (KEYFRAMES)          */
 /* ==================================================== */

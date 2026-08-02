@@ -1,0 +1,87 @@
+/* Kotak pembungkus utama yang menempel pada banner */
+.genre-dropdown-container {
+  position: absolute;
+  top: 60px;
+  left: 80px;
+  z-index: 50;
+}
+
+/* Tombol Genre */
+.genre-trigger-btn {
+  background-color: rgba(24, 26, 28, 0.9);
+  color: white;
+  border: 1px solid #444;
+  padding: 0 18px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: normal;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 130px;
+  height: 44px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.genre-trigger-btn:hover {
+  background-color: #181A1C;
+  border-color: #666;
+}
+
+/* Kotak pop-up melayang berisi daftar genre */
+.genre-popup-box {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  background-color:rgba(34, 40, 42, 1);
+ 
+  border-radius: 0px 16px 16px 16px;
+  padding: 24px 32px;
+  display: flex;
+  gap: 50px;
+  width: max-content;
+  z-index: 99;
+}
+
+/* Kolom genre */
+.genre-column-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.genre-column-popup span {
+  color: #9CA3AF;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.genre-column-popup span:hover {
+  color: white;
+  font-weight: bold;
+}
+.genre-trigger-btn:focus,
+.genre-trigger-btn:active {
+  outline: none;
+  background-color: rgba(34, 40, 42, 1);
+
+}
+.arrow-down, .arrow-up {
+  border: solid white;
+  border-width: 0 2px 2px 0; /* Ketebalan garis 2px yang sangat rapi */
+  display: inline-block;
+  padding: 3px;
+  transition: transform 0.2s ease;
+}
+.arrow-down {
+  transform: rotate(45deg); /* Membentuk panah ke bawah */
+}
+
+.arrow-up {
+  transform: rotate(-135deg); /* Membentuk panah ke atas saat diklik */
+}

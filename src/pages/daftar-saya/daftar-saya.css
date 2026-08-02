@@ -1,0 +1,37 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+
+/* Wrapper utama konten (mengikuti padding standar dashboard) */
+.daftar-saya-content {
+  padding: 40px 50px; /* Jarak kiri-kanan menyesuaikan dashboard */
+  min-height: 80vh;   /* Agar footer tetap di bawah meski konten sedikit */
+  background-color: #181a1c; /* Latar gelap dasar aplikasi */
+}
+
+/* Judul Halaman */
+.daftar-saya-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* ==================================================== */
+/* MESIN GRID RAPI (TAMPILAN 6 KARTU PER BARIS)         */
+/* ==================================================== */
+.daftar-saya-grid {
+  display: grid;
+  
+  /* KUNCI: Otomatis membagi kolom dengan lebar minimal 180px per kartu */
+  /* Jika layar lebar, otomatis 6 kolom. Jika mengecil, otomatis turun ke bawah */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  
+  gap: 24px; /* Jarak spasi antar kartu (atas-bawah, kiri-kanan) */
+}
+
+/* Memastikan kartu portrait di dalam grid memenuhi ruang kolomnya */
+.grid-item {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

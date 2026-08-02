@@ -9,6 +9,10 @@ import Register from "./pages/register/register.jsx";
 import Dashboard from "./pages/dashboard/dashboard.jsx";
 import MenuProfil from "./pages/menu-profil/menuProfil.jsx";
 import MenuPremium from "./pages/menu-premium/menuPremium.jsx";
+import DaftarSaya from "./pages/daftar-saya/daftar-saya.jsx";
+import Film from "./pages/film/film.jsx";
+import Series from "./pages/series/series.jsx";
+
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -19,6 +23,9 @@ createRoot(document.getElementById("root")).render(
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/menuProfile" element={<MenuProfil />} />
         <Route path="/menuPremium" element={<MenuPremium />} />
+        <Route path="/daftar-saya" element={<DaftarSaya />} />
+        <Route path="/film" element={<Film />} />
+        <Route path="/series" element={<Series />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
