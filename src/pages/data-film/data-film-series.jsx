@@ -1,8 +1,8 @@
 /* Continue Watching */
 import aliceBorderLand from "../../assets/img-dasboar-film/lanscap-alice-borderland.png";
-import myPerfectStranger from "../../assets/img-dasboar-film/myperfect.png";
+import myPerfectStranger from "../../assets/img-dasboar-film/myPerfect.png";
 import allOfUsAreDead1 from "../../assets/img-dasboar-film/all-of-use-are-dead.png";
-import tedLasso from "../../assets/img-dasboar-film/tedLasso.png";
+import tedLasso from "../../assets/img-dasboar-film/tedlasso.png";
 
 /* Chill Originals */
 import dutyAfterSchool from "../../assets/img-dasboar-film/duty-after-school-b2.png";

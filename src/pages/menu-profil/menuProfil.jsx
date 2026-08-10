@@ -15,7 +15,7 @@ import { pageProfil } from "../data-film/data-film-dashboard";
 import avatarDefault from "../../assets/icon-dashboard/icon-profile.png";
 import iconFile from "../../assets/svg-global/icon-file.svg";
 
-import warningIcon from "../../assets/svg-global/warning-icon.svg";
+import warningIcon from "../../assets/svg-global/Warning-icon.svg";
 
 export default function MenuProfil() {
   const navigate = useNavigate();

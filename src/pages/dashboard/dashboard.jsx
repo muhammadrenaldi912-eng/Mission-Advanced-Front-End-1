@@ -9,7 +9,7 @@ import {
   dataRilisBaru,
 } from "../data-film/data-film-dashboard";
 
-import Navbar from "../../component/Navbar";
+import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
 import DetailFilm from "../../component/DetailFilm";
 import PremiumPopup from "../../component/PremiumPopup";
