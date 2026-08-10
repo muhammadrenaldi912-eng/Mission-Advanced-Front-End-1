@@ -13,7 +13,7 @@ import iconRewindBack from "../../assets/svg-vidio-player/icon-rewind-up-10s.svg
 import iconRewindUp from "../../assets/svg-vidio-player/icon-rewind-back-10s.svg";
 import iconSkipForward from "../../assets/svg-vidio-player/icon-skip-forward.svg";
 import iconSpeedometer from "../../assets/svg-vidio-player/icon-speedometer.svg";
-import iconVolume from "../../assets/svg-vidio-player/icon-volume.svg";
+
 
 import PremiumPopup from "../../component/PremiumPopup";
 import tedLassoImg from "../../assets/img-dasboar-film/tedlasso.png";

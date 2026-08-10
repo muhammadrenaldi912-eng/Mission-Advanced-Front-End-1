@@ -10,7 +10,7 @@ import {
 } from "../data-film/data-film-dashboard";
 
 import Navbar from "../../component/Navbar";
-import Footer from "../../component/Footer";
+import Footer from "../../component/footer";
 import DetailFilm from "../../component/DetailFilm";
 import PremiumPopup from "../../component/PremiumPopup";
 

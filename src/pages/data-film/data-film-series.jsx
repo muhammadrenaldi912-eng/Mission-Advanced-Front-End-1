@@ -21,7 +21,7 @@ import theTomorow from "../../assets/img-dasboar-film/the-tommorow-war-f1.png";
 import quantuMania from "../../assets/img-dasboar-film/quantumania-f3.png";
 import guardiansGalaxy from "../../assets/img-dasboar-film/guardiant-of-galaxy-f3.png";
 import aManCalled from "../../assets/img-dasboar-film/a-man-called-otto-f4.png";
-import Megan from "../../assets/img-dasboar-film/megan-potrait.png";
+
 
 
 

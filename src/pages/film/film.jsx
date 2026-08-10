@@ -4,8 +4,8 @@ import CardLandscape from "../../component/CardLandscape";
 import CardPortrait from "../../component/CardPortrait";
 
 
-import Navbar from "../../component/Navbar";
-import Footer from "../../component/Footer";
+import Navbar from "../../component/navbar";
+import Footer from "../../component/footer";
 import GenreDropdown from "../../component/GenreDropdown";
 
 

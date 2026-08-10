@@ -5,8 +5,8 @@ import CardPortrait from "../../component/CardPortrait";
 
 import { datadaftarSaya } from "../data-film/data-film-dashboard";
 
-import Navbar from "../../component/Navbar";
-import Footer from "../../component/Footer";
+import Navbar from "../../component/navbar";
+import Footer from "../../component/footer";
 
 
 import DetailFilm from "../../component/DetailFilm";

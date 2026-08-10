@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./pembayaran.css";
-import Navbar from "../../component/Navbar";
-import Footer from "../../component/Footer";
+import Navbar from "../../component/navbar";
+import Footer from "../../component/footer";
 
 import visaIcon from "../../assets/svg-global/icon-visa.svg"
 import masterCard from "../../assets/svg-global/icon-mastercard.svg";

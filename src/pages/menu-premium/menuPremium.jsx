@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import "./menuPremium.css";
-import Navbar from "../../component/Navbar";
-import Footer from "../../component/Footer";
+import Navbar from "../../component/navbar";
+import Footer from "../../component/footer";
 
 
 import iconDownload from "../../assets/svg-global/icon-download.svg";
