@@ -1,7 +1,6 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
 
-// Perhatikan: Jalurnya sekarang "../assets" karena file ini ada di dalam folder component
 import logoChild from "../assets/svg-global/logo-child.svg";
 import iconProfile from "../assets/icon-dashboard/icon-profile.png";
 import arrowUp from "../assets/svg-global/arrow-up.svg";
@@ -9,11 +8,32 @@ import arrowDown from "../assets/svg-global/arrow-down.svg";
 import profilIcon from "../assets/svg-global/profil-icon.svg";
 import starIcon from "../assets/svg-global/star-icon.svg";
 import logoutIcon from "../assets/svg-global/logout-icon.svg";
+import "./navbar.css";
 
-// KITA BUAT PROPS BERNAMA "menuAktif"
 export default function Navbar({ menuAktif }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  const [avatarNav, setAvatarNav] = useState(() => {
+    const saved = localStorage.getItem("profil_foto");
+    return saved && saved.trim() !== "" ? saved : iconProfile;
+  });
+
+  useEffect(() => {
+    const tangkapFotoBaru = () => {
+      const fotoBaru = localStorage.getItem("profil_foto");
+      if (fotoBaru) {
+        setAvatarNav(fotoBaru);
+      }
+    };
+
+    window.addEventListener("avatarBerubah", tangkapFotoBaru);
+    return () => {
+      window.removeEventListener("avatarBerubah", tangkapFotoBaru);
+    };
+  }, []);
 
   return (
     <nav className="container-nav">
@@ -26,7 +46,6 @@ export default function Navbar({ menuAktif }) {
           style={{ cursor: "pointer" }}
         />
         <div className="menu-nav">
-          {/* Kalau props menuAktif isinya "series", tebalkan dan putihkan hurufnya! */}
           <span
             className="nav-link-text"
             onClick={() => navigate("/series")}
@@ -68,26 +87,54 @@ export default function Navbar({ menuAktif }) {
           className="profile-trigger"
           onClick={() => setIsProfileOpen(!isProfileOpen)}
         >
-          <img src={iconProfile} className="icon-profile" alt="profile" />
+          <img
+            src={avatarNav}
+            className="icon-profile"
+            alt="profile"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = iconProfile;
+            }}
+            style={{
+              borderRadius: "50%",
+              objectFit: "cover",
+              width: "44px",
+              height: "44px",
+            }}
+          />
           <img
             src={isProfileOpen ? arrowUp : arrowDown}
             className="arrow-icon"
             alt="arrow"
           />
         </div>
+        
         {isProfileOpen && (
           <div className="dropdown-menu">
-            <NavLink to="/menuProfile" className="menu-item active">
+            
+
+            <NavLink to="/menuProfile" className="menu-item">
               <img src={profilIcon} alt="profil" className="menu-icon" />
-              <span>Profil Saya</span>
+              <span style={{ 
+                color: location.pathname === "/menuProfile" ? "#3b82f6" : "#e5e5e5" 
+              }}>
+                Profil Saya
+              </span>
             </NavLink>
+            
+
             <NavLink to="/menuPremium" className="menu-item">
               <img src={starIcon} alt="premium" className="menu-icon" />
-              <span>Ubah Premium</span>
+              <span style={{ 
+                color: location.pathname === "/menuPremium" ? "#3b82f6" : "#e5e5e5" 
+              }}>
+                Ubah Premium
+              </span>
             </NavLink>
+            
             <NavLink to="/" className="menu-item">
               <img src={logoutIcon} alt="logout" className="menu-icon" />
-              <span>Keluar</span>
+              <span style={{ color: "#e5e5e5" }}>Keluar</span>
             </NavLink>
           </div>
         )}

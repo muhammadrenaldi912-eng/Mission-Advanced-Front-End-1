@@ -1,45 +1,74 @@
 import "./daftar-saya.css";
-import "../dashboard/dashboard.css";
+import { useState } from "react";
 import CardPortrait from "../../component/CardPortrait";
-import { dataRilisBaru } from "../data-film/data-film-dashboard";
+
+
+import { datadaftarSaya } from "../data-film/data-film-dashboard";
 
 import Navbar from "../../component/Navbar";
 import Footer from "../../component/Footer";
 
+
+import DetailFilm from "../../component/DetailFilm";
+import PremiumPopup from "../../component/PremiumPopup";
+
 export default function DaftarSaya() {
-  const daftarTontonan = [...dataRilisBaru, ...dataRilisBaru, ...dataRilisBaru];
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedFilm, setSelectedFilm] = useState(null);
+
+  const handleBukaModal = (filmData) => {
+    setSelectedFilm(filmData);
+    setIsModalOpen(true);
+  };
+
+
+  const [isPremiumOpen, setIsPremiumOpen] = useState(false);
+
+  const handleBukaPremium = () => {
+    setIsPremiumOpen(true);
+  };
 
   return (
-    <div
-      className="dashboard-layout"
-      style={{ backgroundColor: "#181a1c", minHeight: "100vh" }}
-    >
-      {/* PANGGIL NAVBAR & NYALAKAN MENU DAFTAR SAYA */}
+    <div className="dashboard-layout daftar-saya-page">
       <Navbar menuAktif="daftarsaya" />
 
-      {/* KONTEN UTAMA: DAFTAR SAYA */}
       <div className="daftar-saya-content">
-        <h2
-          className="daftar-saya-title"
-          style={{ color: "white", padding: "40px 50px 20px", margin: 0 }}
-        >
-          Daftar Saya
-        </h2>
-        <div className="daftar-saya-grid" style={{ padding: "0 50px 50px" }}>
-          {daftarTontonan.map((film, index) => (
-            <div key={index} className="grid-item">
+        <h2 className="daftar-saya-title">Daftar Saya</h2>
+
+        <div className="daftar-saya-grid">
+        
+          {datadaftarSaya.map((film, index) => (
+            <div key={index} className="grid-khusus">
               <CardPortrait
                 gambar={film.gambar}
                 epesodebaru={film.epesodebaru}
                 top10={film.top10}
+                premium={film.premium}
+                onOpenModal={() => handleBukaModal(film)}
+                onPlayClick={handleBukaPremium}
+                
               />
             </div>
           ))}
         </div>
       </div>
 
-      {/* PANGGIL FOOTER */}
       <Footer />
+
+
+      <DetailFilm
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        filmData={selectedFilm}
+        onPlayClick={handleBukaPremium}
+      />
+
+
+      <PremiumPopup
+        isOpen={isPremiumOpen}
+        onClose={() => setIsPremiumOpen(false)}
+      />
     </div>
   );
 }

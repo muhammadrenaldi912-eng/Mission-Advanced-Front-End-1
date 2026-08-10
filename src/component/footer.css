@@ -1,0 +1,136 @@
+/* Footer Desktop */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; 
+  gap: 40px;
+  padding: 60px 80px;
+  margin-top: 60px;
+  border-top: 1px solid #282828; 
+  background-color: #181818;
+  color: #9ca3af; 
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 200px;
+}
+
+.footer-logo {
+  width: 90px;
+}
+
+.footer-copyright {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.footer-header-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-header-mobile h4 {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+/* Hide arrow on desktop */
+.footer-arrow {
+  display: none; 
+  transition: transform 0.3s ease;
+}
+
+.genre-grid {
+  display: flex;
+  gap: clamp(20px, 4vw, 50px); 
+  flex-wrap: wrap;
+}
+
+.genre-column,
+.bantuan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.genre-column span,
+.bantuan-list span {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-size: 13px;
+}
+
+.genre-column span:hover,
+.bantuan-list span:hover {
+  color: white; 
+}
+
+.footer-right {
+  min-width: 150px;
+}
+
+
+/* Responsive: Mobile Accordion */
+@media (max-width: 768px) {
+  .footer-container { 
+    padding: 30px 20px; 
+    gap: 0; 
+    flex-direction: column; 
+    margin-top: 30px;
+  }
+  
+  .footer-left {
+    margin-bottom: 30px;
+  }
+
+  .footer-header-mobile {
+    cursor: pointer;
+    padding: 16px 0;
+  }
+
+  .footer-header-mobile h4 { 
+    font-size: 14px; 
+    margin-bottom: 0; 
+    color: #D1D5DB;
+  }
+
+  .footer-arrow {
+    display: block;
+  }
+
+  /* Accordion Animation */
+  .genre-grid,
+  .bantuan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-bottom: 0;   
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding-bottom 0.4s ease;
+  }
+
+  /* Open State */
+  .footer-middle.open .genre-grid,
+  .footer-right.open .bantuan-list {
+    max-height: 500px;
+    opacity: 1;
+    padding-bottom: 16px;
+  }
+
+  /* Arrow Rotation */
+  .footer-middle.open .footer-arrow,
+  .footer-right.open .footer-arrow {
+    transform: rotate(90deg);
+  }
+}

@@ -1,37 +1,117 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
 
-/* Wrapper utama konten (mengikuti padding standar dashboard) */
-.daftar-saya-content {
-  padding: 40px 50px; /* Jarak kiri-kanan menyesuaikan dashboard */
-  min-height: 80vh;   /* Agar footer tetap di bawah meski konten sedikit */
-  background-color: #181a1c; /* Latar gelap dasar aplikasi */
+.daftar-saya-page {
+  background-color: #181a1c;
+  min-height: 100vh;
+  margin-top: 60px
 }
 
-/* Judul Halaman */
+.daftar-saya-content {
+  padding: 120px 50px 50px 50px;
+}
+
 .daftar-saya-title {
   color: white;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 25px 0;
 }
 
-/* ==================================================== */
-/* MESIN GRID RAPI (TAMPILAN 6 KARTU PER BARIS)         */
-/* ==================================================== */
+
 .daftar-saya-grid {
   display: grid;
-  
-  /* KUNCI: Otomatis membagi kolom dengan lebar minimal 180px per kartu */
-  /* Jika layar lebar, otomatis 6 kolom. Jika mengecil, otomatis turun ke bawah */
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  
-  gap: 24px; /* Jarak spasi antar kartu (atas-bawah, kiri-kanan) */
+
+  grid-template-columns: repeat(6, max-content);
+  overflow: visible;
+  justify-content: start;
 }
 
-/* Memastikan kartu portrait di dalam grid memenuhi ruang kolomnya */
-.grid-item {
-  width: 100%;
-  display: flex;
-  justify-content: center;
+
+
+.daftar-saya-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  row-gap: 25px; 
+  column-gap: 18px;
+  overflow: visible;
+}
+
+.grid-khusus .card-portrait-container {
+  width: 275px !important;
+  height: 400px !important;
+  overflow: visible !important;
+}
+
+
+.grid-khusus {
+  overflow: visible;
+}
+
+
+.daftar-saya-content {
+  overflow: visible;
+}
+
+
+.daftar-saya-page {
+  overflow: visible;
+}
+
+/* Responsive: Tablet */
+@media (max-width: 1024px) {
+  .daftar-saya-content {
+    padding: 100px 30px 40px 30px;
+  }
+
+  .daftar-saya-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-khusus .card-portrait-container {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2/3;
+  }
+}
+
+/* Responsive: Mobile */
+@media (max-width: 768px) {
+  .daftar-saya-content {
+    padding: 90px 16px 30px 16px;
+  }
+
+  .daftar-saya-title {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .daftar-saya-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  .grid-khusus .card-portrait-container {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2/3;
+  }
+}
+
+/* Responsive: Small Mobile */
+@media (max-width: 480px) {
+  .daftar-saya-content {
+    padding: 80px 12px 24px 12px;
+  }
+
+  .daftar-saya-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .daftar-saya-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 8px;
+    row-gap: 12px;
+  }
 }

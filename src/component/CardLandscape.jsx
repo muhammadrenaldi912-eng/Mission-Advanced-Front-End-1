@@ -1,5 +1,7 @@
+import { useState, useRef, useCallback } from "react";
 import "./CardLandscape.css";
 import ArrowBottom from "../assets/svg-global/panah-bawah.svg";
+import starIcon from "../assets/svg-global/star-icon.svg";
 
 export default function CardLandscape({
   gambar,
@@ -7,26 +9,65 @@ export default function CardLandscape({
   rating,
   epesodebaru,
   top10,
-  premium, 
-  isOpen,
-  onToggle,
+  premium,
+  onOpenModal,
+  onPlayClick,
 }) {
+  /* Hover Delay State */
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [popupAlign, setPopupAlign] = useState("center"); // "center" | "left" | "right"
+  const hoverTimer = useRef(null);
+  const containerRef = useRef(null);
+
+  /* Viewport Edge Detection */
+  const detectEdge = useCallback(() => {
+    if (!containerRef.current) return "center";
+    const rect = containerRef.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    if (rect.left < 120) return "left";
+    if (rect.right > viewportWidth - 120) return "right";
+
+    return "center";
+  }, []);
+
+
+  const handleMouseEnter = () => {
+    hoverTimer.current = setTimeout(() => {
+      setPopupAlign(detectEdge());
+      setIsExpanded(true);
+    }, 600);
+  };
+
+
+  const handleMouseLeave = () => {
+    clearTimeout(hoverTimer.current);
+    setIsExpanded(false);
+  };
+
+  /* Popup Position Calculation */
+  const getPopupStyle = () => {
+    if (popupAlign === "left") {
+      return { left: "62%", right: "auto", transform: "translate(9%, -50%)" };
+    }
+    if (popupAlign === "right") {
+      return { left: "auto", right: "-35%", transform: "translate(0, -50%)" };
+    }
+    // default center
+    return { left: "auto%", right: "0", transform: "translate(-50%, -50%)" };
+  };
+
   return (
     <div
       className="card-landscape-container"
-      /* 1. Klik untuk membuka/mengaktifkan */
-      onClick={onToggle}
-      /* 2. Saat kursor keluar area kartu, otomatis tertutup */
-      onMouseLeave={() => {
-        if (isOpen) onToggle();
-      }}
-      style={{ position: "relative", zIndex: isOpen ? 9999 : 1 }}
+      ref={containerRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{ position: "relative", zIndex: isExpanded ? 9999 : 1 }}
     >
-      {/* KARTU BIASA */}
       <div className="wadah-landscape">
         <img src={gambar} alt={judul} className="foto-landscape" />
 
-        {/* LABEL PREMIUM (Hanya muncul jika premium={true}) */}
         {premium && <div className="label-premium-landscape">Premium</div>}
 
         {epesodebaru && <div className="epesode-baru">Episode Baru</div>}
@@ -34,13 +75,18 @@ export default function CardLandscape({
 
         <div className="info-landscape">
           <span className="judul-landscape">{judul}</span>
-          <span className="rating-landscape">⭐ {rating}/4.5</span>
+          <span className="rating-landscape">
+            <img src={starIcon} alt="Star" /> {rating}/5.0
+          </span>
         </div>
       </div>
 
-      {/* KARTU POP-UP MELAYANG */}
-      {isOpen && (
-        <div className="popup-card-landscape">
+      {/* Hover Popup Card */}
+      {isExpanded && (
+        <div
+          className="popup-card-landscape"
+          style={{ ...getPopupStyle(), top: "50%" }}
+        >
           <img
             src={gambar}
             alt="poster-popup"
@@ -49,10 +95,12 @@ export default function CardLandscape({
           <div className="popup-konten-landscape">
             <div className="popup-tombol-landscape">
               <div className="tombol-kiri">
-                <button className="btn-play">►</button>
+                <button className="btn-play" onClick={onPlayClick}>
+                  ►
+                </button>
                 <button className="btn-check">✓</button>
               </div>
-              <button className="btn-more">
+              <button className="btn-more" onClick={onOpenModal}>
                 <img src={ArrowBottom} alt="More" />
               </button>
             </div>

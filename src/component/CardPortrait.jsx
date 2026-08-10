@@ -1,24 +1,65 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import "./CardPortrait.css";
 
 import arrowBottom from "../assets/svg-global/panah-bawah.svg";
 
-export default function CardPortrait({ gambar, epesodebaru, top10, premium }) {
-  // Sakelar untuk mendeteksi apakah kartu sedang diklik/dibuka
-  const [isPopUp, setIsPopUp] = useState(false);
+export default function CardPortrait({ gambar, epesodebaru, top10, premium, onOpenModal, onPlayClick }) {
+
+  /* Hover Delay State */
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [popupAlign, setPopupAlign] = useState("center"); // "center" | "left" | "right"
+  const hoverTimer = useRef(null);
+  const containerRef = useRef(null);
+
+  /* Viewport Edge Detection */
+  const detectEdge = useCallback(() => {
+    if (!containerRef.current) return "center";
+    const rect = containerRef.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    if (rect.left < 120) return "left";
+    if (rect.right > viewportWidth - 120) return "right";
+
+    return "center";
+  }, []);
+
+
+  const handleMouseEnter = () => {
+    hoverTimer.current = setTimeout(() => {
+      setPopupAlign(detectEdge());
+      setIsExpanded(true);
+    }, 600);
+  };
+
+
+  const handleMouseLeave = () => {
+    clearTimeout(hoverTimer.current);
+    setIsExpanded(false);
+  };
+
+  /* Popup Position Calculation */
+  const getPopupStyle = () => {
+    if (popupAlign === "left") {
+      return { left: "56%", right: "auto", transform: "translate(2%, -50%)" };
+    }
+    if (popupAlign === "right") {
+      return { left: "auto", right: "-43%", transform: "translate(0, -50%)" };
+    }
+    // default center
+    return { left: "auto%", right: "0", transform: "translate(-50%, -50%)" };
+  };
 
   return (
     <div
       className="card-portrait-container"
-      onClick={() => setIsPopUp(!isPopUp)}
-      onMouseLeave={() => setIsPopUp(false)}
-      /* KUNCI PERBAIKANNYA DI SINI: Naikkan kasta saat pop-up aktif */
-      style={{ zIndex: isPopUp ? 999 : 1 }}
+      ref={containerRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{ zIndex: isExpanded ? 999 : 1 }}
     >
-      {/* KARTU ASLI (BAWAHAN) */}
+      
       <img src={gambar} alt="poster-film" className="foto-portrait" />
 
-      {/* LABEL PREMIUM (Hanya muncul jika premium={true} dipanggil dari data series) */}
       {premium && <div className="label-premium-portrait">Premium</div>}
 
       {epesodebaru && (
@@ -27,34 +68,31 @@ export default function CardPortrait({ gambar, epesodebaru, top10, premium }) {
       {top10 && (
         <div className="label-top10-portrait">
           Top
-          <br />
-          10
+          <span> 10</span>
         </div>
       )}
 
-      {/* ========================================== */}
-      {/* KARTU POP-UP (MUNCUL KALAU DIKLIK)          */}
-      {/* ========================================== */}
-      {isPopUp && (
-        <div className="popup-card">
+      {/* Hover Popup Card */}
+      {isExpanded && (
+        <div className="popup-card" style={{ ...getPopupStyle(), top: "50%" }}>
           <img src={gambar} alt="poster-popup" className="popup-gambar" />
 
           <div className="popup-konten">
-            {/* Area Tombol */}
+
             <div className="popup-tombol">
               <div className="tombol-kiri">
-                <button className="btn-play">▶</button>
+                <button className="btn-play" onClick={onPlayClick}>▶</button>
                 <button className="btn-check">✓</button>
               </div>
-              <button className="btn-more">
+              <button className="btn-more" onClick={onOpenModal}>
                 <img src={arrowBottom} />
               </button>
             </div>
 
-            {/* Area Info Umur & Episode */}
+
             <div className="popup-info">
               <span className="umur">13+</span>
-              <span className="episode">2j 32m</span>
+              <span className="episode">16 Episode</span>
             </div>
 
             <div className="popup-genre">

@@ -1,0 +1,428 @@
+/* Profile Layout */
+.profil-container {
+  color: #fff;
+  min-height: 100vh;
+  padding: 100px 80px 60px 60px;
+}
+
+.profil-top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+/* Left Side */
+.profil-left {
+  flex: 1;
+}
+
+/* Right Side */
+.profil-right {
+  flex: 0 0 510px;
+}
+
+.profil-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+/* Profile Avatar */
+.profil-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.avatar-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.btn-ubah-foto {
+  background-color: transparent;
+  border: 1px solid #0063f7;
+  color: #0063f7;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-ubah-foto:hover {
+  background-color: #0063f7;
+  color: #fff;
+}
+
+.maks-size {
+  font-size: 12px;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Profile Form */
+.profil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.input-box {
+  background-color: #222629; 
+  border: 1px solid #333;
+  border-radius: 8px;
+  height: 64px;
+  width: 80%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 50px 8px 16px;
+  position: relative;
+}
+
+.input-box label {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 2px;
+}
+
+.input-box input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+}
+
+.icon-edit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.icon-edit:hover {
+  color: #fff;
+}
+
+.btn-simpan-profil {
+  background-color: rgba(9, 20, 122, 1);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+.btn-simpan-profil:hover {
+  background-color: #0051cc;
+}
+
+/* Non-Premium Card */
+.non-premium {
+  background-color: rgba(61, 65, 66, 1);
+  border-radius: 12px;
+  padding: 24px;
+  width: 514px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  right: 250px;
+  margin: 70px;
+}
+
+.non-premium-content {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  width: 412px;
+}
+
+.warning-icon {
+  font-size: 32px;
+}
+
+.non-premium-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.non-premium-desc {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.btn-mulai-langganan {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  
+  display: block; 
+  margin-left: auto; 
+  
+  margin-top: 30px;
+}
+
+.btn-mulai-langganan:hover {
+  background-color: #444;
+}
+
+/* Premium Card */
+.premium-card {
+  background: linear-gradient(135deg, rgba(83, 112, 212, 1) 0%, rgba(25, 45, 183, 1) 100%);
+  border-radius: 12px;
+  padding: 24px;
+  width: 514px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  right: 250px;
+  margin: 70px;
+
+}
+
+.badge-aktif {
+  background-color: #D1D5DB;
+  color: #1E3A8A;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.premium-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.premium-desc {
+  font-size: 13px;
+  color: #E5E7EB;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.premium-expiry {
+  font-size: 13px;
+  color: #9CA3AF;
+}
+
+/* My List Section */
+.profil-bottom-section {
+  margin-top: 40px;
+}
+
+.daftar-saya-header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  width: 100%; 
+  margin-bottom: 25px;
+}
+
+.daftar-saya-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0; 
+}
+
+.lihat-semua {
+ padding-top: 15px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.lihat-semua:hover {
+  text-decoration: underline;
+}
+
+.daftar-saya-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; 
+}
+
+
+/* Poster Sizing Override */
+.daftar-saya-grid .grid-item {
+  height: 450px !important; 
+}
+
+
+.daftar-saya-grid .grid-item > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Responsive: Tablet & Mobile */
+@media (max-width: 900px) {
+  .profil-container {
+    padding: 80px 20px 40px 20px;
+  }
+  
+  .profil-top-section {
+    flex-direction: column-reverse;
+    gap: 30px; 
+  }
+
+  .profil-left, .profil-right {
+    flex: none; 
+    width: 100%;
+    max-width: 100%; 
+  }
+
+
+  .non-premium, .premium-card {
+    width: 100%;
+    margin: 0;
+    right: auto;
+  }
+  .non-premium-content {
+    width: 100%;
+  }
+
+
+  .input-box {
+    width: 100%;
+  }
+
+  .profil-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profil-container {
+    padding: 80px 16px 30px 16px; 
+  }
+
+  .profil-top-section {
+    gap: 24px; 
+  }
+
+  .profil-title {
+    font-size: 20px; 
+    margin-bottom: 16px;
+  }
+
+  .avatar-img {
+    width: 76px; 
+    height: 76px;
+  }
+.lihat-semua{
+  display: none;
+}
+  .profil-avatar-row {
+    gap: 16px;
+    margin-bottom: 24px; 
+  }
+
+  .btn-ubah-foto {
+    font-size: 12px;
+    padding: 6px 16px;
+  }
+
+  .maks-size {
+    font-size: 11px;
+  }
+
+  .profil-form {
+    gap: 16px; 
+  }
+
+  .input-box {
+    height: 56px; 
+  }
+
+  .input-box label {
+    font-size: 11px;
+  }
+
+  .input-box input {
+    font-size: 14px;
+  }
+
+  .non-premium-title {
+    font-size: 14px;
+  }
+  
+  .non-premium-desc {
+    font-size: 12px;
+  }
+
+  /* Premium Card Mobile */
+  .premium-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .badge-aktif {
+    font-size: 12px;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+  }
+  .premium-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .premium-desc {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .premium-expiry {
+    font-size: 12px;
+  }
+
+  /* My List Grid Mobile */
+  .daftar-saya-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .daftar-saya-grid .grid-item {
+    height: 180px !important;
+  }
+}

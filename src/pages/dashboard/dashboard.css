@@ -4,10 +4,6 @@
   box-sizing: border-box;
 }
 
-nav {
-  position: relative;
-  z-index: 999;
-}
 .dashboard-layout {
   width: 100%;
   min-height: 100vh;
@@ -15,120 +11,7 @@ nav {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.container-nav {
-  background-color: #181818;
-  width: 100%;
-  height: 70px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0px 60px;
-  box-sizing: border-box;
-  z-index: 1000;
-}
-
-.nav-left {
-  display: flex;
-  align-items: center;
-  gap: 50px;
-}
-
-.logochild {
-  height: 32px;
-  cursor: pointer;
-}
-
-.menu-nav {
-  display: flex;
-  gap: 40px;
-}
-
-.nav-link-text {
-  color: #e5e5e5;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.nav-link-text:hover {
-  color: #ffffff;
-}
-
-.profile-wrapper {
-  position: relative;
-}
-
-.profile-trigger {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-
-.icon-profile {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.arrow-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.dropdown-menu {
-  position: absolute;
-  top: 55px;
-  right: 0;
-  background-color: #141414;
-  border: 1px solid #2a2a2a;
-  border-radius: 4px;
-  padding: 10px 0;
-  width: 170px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
-}
-
-.dropdown-menu a.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.menu-icon {
-  width: 18px;
-  height: 18px;
-}
-
-.dropdown-menu a.menu-item span {
-  font-size: 14px;
-  color: #e5e5e5;
-  font-weight: 500;
-}
-
-.dropdown-menu a.menu-item:hover {
-  background-color: #2b2b2b;
-}
-
-.dropdown-menu a.menu-item:hover span {
-  color: #ffffff;
-}
-
-.dropdown-menu a.menu-item.active span {
-  color: #3b82f6;
-}
-/* 1. WADAH UTAMA (Meja Perakitan) */
-/* Kita panggil class .film-utama dari JSX-mu untuk jadi patokan koordinat absolut */
+/* Hero Banner */
 .film-utama {
   position: relative;
   width: 100%;
@@ -136,24 +19,22 @@ nav {
   background-color: #181818;
 }
 
-/* 2. GAMBAR BANNER */
+/* Banner Image */
 .top-film {
   width: 100%;
   height: auto;
-  display: block; /* Menghilangkan celah aneh di bawah gambar */
+  display: block; 
 }
 
-/* 3. WADAH TEKS (Dikunci Absolute ke Bawah Gambar) */
+/* Hero Text Overlay */
 .value-top {
   position: absolute;
-  bottom: 0; /* KUNCI PRESISI: Selalu menempel di dasar gambar */
+  bottom: 0;
   left: 0;
   width: 100%;
   color: white;
   padding: 0 clamp(20px, 5vw, 80px) clamp(20px, 4vw, 50px);
   box-sizing: border-box;
-
-  /* Opsional: Memberi sedikit bayangan gradasi hitam di bawah teks agar selalu terbaca jelas */
   background: linear-gradient(
     to top,
     rgba(24, 24, 24, 1) 0%,
@@ -181,24 +62,18 @@ nav {
 .wraper-top {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* KUNCI 1: Ubah flex-end menjadi center agar sejajar tengah */
+  align-items: center; 
   flex-wrap: nowrap;
   gap: 20px;
-  padding-top: clamp(
-    20px,
-    3vw,
-    40px
-  ); /* KUNCI 2: Pindahkan jarak atas teks ke sini */
+  padding-top: clamp(20px, 3vw, 40px); 
 }
 
 .container-top {
   gap: 10px;
   display: flex;
   flex-wrap: wrap;
-  /* HAPUS padding-top dari sini karena sudah dipindah ke wraper-top */
 }
 
-/* 5. DESAIN TOMBOL + EFEK HOVER */
 .play-top {
   width: 93px;
   height: 45px;
@@ -212,13 +87,12 @@ nav {
   color: white;
   letter-spacing: 0.2px;
   cursor: pointer;
-  transition: all 0.3s ease; /* Transisi animasi mulus */
+  transition: all 0.3s ease; 
 }
 
-/* Efek Hover Tombol Main */
 .play-top:hover {
-  background-color: rgba(30, 50, 200, 1); /* Warna lebih terang */
-  transform: scale(1.05); /* Membesar sedikit */
+  background-color: rgba(30, 50, 200, 1); 
+  transform: scale(1.05); 
 }
 
 .selengkapnya-top {
@@ -238,7 +112,6 @@ nav {
   transition: all 0.3s ease;
 }
 
-/* Efek Hover Tombol Selengkapnya */
 .selengkapnya-top:hover {
   background-color: rgb(90, 91, 100);
   transform: scale(1.05);
@@ -259,13 +132,9 @@ nav {
   cursor: default;
 }
 
-/* Efek Hover Tanda 18+ (Teks jadi hitam, background putih) */
-
-
-/* 6. ICON SPEAKER + HOVER */
+/* Speaker Icon */
 .speaker-aktive {
   display: flex;
-  /* HAPUS margin-bottom: 5px dari sini agar posisinya netral murni */
 }
 
 .icon-speaker {
@@ -275,37 +144,29 @@ nav {
   transition: all 0.3s ease;
 }
 
-/* Efek Hover Speaker (Membesar & Sedikit Transparan) */
 .icon-speaker:hover {
   transform: scale(1.1);
   opacity: 0.8;
 }
 
-/* ========================================== */
-/* 1. MENGHILANGKAN GARIS SCROLLBAR BAWAH     */
-/* ========================================== */
+/* Hide Scrollbar */
 .hilangkan-scrollbar::-webkit-scrollbar {
-  display: none; /* Menyembunyikan di Chrome, Safari, Opera */
+  display: none; 
 }
 
 .hilangkan-scrollbar {
-  -ms-overflow-style: none; /* Menyembunyikan di IE / Edge */
-  scrollbar-width: none; /* Menyembunyikan di Firefox */
+  -ms-overflow-style: none; 
+  scrollbar-width: none; 
 }
 
-/* ========================================== */
-/* 2. POSISI & DESAIN TOMBOL PANAH (MELAYANG) */
-/* ========================================== */
+/* Slider Arrow Buttons */
 .panah-slider {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 1000;
-
-  /* PERUBAHAN DI SINI: Tanpa border, warna abu-abu gelap transparan */
+  z-index: 999;
   background-color: rgba(40, 40, 40, 0.8);
   border: none;
-
   border-radius: 50%;
   width: 45px;
   height: 45px;
@@ -317,15 +178,9 @@ nav {
 }
 
 .panah-slider:hover {
-  background-color: rgba(
-    80,
-    80,
-    80,
-    0.9
-  ); /* Sedikit lebih terang saat disentuh */
+  background-color: rgba(80, 80, 80, 0.9);
   transform: translateY(-50%) scale(1.1);
 }
-/* Mengunci posisi panah di garis batas tepi (Setengah di luar, setengah di foto) */
 .panah-kiri {
   left: -22px;
 }
@@ -334,236 +189,139 @@ nav {
   right: -22px;
 }
 
-/* Memastikan ikon gambar panah di dalamnya tidak kebesaran */
 .panah-slider img {
   width: 16px;
   height: 16px;
   object-fit: contain;
- 
 }
 
-/* Container teks judul agar berada di depan container kartu */
 .container-deretan-film h3 {
-  position: relative; /* Wajib untuk z-index */
-  z-index: 100; /* Beri kasta tumpukan tinggi */
-   font-size: 32px;
-   padding-top: 40px
-}
-
-/* Container kartu agar berada di belakang container teks */
-.container-deretan-film {
-  position: relative; /* Wajib untuk z-index */
-  z-index: 1; /* Beri kasta tumpukan rendah */
-}
-
-/* ========================================== */
-/* FOOTER STYLES                              */
-/* ========================================== */
-.footer-container {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap; /* KUNCI RESPONSIVE: Otomatis melipat ke bawah di HP */
-  gap: 40px;
-  padding: clamp(30px, 5vw, 60px) clamp(20px, 5vw, 80px);
-  margin-top: 60px;
-  border-top: 1px solid #282828; /* Garis tipis pembatas di atas footer */
-  background-color: #181818;
-  color: #9ca3af; /* Warna teks abu-abu redup */
-  font-size: 14px;
-}
-
-/* --- Area Kiri (Logo) --- */
-.footer-left {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  min-width: 200px;
-}
-
-.footer-logo {
-  width: 90px;
-}
-
-.footer-copyright {
-  margin: 0;
-  line-height: 1.5;
-  font-size: 13px;
-}
-
-/* --- Area Tengah (Genre) & Kanan (Bantuan) --- */
-.footer-middle h4,
-.footer-right h4 {
-  color: white;
-  font-size: 16px;
+  position: relative; 
+  z-index: 100; 
+  font-size: 35px;
+  padding-top: 40px;
   font-weight: 500;
-  margin-top: 0;
-  margin-bottom: 25px;
 }
 
-.genre-grid {
-  display: flex;
-  gap: clamp(20px, 4vw, 50px); /* Jarak dinamis antar kolom genre */
-  flex-wrap: wrap;
+.container-deretan-film {
+  position: relative; 
+  z-index: 1;
 }
 
-.genre-column,
-.bantuan-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+/* Responsive: Tablet & Mobile */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .container-deretan-film h3 {
+    font-size: 26px;
+    padding-top: 28px;
+  }
+  .panah-slider {
+    width: 38px;
+    height: 38px;
+  }
+  .panah-slider img {
+    width: 14px;
+    height: 14px;
+  }
+  .play-top {
+    width: 80px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .selengkapnya-top {
+    height: 40px;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  .container-top span {
+    width: 44px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .icon-speaker {
+    width: 38px;
+    height: 38px;
+  }
 }
 
-/* Efek Tombol pada Teks Footer */
-.genre-column span,
-.bantuan-list span {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.genre-column span:hover,
-.bantuan-list span:hover {
-  color: white; /* Menyala jadi putih saat disentuh mouse */
-}
-
-/* Memastikan area kanan tidak terlalu terhimpit */
-.footer-right {
-  min-width: 150px;
-}
-
-/* =========================================
-   5. resposive Navbar
-========================================= */
+/* Mobile */
 @media (max-width: 768px) {
-  .container-nav {
-    padding: 0px 15px;
-    height: 60px;
+  .film-utama { 
+    margin-top: 60px; 
+    display: flex;
+    flex-direction: column; 
+  }
+  
+  .top-film {
+    width: 100% !important;
+    height: 100% !important; 
+    max-height: 450px !important;
+    object-fit: cover !important; 
+    object-position: top center !important; 
   }
 
-  .nav-left {
-    gap: 15px;
+  .value-top {
+    position: relative !important; 
+    bottom: auto !important; 
+    margin-top: -110px !important; 
+    padding: 50px 20px 10px 20px !important; 
+    background: linear-gradient(to top, rgba(24, 24, 24, 1) 0%, rgba(24, 24, 24, 0.9) 40%, rgba(24, 24, 24, 0) 100%) !important;
   }
 
-  .logochild {
-    height: 18px;
+  .value-top h3 {
+    font-size: 26px !important;
+    margin-bottom: 6px !important;
   }
 
-  .menu-nav {
-    gap: 12px;
+  .value-top p {
+    font-size: 12px !important;
+    padding-top: 0 !important;
+    margin-bottom: 14px !important;
+    line-height: 1.4 !important;
+
+
+    display: -webkit-box !important;
+    line-clamp: 2 !important;      
+    -webkit-line-clamp: 2 !important;   
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
   }
 
-  .nav-link-text {
-    font-size: 11px;
+  .wraper-top { padding-top: 0 !important; width: 100%; }
+  .container-top { gap: 8px; flex-wrap: nowrap; }
+
+
+  .play-top { width: 75px; height: 32px; font-size: 12px; }
+  .selengkapnya-top { height: 32px; font-size: 12px; padding: 0 12px; gap: 6px; }
+  .container-top span { width: 32px; height: 32px; font-size: 11px; border-radius: 50%; padding: 0; min-width: 32px; }
+  .icon-speaker { width: 32px; height: 32px; }
+
+  /* Slider Section */
+  .container-deretan-film h3 {
+    font-size: 18px !important;
+    padding-top: 15px !important; 
+    margin-top: 5px !important; 
+    margin-bottom: 12px !important; 
   }
 
-  .profile-trigger {
-    gap: 6px;
-  }
 
-  .icon-profile {
-    width: 26px;
-    height: 26px;
-  }
-
-  .arrow-icon {
-    width: 12px;
-    height: 12px;
-  }
-
-  .dropdown-menu {
-    top: 45px;
-    width: 140px;
-  }
-
-  .dropdown-menu a.menu-item span {
-    font-size: 12px;
-  }
-
-  .menu-icon {
-    width: 16px;
-    height: 16px;
-  }
+  .panah-slider { width: 32px; height: 32px; }
+  .panah-kiri { left: -16px; }
+  .panah-kanan { right: -16px; }
+  .panah-slider img { width: 12px; height: 12px; }
 }
 
-/* =========================================
-   5. resposive Main
-========================================= */
-@media (max-width: 708px) {
-  .container-top {
-    min-height: unset;
-    width: 100%;
-    height: 100%;
-
-    .container-top .img-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
-
-    .content-overlay {
-      padding: 0 16px 16px 16px;
-      /* KUNCI 4: Gradien hitam dinaikkan sangat tinggi (50%) untuk menutupi 
-       kekosongan ruang di bawah gambar, sehingga teks punya pijakan gelap */
-    }
-
-    /* --- UKURAN TEKS & TOMBOL --- */
-    .content-overlay h1 {
-      font-size: 1.25rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .content-overlay p {
-      font-size: 0.75rem;
-      margin-bottom: 0.8rem;
-      line-height: 1.3;
-
-      display: -webkit-box !important;
-      -webkit-line-clamp: 3 !important;
-      line-clamp: 3 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .banner-actions {
-      gap: 6px;
-      flex-wrap: nowrap;
-      width: 100%;
-    }
-
-    .btn-mulai {
-      padding: 6px 12px;
-      font-size: 0.75rem;
-    }
-
-    .btn-selengkapnya {
-      padding: 6px 12px;
-      font-size: 0.75rem;
-      gap: 4px;
-    }
-
-    .btn-selengkapnya img,
-    .btn-selengkapnya svg {
-      width: 12px;
-      height: 12px;
-    }
-
-    .badge-age {
-      width: 26px;
-      height: 26px;
-      min-width: 26px;
-      border-radius: 50%;
-      font-size: 0.6rem;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      margin-right: auto !important;
-    }
-
-    .banner-actions > img:last-child {
-      width: 26px;
-      height: 26px;
-      min-width: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 50%;
-      padding: 4px;
-    }
+/* Small Mobile */
+@media (max-width: 480px) {
+  .container-deretan-film h3 {
+    font-size: 16px !important;
+    padding-top: 20px !important;
+    margin-bottom: 10px !important;
   }
+  .panah-slider { width: 28px; height: 28px; }
+  .panah-kiri { left: -14px; }
+  .panah-kanan { right: -14px; }
+  .panah-slider img { width: 10px; height: 10px; }
 }

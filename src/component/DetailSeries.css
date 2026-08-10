@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background-color: #181A1C;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Hide Scrollbar */
+.modal-content::-webkit-scrollbar {
+  display: none;
+}
+.modal-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Close Button */
+.btn-close-modal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #141414;
+  color: #aaa;
+  border: 1px solid #333;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.btn-close-modal:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* Hero Section */
+.modal-hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #181A1C 0%, rgba(24, 26, 28, 0.7) 25%, transparent 70%);
+}
+
+.hero-info {
+  position: absolute;
+  bottom: 20px;
+  left: 40px;
+  right: 40px;
+  z-index: 10;
+}
+
+.hero-info h2 {
+  font-size: 36px;
+  color: white;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Button Layout */
+.hero-buttons-wrapper {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%;
+}
+
+.hero-buttons-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Play Button */
+.btn-mulai {
+  background-color: #132e78; 
+  color: white;
+  border: none;
+  padding: 8px 36px;
+  border-radius: 20px; 
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-mulai:hover {
+  background-color: #2563EB;
+}
+
+/* Circle Buttons */
+.btn-circle-outline {
+  background-color: transparent;
+  border: 1px solid #aaa;
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  transition: 0.2s ease;
+}
+
+.btn-circle-outline:hover {
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Volume Button */
+.btn-volume {
+  border-radius: 0;
+  border: none;
+}
+
+/* Metadata & Synopsis */
+.modal-body {
+  padding: 10px 40px 40px 40px;
+}
+
+.info-grid {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.info-left {
+  flex: 5.5; 
+}
+
+.info-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #D1D5DB;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+/* Age Rating Badge */
+.age-rating {
+  border: 1px solid #9CA3AF;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sinopsis {
+  color: #D1D5DB;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Cast & Genre */
+.info-right {
+  flex: 4.5; 
+  display: flex !important;
+  flex-direction: column !important; 
+  gap: 12px !important; 
+}
+
+.info-row {
+  display: grid !important; 
+  grid-template-columns: 110px 1fr !important; 
+  align-items: flex-start !important; 
+  width: 100% !important;
+}
+
+.info-label {
+  color: #9CA3AF !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.info-value {
+  color:rgba(255, 255, 255, 1) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+/* Episode List */
+.episode-section {
+  margin-top: 30px;
+}
+
+.episode-header-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Episode Row */
+.episode-item {
+  display: flex;
+  align-items: center;
+  padding: 20px 15px;
+  border-bottom: 1px solid #282828;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 8px;
+}
+
+/* Episode Hover & Active State */
+.episode-item:hover,
+.episode-item:first-child { 
+  background-color: #2A2C30;
+}
+
+.ep-number {
+  color: #D1D5DB;
+  font-size: 18px;
+  font-weight: 600;
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Episode Thumbnail */
+.ep-thumbnail {
+  width: 140px;
+  height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.ep-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.progress-bar-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #E50914;
+  border-radius: 0 2px 2px 0;
+}
+
+.ep-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ep-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.ep-title-row h4 {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ep-duration {
+  color: #9CA3AF;
+  font-size: 12px;
+}
+
+.ep-details p {
+  color: #9CA3AF;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive: Mobile */
+@media (max-width: 768px) {
+
+  .modal-overlay {
+    padding: 10px;
+  }
+  .modal-content { 
+    max-height: 90vh; 
+    border-radius: 8px !important;
+  }
+  
+  /* Hero Section */
+  .modal-hero { height: 220px; }
+  .hero-info { left: 16px; right: 16px; bottom: 12px; }
+  
+  /* Hero Title */
+  .hero-info h2 { 
+    font-size: 20px !important; 
+    margin-bottom: 12px !important; 
+  }
+  
+  /* Hero Buttons */
+  .btn-mulai { padding: 6px 18px !important; font-size: 12px !important; }
+  .btn-circle-outline { width: 32px !important; height: 32px !important; }
+  .plus-icon { font-size: 18px !important; }
+  .volume-icon { width: 14px !important; height: 14px !important; }
+
+  /* Body Content */
+  .modal-body { padding: 16px; }
+  
+  /* Info Grid Stack */
+  .info-grid { 
+    flex-direction: column; 
+    gap: 16px; 
+    margin-bottom: 24px; 
+  }
+  
+  .info-meta { font-size: 12px !important; margin-bottom: 12px; gap: 12px; }
+  .age-rating { width: 24px !important; height: 24px !important; font-size: 10px !important; }
+  .sinopsis { font-size: 12px !important; }
+  
+  /* Info Row Labels */
+  .info-row { grid-template-columns: 85px 1fr !important; }
+  .info-label, .info-value { font-size: 11px !important; }
+
+  /* Episode List Mobile */
+  .episode-header-title { font-size: 15px !important; margin-bottom: 12px !important; }
+  
+  .episode-item { padding: 12px 0px !important; }
+  
+  .ep-number { 
+    width: 24px !important; 
+    font-size: 14px !important; 
+  }
+  
+  /* Episode Thumbnail Mobile */
+  .ep-thumbnail { 
+    display: block !important; 
+    width: 90px !important; 
+    height: 52px !important; 
+    margin-right: 12px !important; 
+  }
+  
+  .ep-title-row h4 { font-size: 12px !important; }
+  .ep-duration { font-size: 10px !important; }
+  
+  .ep-details p { 
+    font-size: 11px !important; 
+    margin-top: 2px !important;
+  }
+}

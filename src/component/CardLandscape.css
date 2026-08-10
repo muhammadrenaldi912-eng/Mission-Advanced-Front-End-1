@@ -1,10 +1,8 @@
-/* ==================================================== */
-/* 1. PEMBUNGKUS PALING LUAR                             */
-/* ==================================================== */
+
 .card-landscape-container {
   position: relative;
-  width: 445px;
-  height: 250px;
+  width: 438px;
+  height: 234px;
   flex-shrink: 0;
   border-radius: 8px;
   cursor: pointer;
@@ -16,9 +14,7 @@
   transition: transform 0.3s ease-in-out;
 }
 
-/* ==================================================== */
-/* 2. KARTU ASLI BAWAHAN                                */
-/* ==================================================== */
+
 .wadah-landscape {
   position: relative;
   width: 100%;
@@ -29,21 +25,21 @@
 }
 
 .foto-landscape {
-  width: 100%;
-  height: 100%;
+  width: 100%;    
+  height: 100%;   
   object-fit: cover;
 }
 
-/* LABEL EPISODE BARU & TOP 10 */
+
 .epesode-baru {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background-color: #1a3673;
+  top: 16px;
+  left: 16px;
+  background-color: rgba(26, 54, 115, 1);
   color: white;
-  padding: 4px 12px;
-  font-size: 12px;
-  font-weight: bold;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 500;
   border-radius: 20px;
   z-index: 5;
 }
@@ -52,7 +48,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background-color: #e50914;
+  background-color: rgba(229, 9, 20, 1);
   color: white;
   padding: 4px 8px;
   font-size: 14px;
@@ -63,7 +59,7 @@
   line-height: 1.2;
 }
 
-/* INFO JUDUL & RATING */
+/* Title & Rating */
 .info-landscape {
   position: absolute;
   bottom: 0;
@@ -76,43 +72,53 @@
   background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
   color: white;
 }
+
 .judul-landscape {
   font-size: 0.95rem;
   font-weight: 500;
 }
+
 .rating-landscape {
-  font-size: 0.85rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
 }
 
-/* ==================================================== */
-/* 3. KARTU POP-UP ALA NETFLIX (SUPER SMOOTH)           */
-/* ==================================================== */
+.rating-landscape img {
+  width: 13px;
+  height: 12px;
+  margin-right: 4px;
+}
+
+
+/* Popup Card */
+
 .popup-card-landscape {
   position: absolute;
   top: 50%;
   left: 50%;
-
-  /* Ukuran dibuat pas menutupi kartu dengan proporsi elegan */
   width: 100%;
   height: fit-content;
-
   background-color: #181a1c;
   border-radius: 18px;
-
   display: flex;
   flex-direction: column;
   overflow: hidden;
   cursor: pointer;
   z-index: 999;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
   animation: smoothPopup 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  
 }
 
 .popup-gambar-landscape {
-  width: 100%;
-  height: 250px; /* Perbesar sedikit tingginya biar gambar makin jelas */
-  object-fit: cover; /* KUNCI: Membuat seluruh isi foto kelihatan semua tanpa ada yang terpotong */
-  background-color: #000; /* Memberikan latar hitam rapi jika ada sisa ruang di pinggir foto */
+  width: 100%;   
+  height: 210px; 
+  object-fit: cover;
+  background-color: #000;
+
 }
 
 .popup-konten-landscape {
@@ -122,12 +128,12 @@
   gap: 12px;
 }
 
-/* --- Kerapian Tombol & Info PopUp --- */
 .popup-tombol-landscape {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .tombol-kiri {
   display: flex;
   gap: 12px;
@@ -148,12 +154,23 @@
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
+
+.btn-play img, .btn-play svg,
+.btn-check img, .btn-check svg,
+.btn-more img, .btn-more svg {
+  width: 14px !important;
+  height: 14px !important;
+  object-fit: contain;
+}
+
 .btn-play {
   background-color: white;
   color: black;
   border: none;
   font-size: 16px;
 }
+
 .btn-play:hover,
 .btn-check:hover,
 .btn-more:hover {
@@ -162,21 +179,24 @@
   background-color: rgba(255, 255, 255, 0.2);
 }
 
+.btn-play:hover {
+  background-color: rgba(220, 220, 220, 1);
+}
+
 .epesode {
   color: white;
   font-size: 20px;
 }
-/* Pembungkus utama agar garis dan teks sejajar horizontal */
+
 .durasi-wrapper {
   display: flex;
-  align-items: center; /* Menjajarkan posisi vertikal agar persis di tengah */
-  gap: 12px; /* Jarak antara garis durasi dan teks menit */
+  align-items: center;
+  gap: 12px;
   width: 100%;
 }
 
-/* Garis durasi dibuat fleksibel mengisi sisa ruang */
 .line-durasi-container {
-  flex-grow: 1; /* KUNCI: Membuat garis memanjang memenuhi ruang kosong */
+  flex-grow: 1;
   height: 6px;
   background-color: rgba(255, 255, 255, 0.3);
   border-radius: 2px;
@@ -184,17 +204,16 @@
 }
 
 .line-durasi-aktif {
-  width: 40%; /* Sesuaikan persentase durasi tonton */
+  width: 40%;
   height: 100%;
   background-color: rgba(50, 84, 255, 1);
   border-radius: 2px;
 }
 
-/* Teks menit di sebelah kanan */
 .teks-durasi {
   font-size: 18px;
   color: #b3b3b3;
-  white-space: nowrap; /* Mencegah teks menit turun ke bawah */
+  white-space: nowrap;
 }
 
 .umur {
@@ -211,31 +230,216 @@
   display: flex;
 }
 
-
 .label-premium-landscape {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  background-color: #E5B80B; /* Warna kuning premium */
-  color: #000;
+  top: 16px;
+  left: 16px;
+  background-color: rgba(183, 162, 7, 1);
+  color: rgba(255, 255, 255, 1);
   font-size: 11px;
   font-weight: bold;
-  padding: 3px 8px;
+  padding: 5px 10px;
   border-radius: 4px;
   z-index: 2;
 }
 
-/* ==================================================== */
-/* 4. MESIN ANIMASI KENYAL & HALUS (KEYFRAMES)          */
-/* ==================================================== */
+
 @keyframes smoothPopup {
   0% {
-    transform: translate(-50%, -10%) scale(0.9);
     opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
   }
   100% {
-    /* Sedikit memantul mulus ke ukuran 1.15 */
-    transform: translate(-50%, -50%) scale(1.15);
     opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+
+
+@media (max-width: 1024px) {
+  .card-landscape-container {
+    width: 340px;
+    height: 193px;
+  }
+
+  .popup-gambar-landscape {
+    height: 193px; 
+  }
+
+  .popup-konten-landscape {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .btn-play,
+  .btn-check,
+  .btn-more {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .epesode {
+    font-size: 16px;
+  }
+
+  .teks-durasi {
+    font-size: 15px;
+  }
+
+  .popup-genre-landscape {
+    font-size: 12px;
+  }
+}
+
+
+/* Responsive: Mobile */
+
+@media (max-width: 768px) {
+  .card-landscape-container {
+    width: 280px;
+    height: 159px;
+  }
+
+  .epesode-baru {
+    font-size: 11px;
+    padding: 3px 8px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .top10 {
+    font-size: 11px;
+    padding: 3px 6px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .judul-landscape {
+    font-size: 0.8rem;
+  }
+
+  .rating-landscape {
+    font-size: 12px;
+  }
+
+  .info-landscape {
+    padding: 10px 10px 8px;
+  }
+
+  .label-premium-landscape {
+    font-size: 9px;
+    padding: 3px 7px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .popup-gambar-landscape {
+    height: 159px; 
+  }
+
+  .popup-konten-landscape {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .btn-play,
+  .btn-check,
+  .btn-more {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .btn-play img, .btn-play svg,
+  .btn-check img, .btn-check svg,
+  .btn-more img, .btn-more svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  .tombol-kiri {
+    gap: 8px;
+  }
+
+  .epesode {
+    font-size: 14px;
+  }
+
+  .teks-durasi {
+    font-size: 13px;
+  }
+
+  .popup-genre-landscape {
+    font-size: 11px;
+    gap: 10px;
+  }
+}
+
+/* Responsive: Small Mobile */
+
+@media (max-width: 480px) {
+  .card-landscape-container {
+    width: 220px;
+    height: 125px;
+  }
+
+  .popup-gambar-landscape {
+    height: 125px; 
+  }
+
+  .popup-konten-landscape {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .btn-play,
+  .btn-check,
+  .btn-more {
+    width: 26px;
+    height: 26px;
+    font-size: 10px;
+  }
+
+  /* Small mobile icon sizing */
+  .btn-play img, .btn-play svg,
+  .btn-check img, .btn-check svg,
+  .btn-more img, .btn-more svg {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .tombol-kiri {
+    gap: 6px;
+  }
+
+  .epesode {
+    font-size: 12px;
+  }
+
+  .teks-durasi {
+    font-size: 11px;
+  }
+
+  .line-durasi-container {
+    height: 4px;
+  }
+
+  .popup-genre-landscape {
+    font-size: 9px;
+    gap: 8px;
+  }
+
+  .judul-landscape {
+    font-size: 0.7rem;
+  }
+
+  .rating-landscape {
+    font-size: 10px;
+  }
+
+  .info-landscape {
+    padding: 8px 8px 6px;
   }
 }

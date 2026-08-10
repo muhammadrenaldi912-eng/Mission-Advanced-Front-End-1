@@ -186,7 +186,7 @@ main {
 }
 
 @media (max-width: 650px) {
-  /* 1. Reset Area Luar */
+  /* Responsive: Mobile */
   .bg-login {
     height: auto;
     min-height: 100vh;

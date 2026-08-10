@@ -1,4 +1,4 @@
-import "./dashboard.css";
+import "../../component/navbar.css";
 import CardLandscape from "../../component/CardLandscape";
 import { useState, useRef } from "react";
 import CardPortrait from "../../component/CardPortrait";
@@ -9,11 +9,12 @@ import {
   dataRilisBaru,
 } from "../data-film/data-film-dashboard";
 
-// 1. IMPORT KOMPONEN NAVBAR & FOOTER KITA YANG BARU!
 import Navbar from "../../component/Navbar";
 import Footer from "../../component/Footer";
+import DetailFilm from "../../component/DetailFilm";
+import PremiumPopup from "../../component/PremiumPopup";
 
-// Import Assets (Gambar logo, icon profil, dll dihapus dari sini karena sudah pindah ke Navbar)
+
 import topFilm from "../../assets/img-dasboar-film/D1-duty-after-school.png";
 import iconS from "../../assets/svg-global/icon-selengkapnya.svg";
 import speakerAtive from "../../assets/svg-global/speaker-aktive.svg";
@@ -22,19 +23,31 @@ import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
 function Dashboard() {
-  // isProfileOpen dihapus dari sini karena sudah diurus sepenuhnya oleh komponen Navbar
   const [isMuted, setIsMuted] = useState(false);
-  const [activeCard, setActiveCard] = useState(null);
 
-  // Siapkan 4 tuas untuk masing-masing deretan
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedFilm, setSelectedFilm] = useState(null);
+
+  const handleBukaModal = (filmData) => {
+    setSelectedFilm(filmData);
+    setIsModalOpen(true);
+  };
+
+
+  const [isPremiumOpen, setIsPremiumOpen] = useState(false);
+
+  const handleBukaPremium = () => {
+    setIsPremiumOpen(true);
+  };
+
+
   const sliderLanjut = useRef(null);
   const sliderRating = useRef(null);
   const sliderTrending = useRef(null);
   const sliderRilis = useRef(null);
 
-  // ==========================================
-  // FUNGSI GESER KIRI (SEAMLESS SEMPURNA)
-  // ==========================================
+
   const geserKiri = (sliderRef) => {
     if (sliderRef.current) {
       const slider = sliderRef.current;
@@ -54,9 +67,7 @@ function Dashboard() {
     }
   };
 
-  // ==========================================
-  // FUNGSI GESER KANAN (SEAMLESS SEMPURNA)
-  // ==========================================
+
   const geserKanan = (sliderRef) => {
     if (sliderRef.current) {
       const slider = sliderRef.current;
@@ -78,12 +89,13 @@ function Dashboard() {
 
   return (
     <div className="dashboard-layout">
-      {/* 2. PANGGIL NAVBAR DI SINI (Kodenya jadi sependek ini!) */}
       <Navbar menuAktif="" />
 
       <div className="film-utama">
         <img src={topFilm} alt="top-film" className="top-film" />
-        <div className="value-top">
+
+
+        <div className="value-top" style={{ zIndex: 50 }}>
           <h3>Duty After School</h3>
           <p>
             Sebuah benda tak dikenal mengambil alih dunia. Dalam keputusasaan,
@@ -93,8 +105,20 @@ function Dashboard() {
           </p>
           <div className="wraper-top">
             <div className="container-top">
-              <button className="play-top">Main</button>
-              <button className="selengkapnya-top">
+              <button className="play-top" onClick={handleBukaPremium}>
+                Main
+              </button>
+              <button
+                className="selengkapnya-top"
+                onClick={() =>
+                  handleBukaModal({
+                    judul: "Duty After School",
+                    gambar: topFilm,
+                    deskripsi:
+                      "Sebuah benda tak dikenal mengambil alih dunia. Dalam keputusasaan, Departemen Pertahanan mulai merekrut lebih banyak tentara, termasuk siswa sekolah menengah.",
+                  })
+                }
+              >
                 <img src={iconS} alt="info" />
                 Selengkapnya
               </button>
@@ -115,12 +139,10 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* ========================================== */}
-      {/* BARIS 1: MELANJUTKAN TONTON FILM           */}
-      {/* ========================================== */}
+      {/* Continue Watching Section */}
       <div
         className="container-deretan-film"
-        style={{ marginTop: "40px", padding: "0 40px" }}
+        style={{ marginTop: "10px", padding: "0 clamp(16px, 4vw, 50px)" }}
       >
         <h3 style={{ color: "white", marginBottom: "15px" }}>
           Melanjutkan Tonton Film
@@ -129,6 +151,7 @@ function Dashboard() {
           <button
             className="panah-slider panah-kiri"
             onClick={() => geserKiri(sliderLanjut)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
@@ -137,12 +160,13 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "24px",
+              gap: "16px",
               overflowX: "hidden",
               scrollBehavior: "smooth",
-              paddingTop: "170px",
-              paddingBottom: "160px",
-              margin: "-120px 0",
+              paddingTop: "300px",
+              paddingBottom: "300px",
+              marginTop: "-280px",
+              marginBottom: "-260px",
             }}
           >
             {[...dataFilm, ...dataFilm].map((film, index) => (
@@ -151,10 +175,8 @@ function Dashboard() {
                   gambar={film.gambar}
                   judul={film.judul}
                   rating={film.rating}
-                  isOpen={activeCard === index}
-                  onToggle={() =>
-                    setActiveCard(activeCard === index ? null : index)
-                  }
+                  onOpenModal={() => handleBukaModal(film)}
+                  onPlayClick={handleBukaPremium}
                 />
               </div>
             ))}
@@ -163,26 +185,26 @@ function Dashboard() {
           <button
             className="panah-slider panah-kanan"
             onClick={() => geserKanan(sliderLanjut)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKanan} alt="Kanan" />
           </button>
         </div>
       </div>
 
-      {/* ========================================== */}
-      {/* BARIS 2: TOP RATING FILM HARI INI          */}
-      {/* ========================================== */}
+      {/* Top Rating Section */}
       <div
         className="container-deretan-film"
-        style={{ marginTop: "40px", padding: "0 40px" }}
+        style={{ marginTop: "40px", padding: "0 clamp(16px, 4vw, 58px)" }}
       >
-        <h3 style={{ color: "white", marginBottom: "15px" }}>
+        <h3 style={{ color: "white", marginBottom: "32px" }}>
           Top Rating Film dan Series Hari ini
         </h3>
         <div style={{ position: "relative", width: "100%" }}>
           <button
             className="panah-slider panah-kiri"
             onClick={() => geserKiri(sliderRating)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
@@ -192,7 +214,7 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "24px",
+              gap: "16px",
               overflowX: "auto",
               scrollBehavior: "smooth",
               padding: "150px 0px",
@@ -205,6 +227,8 @@ function Dashboard() {
                   gambar={film.gambar}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
+                  onOpenModal={() => handleBukaModal(film)}
+                  onPlayClick={handleBukaPremium}
                 />
               </div>
             ))}
@@ -213,24 +237,24 @@ function Dashboard() {
           <button
             className="panah-slider panah-kanan"
             onClick={() => geserKanan(sliderRating)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKanan} alt="Kanan" />
           </button>
         </div>
       </div>
 
-      {/* ========================================== */}
-      {/* BARIS 3: FILM TRENDING                     */}
-      {/* ========================================== */}
+      {/* Trending Section */}
       <div
         className="container-deretan-film"
-        style={{ marginTop: "40px", padding: "0 40px" }}
+        style={{ marginTop: "40px", padding: "0 clamp(16px, 4vw, 58px)" }}
       >
-        <h3 style={{ color: "white", marginBottom: "15px" }}>Film Trending</h3>
+        <h3 style={{ color: "white", marginBottom: "32px" }}>Film Trending</h3>
         <div style={{ position: "relative", width: "100%" }}>
           <button
             className="panah-slider panah-kiri"
             onClick={() => geserKiri(sliderTrending)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
@@ -240,7 +264,7 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "24px",
+              gap: "16px",
               overflowX: "auto",
               scrollBehavior: "smooth",
               padding: "150px 0px",
@@ -253,6 +277,8 @@ function Dashboard() {
                   gambar={film.gambar}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
+                  onOpenModal={() => handleBukaModal(film)}
+                  onPlayClick={handleBukaPremium}
                 />
               </div>
             ))}
@@ -261,24 +287,28 @@ function Dashboard() {
           <button
             className="panah-slider panah-kanan"
             onClick={() => geserKanan(sliderTrending)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKanan} alt="Kanan" />
           </button>
         </div>
       </div>
 
-      {/* ========================================== */}
-      {/* BARIS 4: RILIS BARU                        */}
-      {/* ========================================== */}
+      {/* New Releases Section */}
       <div
         className="container-deretan-film"
-        style={{ marginTop: "40px", padding: "0 40px", paddingBottom: "50px" }}
+        style={{
+          marginTop: "40px",
+          padding: "0 clamp(16px, 4vw, 58px)",
+          paddingBottom: "50px",
+        }}
       >
-        <h3 style={{ color: "white", marginBottom: "15px" }}>Rilis Baru</h3>
+        <h3 style={{ color: "white", marginBottom: "32px" }}>Rilis Baru</h3>
         <div style={{ position: "relative", width: "100%" }}>
           <button
             className="panah-slider panah-kiri"
             onClick={() => geserKiri(sliderRilis)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
@@ -288,7 +318,7 @@ function Dashboard() {
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
-              gap: "24px",
+              gap: "16px",
               overflowX: "auto",
               scrollBehavior: "smooth",
               padding: "150px 0px",
@@ -306,6 +336,8 @@ function Dashboard() {
                   gambar={film.gambar}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
+                  onOpenModal={() => handleBukaModal(film)}
+                  onPlayClick={handleBukaPremium}
                 />
               </div>
             ))}
@@ -314,14 +346,27 @@ function Dashboard() {
           <button
             className="panah-slider panah-kanan"
             onClick={() => geserKanan(sliderRilis)}
+            style={{ zIndex: 99 }}
           >
             <img src={IconPanahKanan} alt="Kanan" />
           </button>
         </div>
       </div>
 
-      {/* 3. PANGGIL FOOTER DI SINI (Kodenya jadi sependek ini!) */}
       <Footer />
+
+      <DetailFilm
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        filmData={selectedFilm}
+        onPlayClick={handleBukaPremium}
+      />
+
+      {/* 5. PREMIUM POPUP */}
+      <PremiumPopup
+        isOpen={isPremiumOpen}
+        onClose={() => setIsPremiumOpen(false)}
+      />
     </div>
   );
 }

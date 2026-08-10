@@ -1,0 +1,294 @@
+/* Premium Page */
+.premium-page {
+  color: #fff;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-top: -30px;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+/* Benefit Section */
+.benefit-section {
+  padding: 60px 20px;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.benefit-item {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.benefit-icon {
+  font-size: 32px; 
+  color: #fff;
+}
+
+.benefit-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ccc;
+  max-width: 250px;
+}
+
+/* Pricing Section */
+.pricing-section {
+  background-color: rgba(34, 40, 42, 1); 
+  padding: 80px 20px;
+}
+
+.pricing-cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Pricing Card */
+.pricing-card {
+  background: linear-gradient(135deg, rgba(83, 112, 212, 1) 0%, rgba(25, 45, 183, 1) 90%);
+  width: 300px;
+  min-height: 430px;
+  border-radius: 16px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.badge-paket {
+  background-color: rgba(61, 65, 66, 1);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  margin: 0 auto 25px auto;
+}
+
+.pricing-info {
+  margin-bottom: 20px;
+}
+
+.harga-teks {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 5px;
+}
+
+.harga-teks strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.akun-teks {
+  font-size: 14px;
+  color: #ccc;
+  display: block;
+  margin-top: 4px;
+}
+
+.fitur-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 30px 0;
+  flex-grow: 1;
+}
+
+.fitur-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #e0e0e0;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.check-icon {
+  font-weight: bold;
+}
+
+.card-footer {
+  text-align: center;
+  margin-top: auto;
+}
+
+.btn-langganan {
+  background-color: #fff;
+  color: #0063F7;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.btn-langganan:hover {
+  background-color: #e6f0ff;
+}
+
+.snk-teks {
+  font-size: 11px;
+  color: #ddd;
+}
+
+/* Step 2 Styles */
+.countdown-banner {
+  background-color: #222629;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.countdown-banner p {
+  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.time-box {
+  background-color: #181A1C;
+  border: 1px solid #333;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.time-box strong {
+  font-size: 18px;
+}
+
+.payment-details-info {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: #ccc;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-row strong {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.instruksi-section {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.instruksi-list {
+  padding-left: 20px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.instruksi-list li {
+  margin-bottom: 8px;
+}
+
+/* Responsive: Tablet & Mobile */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .premium-page {
+    padding-top: 100px;
+  }
+  
+  .section-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .benefit-section {
+    padding: 30px 16px;
+  }
+  
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 15px;
+  }
+  
+  .benefit-text {
+    font-size: 13px;
+  }
+
+  .pricing-section {
+    padding: 50px 16px;
+  }
+  
+
+  .pricing-cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .pricing-card {
+    width: 100%;
+    max-width: 320px; 
+  }
+}

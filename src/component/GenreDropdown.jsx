@@ -4,11 +4,17 @@ import "./GenreDropdown.css";
 export default function GenreDropdown() {
   const [isOpen, setIsOpen] = useState(false);
 
+
+
+
+
+
+
   return (
     <div className="genre-dropdown-container">
       <button className="genre-trigger-btn" onClick={() => setIsOpen(!isOpen)}>
         <span>Genre</span>
-        {/* Panah diganti span murni CSS */}
+
         <span className={isOpen ? "arrow-up" : "arrow-down"}></span>
       </button>
 

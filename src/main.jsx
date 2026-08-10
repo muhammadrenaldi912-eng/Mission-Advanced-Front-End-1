@@ -12,7 +12,8 @@ import MenuPremium from "./pages/menu-premium/menuPremium.jsx";
 import DaftarSaya from "./pages/daftar-saya/daftar-saya.jsx";
 import Film from "./pages/film/film.jsx";
 import Series from "./pages/series/series.jsx";
-
+import Pembayaran from "./pages/menu-Pembayaran/pembayaran";
+import VideoPlayer from "./pages/video-player/VideoPlayer";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -26,6 +27,8 @@ createRoot(document.getElementById("root")).render(
         <Route path="/daftar-saya" element={<DaftarSaya />} />
         <Route path="/film" element={<Film />} />
         <Route path="/series" element={<Series />} />
+        <Route path="/pembayaran" element={<Pembayaran />} />
+        <Route path="/video-player" element={<VideoPlayer />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
