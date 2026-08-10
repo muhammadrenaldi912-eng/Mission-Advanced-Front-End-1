@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./VideoPlayer.css";
 
-
 import speakerActive from "../../assets/svg-global/speaker-aktive.svg";
 import speakerNonActive from "../../assets/svg-global/speaker-nonaktive.svg";
 import iconSpeaker from "../../assets/svg-vidio-player/icon-chat.svg";
@@ -14,10 +13,8 @@ import iconRewindUp from "../../assets/svg-vidio-player/icon-rewind-back-10s.svg
 import iconSkipForward from "../../assets/svg-vidio-player/icon-skip-forward.svg";
 import iconSpeedometer from "../../assets/svg-vidio-player/icon-speedometer.svg";
 
-
 import PremiumPopup from "../../component/PremiumPopup";
 import tedLassoImg from "../../assets/img-dasboar-film/tedlasso.png";
-
 
 const daftarEpisode = [
   {
@@ -50,14 +47,12 @@ export default function VideoPlayer() {
   const navigate = useNavigate();
   const videoRef = useRef(null);
 
-
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(80);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showControls, setShowControls] = useState(true);
-
 
   const [showSpeed, setShowSpeed] = useState(false);
   const [showEpisodes, setShowEpisodes] = useState(false);
