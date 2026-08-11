@@ -1,17 +1,19 @@
+// Film Page
+
 import "../dashboard/dashboard.css";
 import { useState, useRef } from "react";
 import CardLandscape from "../../component/CardLandscape";
 import CardPortrait from "../../component/CardPortrait";
 
-
 import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
 import GenreDropdown from "../../component/GenreDropdown";
 
-
 import DetailFilm from "../../component/DetailFilm";
 import PremiumPopup from "../../component/PremiumPopup";
 
+import useWatchlist from "../../hooks/useWatchlist";
+import useMelanjutkanTonton from "../../hooks/useMelanjutkanTonton";
 
 import {
   dataSeriesLanjut,
@@ -21,7 +23,6 @@ import {
   dataSeriesRilisBaru,
 } from "../data-film/data-film-series";
 
-
 import avatarStreming from "../../assets/img-dasboar-film/tolFilm-avatar.png";
 import iconS from "../../assets/svg-global/icon-selengkapnya.svg";
 import speakerAtive from "../../assets/svg-global/speaker-aktive.svg";
@@ -29,25 +30,31 @@ import nonAktiveSpeaker from "../../assets/svg-global/speaker-nonaktive.svg";
 import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
-/* Section Slider */
+// Reusable slider sub-component with infinite scroll effect
 function SectionSlider({
   title,
   data,
   isLandscape = false,
-  activeCard,
-  setActiveCard,
   onOpenModal,
   onPlayClick,
+  isFilmInWatchlist,
+  onToggleWatchlist,
 }) {
   const sliderRef = useRef(null);
 
+
+  if (!data || data.length === 0) return null;
+
+  // Triple data array for infinite scroll effect
   const tripledData = [...data, ...data, ...data];
+
 
   const geserKiri = () => {
     if (!sliderRef.current) return;
     const { scrollLeft, scrollWidth } = sliderRef.current;
     const oneSetWidth = scrollWidth / 3;
 
+    // Infinite scroll: jump to middle set if at left edge
     if (scrollLeft <= 50) {
       sliderRef.current.style.scrollBehavior = "auto";
       sliderRef.current.scrollLeft = scrollLeft + oneSetWidth;
@@ -66,6 +73,7 @@ function SectionSlider({
     const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
     const oneSetWidth = scrollWidth / 3;
 
+    // Infinite scroll: jump to middle set if at right edge
     if (scrollLeft + clientWidth >= scrollWidth - 50) {
       sliderRef.current.style.scrollBehavior = "auto";
       sliderRef.current.scrollLeft = scrollLeft - oneSetWidth;
@@ -84,7 +92,7 @@ function SectionSlider({
       className="container-deretan-film"
       style={{
         marginTop: isLandscape ? "10px" : "40px",
-        padding: "0 clamp(16px, 4vw, 58px)", // Padding disamakan persis
+        padding: "0 clamp(16px, 4vw, 58px)",
         paddingBottom: title === "Rilis Baru" ? "50px" : "0",
       }}
     >
@@ -94,6 +102,7 @@ function SectionSlider({
         {title}
       </h3>
       <div style={{ position: "relative", width: "100%" }}>
+
         <button
           className="panah-slider panah-kiri"
           onClick={geserKiri}
@@ -101,6 +110,7 @@ function SectionSlider({
         >
           <img src={IconPanahKiri} alt="Kiri" />
         </button>
+
 
         <div
           ref={sliderRef}
@@ -126,28 +136,33 @@ function SectionSlider({
                   gambar={film.gambar}
                   judul={film.judul}
                   rating={film.rating}
+                  genre={film.genre}
                   premium={film.premium}
                   epesodebaru={film.epesodebaru}
-                  isOpen={activeCard === index}
-                  onToggle={() =>
-                    setActiveCard(activeCard === index ? null : index)
-                  }
                   onOpenModal={() => onOpenModal(film)}
-                  onPlayClick={onPlayClick}
+                  onPlayClick={() => onPlayClick(film)}
+                  isInWatchlist={isFilmInWatchlist(film.judul)}
+                  onToggleWatchlist={() => onToggleWatchlist(film)}
                 />
               ) : (
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   premium={film.premium}
                   onOpenModal={() => onOpenModal(film)}
-                  onPlayClick={onPlayClick}
+                  onPlayClick={() => onPlayClick(film)}
+                  isInWatchlist={isFilmInWatchlist(film.judul)}
+                  onToggleWatchlist={() => onToggleWatchlist(film)}
                 />
               )}
             </div>
           ))}
         </div>
+
 
         <button
           className="panah-slider panah-kanan"
@@ -161,10 +176,19 @@ function SectionSlider({
   );
 }
 
-/* Film Page */
+
 export default function Film() {
+
   const [isMuted, setIsMuted] = useState(false);
-  const [activeCard, setActiveCard] = useState(null);
+
+
+  const [selectedGenre, setSelectedGenre] = useState("Semua");
+
+
+  const { toggleWatchlist, isInWatchlist } = useWatchlist();
+
+
+  const { listTonton, handlePlayFilm } = useMelanjutkanTonton(dataSeriesLanjut);
 
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -178,21 +202,39 @@ export default function Film() {
 
   const [isPremiumOpen, setIsPremiumOpen] = useState(false);
 
-  const handleBukaPremium = () => {
+
+  const handlePlayDanPremium = (film) => {
+    if (film && film.judul) {
+      handlePlayFilm(film);
+    }
     setIsPremiumOpen(true);
+  };
+
+  // Filter movies by selected genre
+  const filterByGenre = (list) => {
+    if (!list) return [];
+    if (selectedGenre === "Semua" || !selectedGenre) return list;
+    return list.filter((item) =>
+      item.genre?.toLowerCase().includes(selectedGenre.toLowerCase())
+    );
   };
 
   return (
     <div className="dashboard-layout">
+
       <Navbar menuAktif="film" />
 
+
       <div className="film-utama" style={{ position: "relative" }}>
-        {/* Genre Dropdown */}
-        <GenreDropdown />
+
+        <GenreDropdown
+          selectedGenre={selectedGenre}
+          onSelectGenre={setSelectedGenre}
+        />
 
         <img src={avatarStreming} alt="top-film" className="top-film" />
 
-        {/* Hero Action Buttons */}
+
         <div className="value-top" style={{ zIndex: 50 }}>
           <h3>Avatar The Way of Water</h3>
           <p>
@@ -203,7 +245,17 @@ export default function Film() {
           </p>
           <div className="wraper-top">
             <div className="container-top">
-              <button className="play-top" onClick={handleBukaPremium}>
+              <button
+                className="play-top"
+                onClick={() =>
+                  handlePlayDanPremium({
+                    judul: "Avatar: The Way of Water",
+                    gambar: avatarStreming,
+                    rating: "4.8",
+                    genre: "Fantasi",
+                  })
+                }
+              >
                 Main
               </button>
 
@@ -239,52 +291,69 @@ export default function Film() {
         </div>
       </div>
 
+
       <SectionSlider
         title="Melanjutkan Tonton Film"
-        data={dataSeriesLanjut}
+        data={filterByGenre(listTonton)}
         isLandscape={true}
-        activeCard={activeCard}
-        setActiveCard={setActiveCard}
         onOpenModal={handleBukaModal}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={handlePlayDanPremium}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Film Persembahan Chill"
-        data={dataSeriesPersembahan}
+        data={filterByGenre(dataSeriesPersembahan)}
         onOpenModal={handleBukaModal}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={handlePlayDanPremium}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Top Rating Film Hari ini"
-        data={dataTopRatingSeries}
+        data={filterByGenre(dataTopRatingSeries)}
         onOpenModal={handleBukaModal}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={handlePlayDanPremium}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Film Trending"
-        data={dataSeriesTrending}
+        data={filterByGenre(dataSeriesTrending)}
         onOpenModal={handleBukaModal}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={handlePlayDanPremium}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Rilis Baru"
-        data={dataSeriesRilisBaru}
+        data={filterByGenre(dataSeriesRilisBaru)}
         onOpenModal={handleBukaModal}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={handlePlayDanPremium}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
 
       <Footer />
+
 
       <DetailFilm
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         filmData={selectedFilm}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={() => handlePlayDanPremium(selectedFilm)}
+        isInWatchlist={isInWatchlist(selectedFilm?.judul)}
+        onToggleWatchlist={() => toggleWatchlist(selectedFilm)}
       />
+
 
       <PremiumPopup
         isOpen={isPremiumOpen}

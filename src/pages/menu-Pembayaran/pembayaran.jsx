@@ -62,7 +62,7 @@ export default function Pembayaran() {
       <Navbar />
 
       <div className="payment-container">
-        {/* Countdown Banner */}
+
         {step === 2 && (
           <div className="countdown-banner">
             <p>Lakukan Pembayaran Sebelum</p>
@@ -85,7 +85,7 @@ export default function Pembayaran() {
         <h2 className="payment-page-title">Ringkasan Pembayaran</h2>
 
         <div className="payment-content">
-          {/* Pricing Card */}
+
           <div className="payment-left">
             <div className="pricing-card selected-card">
               <div className="badge-paket">Individual</div>
@@ -116,10 +116,10 @@ export default function Pembayaran() {
             </div>
           </div>
 
-          {/* Payment Form */}
+
           <div className="payment-right">
             {step === 1 ? (
-              /* Step 1: Payment Method */
+
               <>
                 <div className="payment-section">
                   <h3 className="section-label">Metode Pembayaran</h3>
@@ -192,7 +192,7 @@ export default function Pembayaran() {
                 </button>
               </>
             ) : (
-              /* Step 2: Payment Instructions */
+
               <>
                 <div className="payment-section">
                   <h3 className="section-label">Metode Pembayaran</h3>

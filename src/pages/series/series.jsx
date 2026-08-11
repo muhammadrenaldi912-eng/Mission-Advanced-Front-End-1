@@ -1,14 +1,19 @@
+// Series Page
+
 import "../dashboard/dashboard.css";
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import CardLandscape from "../../component/CardLandscape";
 import CardPortrait from "../../component/CardPortrait";
 
-
 import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
 import GenreDropdown from "../../component/GenreDropdown";
 import DetailSeries from "../../component/DetailSeries";
+
+
+import useWatchlist from "../../hooks/useWatchlist";
+import useMelanjutkanTonton from "../../hooks/useMelanjutkanTonton";
 
 
 import {
@@ -27,19 +32,24 @@ import nonAktiveSpeaker from "../../assets/svg-global/speaker-nonaktive.svg";
 import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
-/* Section Slider */
+// Reusable slider sub-component with infinite scroll effect
 function SectionSlider({
   title,
   data,
   isLandscape = false,
   onOpenModal,
   onPlayClick,
+  isFilmInWatchlist,
+  onToggleWatchlist,
 }) {
   const sliderRef = useRef(null);
 
-  const [activeCard, setActiveCard] = useState(null);
 
+  if (!data || data.length === 0) return null;
+
+  // Triple data array for infinite scroll effect
   const tripledData = [...data, ...data, ...data];
+
 
   const geserKiri = () => {
     if (!sliderRef.current) return;
@@ -58,6 +68,7 @@ function SectionSlider({
       sliderRef.current.scrollLeft -= 500;
     }
   };
+
 
   const geserKanan = () => {
     if (!sliderRef.current) return;
@@ -124,28 +135,27 @@ function SectionSlider({
                   gambar={film.gambar}
                   judul={film.judul}
                   rating={film.rating}
+                  genre={film.genre}
                   premium={film.premium}
                   epesodebaru={film.epesodebaru}
-                  isOpen={activeCard === index}
-                  onToggle={() =>
-                    setActiveCard(activeCard === index ? null : index)
-                  }
                   onOpenModal={() => onOpenModal(film)}
-                  onPlayClick={onPlayClick}
+                  onPlayClick={() => onPlayClick(film)}
+                  isInWatchlist={isFilmInWatchlist(film.judul)}
+                  onToggleWatchlist={() => onToggleWatchlist(film)}
                 />
               ) : (
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   premium={film.premium}
-                  // CardPortrait with toggle support
-                  isOpen={activeCard === index}
-                  onToggle={() =>
-                    setActiveCard(activeCard === index ? null : index)
-                  }
                   onOpenModal={() => onOpenModal(film)}
-                  onPlayClick={onPlayClick}
+                  onPlayClick={() => onPlayClick(film)}
+                  isInWatchlist={isFilmInWatchlist(film.judul)}
+                  onToggleWatchlist={() => onToggleWatchlist(film)}
                 />
               )}
             </div>
@@ -164,14 +174,18 @@ function SectionSlider({
   );
 }
 
-/* Series Page */
+
 export default function Series() {
   const [isMuted, setIsMuted] = useState(false);
+  const [selectedGenre, setSelectedGenre] = useState("Semua");
   const navigate = useNavigate();
 
-  const handlePlaySeries = () => {
-    navigate("/video-player");
-  };
+
+  const { toggleWatchlist, isInWatchlist } = useWatchlist();
+
+
+  const { listTonton, handlePlayFilm } = useMelanjutkanTonton(dataSeriesLanjut);
+
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSeries, setSelectedSeries] = useState(null);
@@ -181,12 +195,50 @@ export default function Series() {
     setIsModalOpen(true);
   };
 
+
+  const handlePlaySeries = (film) => {
+    if (film && film.judul) {
+      handlePlayFilm(film);
+    }
+    navigate("/video-player");
+  };
+
+  // Filter by genre (supports both array and string types)
+  const filterByGenre = (list) => {
+    if (!list) return [];
+    if (selectedGenre === "Semua" || !selectedGenre) return list;
+
+    return list.filter((item) => {
+
+      if (!item.genre) return false;
+
+
+      if (Array.isArray(item.genre)) {
+        return item.genre.some(
+          (g) => g.toLowerCase() === selectedGenre.toLowerCase(),
+        );
+      }
+
+
+      if (typeof item.genre === "string") {
+        return item.genre.toLowerCase().includes(selectedGenre.toLowerCase());
+      }
+
+      return false;
+    });
+  };
+
   return (
     <div className="dashboard-layout">
       <Navbar menuAktif="series" />
 
+
       <div className="film-utama" style={{ position: "relative" }}>
-        <GenreDropdown />
+
+        <GenreDropdown
+          selectedGenre={selectedGenre}
+          onSelectGenre={setSelectedGenre}
+        />
 
         <img src={topSeries} alt="top-film" className="top-film" />
 
@@ -200,7 +252,17 @@ export default function Series() {
           </p>
           <div className="wraper-top">
             <div className="container-top">
-              <button className="play-top" onClick={handlePlaySeries}>
+              <button
+                className="play-top"
+                onClick={() =>
+                  handlePlaySeries({
+                    judul: "Happiness",
+                    gambar: topSeries,
+                    rating: "4.6",
+                    genre: "Thriller",
+                  })
+                }
+              >
                 Main
               </button>
 
@@ -236,48 +298,67 @@ export default function Series() {
       </div>
 
 
+
+
       <SectionSlider
         title="Melanjutkan Tonton Series"
-        data={dataSeriesLanjut}
+        data={filterByGenre(listTonton)}
         isLandscape={true}
         onOpenModal={handleBukaModal}
         onPlayClick={handlePlaySeries}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Series Persembahan Chill"
-        data={dataSeriesPersembahan}
+        data={filterByGenre(dataSeriesPersembahan)}
         onOpenModal={handleBukaModal}
         onPlayClick={handlePlaySeries}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Top Rating Series Hari ini"
-        data={dataTopRatingSeries}
+        data={filterByGenre(dataTopRatingSeries)}
         onOpenModal={handleBukaModal}
         onPlayClick={handlePlaySeries}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Series Trending"
-        data={dataSeriesTrending}
+        data={filterByGenre(dataSeriesTrending)}
         onOpenModal={handleBukaModal}
         onPlayClick={handlePlaySeries}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
+
 
       <SectionSlider
         title="Rilis Baru"
-        data={dataSeriesRilisBaru}
+        data={filterByGenre(dataSeriesRilisBaru)}
         onOpenModal={handleBukaModal}
         onPlayClick={handlePlaySeries}
+        isFilmInWatchlist={isInWatchlist}
+        onToggleWatchlist={toggleWatchlist}
       />
 
       <Footer />
+
 
       <DetailSeries
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         filmData={selectedSeries}
+        isInWatchlist={isInWatchlist(selectedSeries?.judul)}
+        onToggleWatchlist={() => toggleWatchlist(selectedSeries)}
       />
     </div>
   );

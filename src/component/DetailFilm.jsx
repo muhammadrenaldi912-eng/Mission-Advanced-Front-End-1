@@ -1,3 +1,5 @@
+// DetailFilm Modal Component
+
 import { useState } from "react";
 import "./DetailFilm.css";
 
@@ -6,10 +8,17 @@ import speakerAtive from "../assets/svg-global/speaker-aktive.svg";
 import nonAktiveSpeaker from "../assets/svg-global/speaker-nonaktive.svg";
 import galaxyVol from "../assets/img-dasboar-film/the-galaxy-vol3.png";
 
+
 import { popUpFilm } from "../pages/data-film/data-film-series";
 
-function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
-
+function DetailFilm({
+  isOpen,
+  onClose,
+  filmData,
+  onPlayClick,
+  isInWatchlist,
+  onToggleWatchlist,
+}) {
   const [isVolumeOn, setIsVolumeOn] = useState(false);
 
   if (!isOpen) return null;
@@ -25,34 +34,60 @@ function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={handleContentClick}>
-     
+
         <button className="btn-close-modal" onClick={onClose}>
           &#10005;
         </button>
 
-     
+
         <div className="modal-hero">
           <img
-            src={galaxyVol}
+            src={filmData?.gambar || galaxyVol}
+            alt={filmData?.judul || "hero-banner"}
             className="hero-image"
           />
           <div className="hero-vignette"></div>
 
           <div className="hero-content">
             <h1 className="hero-title">
-       Guardian of The Galaxy Vol.3
+              {filmData?.judul || "Guardian of The Galaxy Vol.3"}
             </h1>
 
             <div className="hero-actions">
               <div className="actions-left">
-                <button className="btn-primary-play" onClick={onPlayClick}>
+
+                <button
+                  type="button"
+                  className="btn-primary-play"
+                  onClick={onPlayClick}
+                >
                   Mulai
                 </button>
-                <button className="btn-circle-outline">+</button>
+
+
+                <button
+                  type="button"
+                  className={`btn-circle-outline ${isInWatchlist ? "aktif" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (onToggleWatchlist) onToggleWatchlist();
+                  }}
+                  title={
+                    isInWatchlist
+                      ? "Hapus dari Daftar Saya"
+                      : "Tambah ke Daftar Saya"
+                  }
+                  style={{
+                    cursor: "pointer",
+                  }}
+                >
+                  {isInWatchlist ? "✕" : "✓"}
+                </button>
               </div>
 
-          
+
               <button
+                type="button"
                 className="btn-circle-outline btn-volume"
                 onClick={handleVolumeToggle}
               >
@@ -65,10 +100,9 @@ function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
           </div>
         </div>
 
-        {/* Detail Info */}
+
         <div className="modal-body">
           <div className="info-grid">
-            {/* Metadata & Synopsis */}
             <div className="info-left">
               <div className="metadata">
                 <span className="meta-item">{filmData?.tahun || "2023"}</span>
@@ -85,7 +119,6 @@ function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
               </p>
             </div>
 
-            {/* Cast, Genre, Director */}
             <div className="info-right">
               <div className="info-row">
                 <span className="info-label">Cast</span>
@@ -110,11 +143,10 @@ function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
             </div>
           </div>
 
-          {/* Similar Recommendations */}
+
           <div className="recommendations-section">
             <h3>Rekomendasi Serupa</h3>
             <div className="recommendations-grid">
-
               {popUpFilm &&
                 popUpFilm.map((item, index) => (
                   <div className="rec-card" key={item.id || index}>
@@ -125,7 +157,6 @@ function DetailFilm({ isOpen, onClose, filmData, onPlayClick }) {
                         10
                       </div>
                     )}
-    
                     <img src={item.gambar} alt={item.judul} />
                   </div>
                 ))}

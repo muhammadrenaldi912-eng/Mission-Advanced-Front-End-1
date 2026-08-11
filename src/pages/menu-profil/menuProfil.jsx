@@ -122,7 +122,7 @@ export default function MenuProfil() {
 
       <div className="profil-container">
         <div className="profil-top-section">
-          {/* Profile Form */}
+
           <div className="profil-left">
             <h2 className="profil-title">Profil Saya</h2>
 
@@ -211,10 +211,10 @@ export default function MenuProfil() {
             </div>
           </div>
 
-          {/* Subscription Card */}
+
           <div className="profil-right">
             {isPremium ? (
-              /* Premium Active Card */
+
               <div className="premium-card">
                 <div className="badge-aktif">AKTIF</div>
                 <h3 className="premium-title">Akun Premium Individual ✨</h3>
@@ -252,7 +252,7 @@ export default function MenuProfil() {
           </div>
         </div>
 
-        {/* My List Section */}
+
         <div className="profil-bottom-section">
           <div className="daftar-saya-header">
             <h3>Daftar Saya</h3>

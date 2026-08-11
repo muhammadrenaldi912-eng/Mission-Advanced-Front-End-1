@@ -65,7 +65,7 @@ export default function VideoPlayer() {
 
   const controlsTimer = useRef(null);
 
-  /* Video Controls */
+
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (isPlaying) {
@@ -218,7 +218,7 @@ export default function VideoPlayer() {
         ←
       </button>
 
-      {/* Center Play/Pause */}
+
       <div
         className={`video-center-controls ${showControls ? "" : "hidden-ctrl"}`}
       >
@@ -233,9 +233,9 @@ export default function VideoPlayer() {
         </button>
       </div>
 
-      {/* Popup Panels */}
 
-      {/* Speed Panel */}
+
+
       {showSpeed && (
         <div className="vp-panel vp-panel-speed">
           <h4>Kecepatan</h4>
@@ -251,7 +251,7 @@ export default function VideoPlayer() {
         </div>
       )}
 
-      {/* Translation Panel */}
+
       {showTranslation && (
         <div className="vp-panel vp-panel-translation">
           <div className="vp-panel-cols">
@@ -285,7 +285,7 @@ export default function VideoPlayer() {
         </div>
       )}
 
-      {/* Next Episode Panel */}
+
       {showNextEp && (
         <div className="vp-panel vp-panel-next">
           <h4>Episode Selanjutnya</h4>
@@ -304,7 +304,7 @@ export default function VideoPlayer() {
         </div>
       )}
 
-      {/* Episode List Panel */}
+
       {showEpisodes && (
         <div className="vp-panel vp-panel-episodes">
           <div className="vp-ep-header">
@@ -334,7 +334,7 @@ export default function VideoPlayer() {
         </div>
       )}
 
-      {/* Bottom Bar */}
+
       <div className={`video-bottom-bar ${showControls ? "" : "hidden-ctrl"}`}>
         <div className="video-progress-bar" onClick={handleProgressClick}>
           <div
@@ -344,7 +344,7 @@ export default function VideoPlayer() {
         </div>
 
         <div className="video-controls-row">
-          {/* Left Controls */}
+
           <div className="controls-left">
             <button className="ctrl-btn" onClick={togglePlay}>
               {isPlaying ? (
@@ -398,14 +398,14 @@ export default function VideoPlayer() {
             </div>
           </div>
 
-          {/* Episode Title */}
+
           <div className="controls-center">
             <span className="video-episode-title">
               TED Lasso Episode 1: Pilot
             </span>
           </div>
 
-          {/* Right Controls */}
+
           <div className="controls-right">
             <button
               className="ctrl-btn"

@@ -3,25 +3,24 @@ import blueLock from "../../assets/img-dasboar-film/blue-lock-3.png";
 import aManOttoCalledOtto from "../../assets/img-dasboar-film/a-man-called-T4.png";
 
 import dontlookupLanscape from "../../assets/img-dasboar-film/dontlookupLanscape.png";
-/* Top Rating */
+
 import Suzume from "../../assets/img-dasboar-film/suzume-t1.png";
 import jurassikWorld from "../../assets/img-dasboar-film/jurassic-world-t2.png";
 import bigHero from "../../assets/img-dasboar-film/big-hero-t4.png";
 import Sonic from "../../assets/img-dasboar-film/sonic-2-t3.png";
-/* Trending */
+
 import theTomorow from "../../assets/img-dasboar-film/the-tommorow-war-f1.png";
 import quantuMania from "../../assets/img-dasboar-film/quantumania-f3.png";
 import guardiansGalaxy from "../../assets/img-dasboar-film/guardiant-of-galaxy-f3.png";
 import aManCalled from "../../assets/img-dasboar-film/a-man-called-otto-f4.png";
 import littleMermaid from "../../assets/img-dasboar-film/little-mermaid-f5.png";
 
-/* New Releases */
+
 import dutyAfterSchool from "../../assets/img-dasboar-film/duty-after-school-b2.png";
 import allOfUsAreDead from "../../assets/img-dasboar-film/all-of-us-are-dead-B4.png";
 import missing from "../../assets/img-dasboar-film/missing-b5.png";
 
 
-/* Daftar Saya Page */
 import bayMax from "../../assets/img-dasboar-film/baymax-portait.png";
 import heroAcademi from "../../assets/img-dasboar-film/hero-academia-potrait.png";
 import tedLasso from "../../assets/img-dasboar-film/ted-lasso-potrait.png";
@@ -35,162 +34,200 @@ export const dataFilm = [
     judul: "Don't Look Up",
     gambar: dontlookupLanscape,
     rating: "4.5",
+    genre: "Komedi",
   },
   {
     id: 2,
     judul: "The Batman",
     gambar: allOfUsAreDead1,
     rating: "4.2",
+    genre: "Aksi",
   },
   {
     id: 3,
     judul: "Blue Lock",
     gambar: blueLock,
     rating: "4.6",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 4,
     judul: "A Man Called Otto",
     gambar: aManOttoCalledOtto,
-    rating: "4.2",
+    rating: "4.3",
+    genre: "Drama",
   },
 ];
 
-/* Top Rating */
 
 export const dataTopRating = [
   {
     id: 1,
     judul: "Suzume",
     gambar: Suzume,
+    rating: "4.9",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 2,
     judul: "Jurassic World",
     gambar: jurassikWorld,
+    rating: "4.3",
+    genre: "Aksi",
   },
   {
     id: 3,
     judul: "Sonic The Hedgehog 2",
     gambar: Sonic,
+    rating: "4.5",
+    genre: "Petualangan",
   },
-
   {
     id: 4,
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
+    rating: "4.7",
+    genre: "Horor",
     epesodebaru: true,
   },
   {
     id: 5,
     judul: "Big Hero 6",
     gambar: bigHero,
+    rating: "4.6",
+    genre: "Animasi",
   },
 ];
+
 
 export const dataTrending = [
   {
     id: 1,
     judul: "the Tomorrow War",
     gambar: theTomorow,
+    rating: "4.4",
+    genre: "Aksi",
     top10: true,
   },
   {
     id: 2,
     judul: "Quantum Mania",
     gambar: quantuMania,
+    rating: "4.1",
+    genre: "Aksi",
     top10: true,
   },
   {
     id: 3,
     judul: "Guardians of the Galaxy",
     gambar: guardiansGalaxy,
+    rating: "4.8",
+    genre: "Sci-Fi",
     epesodebaru: true,
   },
   {
     id: 4,
     judul: "A Man Called Otto",
     gambar: aManCalled,
+    rating: "4.5",
+    genre: "Drama",
     top10: true,
   },
-
   {
     id: 5,
     judul: "little Mermaid",
     gambar: littleMermaid,
+    rating: "4.0",
+    genre: "Fantasi",
     top10: true,
   },
 ];
 
-/* New Releases */
 
 export const dataRilisBaru = [
   {
     id: 1,
     judul: "Duty After School",
     gambar: dutyAfterSchool,
+    rating: "4.7",
+    genre: "Aksi",
     epesodebaru: true,
   },
   {
     id: 2,
     judul: "little Mermaid",
     gambar: littleMermaid,
+    rating: "4.2",
+    genre: "Fantasi",
     epesodebaru: true,
   },
   {
     id: 3,
     judul: "Big Hero 6",
     gambar: bigHero,
+    rating: "4.6",
+    genre: "Animasi",
     top10: true,
   },
   {
     id: 4,
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
+    rating: "4.8",
+    genre: "Horor",
     epesodebaru: true,
   },
   {
     id: 5,
     judul: "Missing",
     gambar: missing,
+    rating: "4.4",
+    genre: "Misteri",
     top10: true,
   },
 ];
 
 
-
-
-/* Daftar Saya Data */
 export const datadaftarSaya = [
   {
     id: 1,
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
+    rating: "4.8",
+    genre: "Horor",
     epesodebaru: true,
   },
   {
     id: 2,
     judul: "Baymax!",
     gambar: bayMax,
+    rating: "4.6",
+    genre: "Animasi",
   },
   {
     id: 3,
     judul: "My Hero Academy",
     gambar: heroAcademi,
+    rating: "4.7",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 4,
     judul: "Blue Lock",
     gambar: blueLock,
+    rating: "4.6",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 5,
     judul: "Ted Lasso",
     gambar: tedLasso,
+    rating: "4.9",
+    genre: "Komedi",
     top10: true,
     epesodebaru: true,
   },
@@ -198,6 +235,8 @@ export const datadaftarSaya = [
     id: 6,
     judul: "Duty After School",
     gambar: dutyAfterSchool,
+    rating: "4.7",
+    genre: "Aksi",
     top10: true,
     epesodebaru: true,
   },
@@ -205,80 +244,95 @@ export const datadaftarSaya = [
     id: 7,
     judul: "Suzume",
     gambar: Suzume,
+    rating: "4.9",
+    genre: "Animasi",
     top10: true,
   },
   {
     id: 8,
     judul: "Guardian Of The Galaxy",
     gambar: guardiansGalaxy,
+    rating: "4.8",
+    genre: "Sci-Fi",
     top10: true,
   },
-
   {
     id: 9,
     judul: "Spider Man",
     gambar: spiderMan,
+    rating: "4.5",
+    genre: "Aksi",
   },
   {
     id: 10,
     judul: "Sonic 2",
     gambar: Sonic,
- 
+    rating: "4.4",
+    genre: "Petualangan",
   },
   {
     id: 11,
     judul: "Megan",
     gambar: Megan,
-
+    rating: "4.3",
+    genre: "Horor",
   },
   {
-    id: 8,
+    id: 12,
     judul: "Dilan 1991",
     gambar: Dilan,
-  
+    rating: "4.5",
+    genre: "Romantis",
   },
 ];
-
-
-
-
-
 
 export const pageProfil = [
   {
     id: 1,
     judul: "All Of Us Dead",
     gambar: allOfUsAreDead,
+    rating: "4.8",
+    genre: "Horor",
     epesodebaru: true,
   },
   {
     id: 2,
     judul: "Bay Max",
     gambar: bayMax,
+    rating: "4.6",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 3,
     judul: "My Hero Academy",
     gambar: heroAcademi,
+    rating: "4.7",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 4,
     judul: "Blue Lock",
     gambar: blueLock,
+    rating: "4.6",
+    genre: "Animasi",
     epesodebaru: true,
   },
   {
     id: 5,
     judul: "Ted Lasso",
     gambar: tedLasso,
+    rating: "4.9",
+    genre: "Komedi",
     epesodebaru: true,
   },
-
   {
     id: 6,
+    judul: "Duty After School",
     gambar: dutyAfterSchool,
+    rating: "4.7",
+    genre: "Aksi",
     epesodebaru: true,
   },
 ];

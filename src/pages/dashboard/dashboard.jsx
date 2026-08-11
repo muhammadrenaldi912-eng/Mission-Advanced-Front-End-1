@@ -1,7 +1,11 @@
+// Dashboard Page (Main Home)
+
 import "../../component/navbar.css";
 import CardLandscape from "../../component/CardLandscape";
 import { useState, useRef } from "react";
 import CardPortrait from "../../component/CardPortrait";
+
+// Local data (fallback if API is offline)
 import {
   dataFilm,
   dataTopRating,
@@ -9,10 +13,16 @@ import {
   dataRilisBaru,
 } from "../data-film/data-film-dashboard";
 
+
 import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
 import DetailFilm from "../../component/DetailFilm";
 import PremiumPopup from "../../component/PremiumPopup";
+
+
+import useFilms from "../../hooks/useFilms";
+import useWatchlist from "../../hooks/useWatchlist";
+import useMelanjutkanTonton from "../../hooks/useMelanjutkanTonton";
 
 
 import topFilm from "../../assets/img-dasboar-film/D1-duty-after-school.png";
@@ -23,22 +33,31 @@ import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
 function Dashboard() {
+
   const [isMuted, setIsMuted] = useState(false);
-
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedFilm, setSelectedFilm] = useState(null);
+  const [isPremiumOpen, setIsPremiumOpen] = useState(false);
+
+  // Fetch from MockAPI, fallback to local data
+  const { films: dataApiTopRating } = useFilms(dataTopRating);
+
+
+  const { toggleWatchlist, isInWatchlist } = useWatchlist();
+  const { listTonton, handlePlayFilm } = useMelanjutkanTonton(dataFilm);
+
+
+  const handlePlayDanPremium = (filmDipilih) => {
+    if (filmDipilih && filmDipilih.judul) {
+      handlePlayFilm(filmDipilih);
+    }
+    setIsPremiumOpen(true);
+  };
+
 
   const handleBukaModal = (filmData) => {
     setSelectedFilm(filmData);
     setIsModalOpen(true);
-  };
-
-
-  const [isPremiumOpen, setIsPremiumOpen] = useState(false);
-
-  const handleBukaPremium = () => {
-    setIsPremiumOpen(true);
   };
 
 
@@ -50,40 +69,16 @@ function Dashboard() {
 
   const geserKiri = (sliderRef) => {
     if (sliderRef.current) {
-      const slider = sliderRef.current;
-      const setengahScroll = slider.scrollWidth / 2;
-
-      if (slider.scrollLeft <= 0) {
-        slider.style.scrollBehavior = "auto";
-        slider.scrollLeft = setengahScroll;
-        setTimeout(() => {
-          slider.style.scrollBehavior = "smooth";
-          slider.scrollLeft -= 500;
-        }, 20);
-      } else {
-        slider.style.scrollBehavior = "smooth";
-        slider.scrollLeft -= 500;
-      }
+      sliderRef.current.style.scrollBehavior = "smooth";
+      sliderRef.current.scrollLeft -= 500;
     }
   };
 
 
   const geserKanan = (sliderRef) => {
     if (sliderRef.current) {
-      const slider = sliderRef.current;
-      const setengahScroll = slider.scrollWidth / 2;
-
-      if (slider.scrollLeft >= setengahScroll) {
-        slider.style.scrollBehavior = "auto";
-        slider.scrollLeft = slider.scrollLeft - setengahScroll;
-        setTimeout(() => {
-          slider.style.scrollBehavior = "smooth";
-          slider.scrollLeft += 500;
-        }, 20);
-      } else {
-        slider.style.scrollBehavior = "smooth";
-        slider.scrollLeft += 500;
-      }
+      sliderRef.current.style.scrollBehavior = "smooth";
+      sliderRef.current.scrollLeft += 500;
     }
   };
 
@@ -91,9 +86,9 @@ function Dashboard() {
     <div className="dashboard-layout">
       <Navbar menuAktif="" />
 
+
       <div className="film-utama">
         <img src={topFilm} alt="top-film" className="top-film" />
-
 
         <div className="value-top" style={{ zIndex: 50 }}>
           <h3>Duty After School</h3>
@@ -105,7 +100,17 @@ function Dashboard() {
           </p>
           <div className="wraper-top">
             <div className="container-top">
-              <button className="play-top" onClick={handleBukaPremium}>
+              <button
+                className="play-top"
+                onClick={() =>
+                  handlePlayDanPremium({
+                    judul: "Duty After School",
+                    gambar: topFilm,
+                    rating: "4.5",
+                    genre: "Aksi",
+                  })
+                }
+              >
                 Main
               </button>
               <button
@@ -139,7 +144,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Continue Watching Section */}
+
       <div
         className="container-deretan-film"
         style={{ marginTop: "10px", padding: "0 clamp(16px, 4vw, 50px)" }}
@@ -155,13 +160,14 @@ function Dashboard() {
           >
             <img src={IconPanahKiri} alt="Kiri" />
           </button>
+
           <div
             ref={sliderLanjut}
             className="hilangkan-scrollbar"
             style={{
               display: "flex",
               gap: "16px",
-              overflowX: "hidden",
+              overflowX: "auto",
               scrollBehavior: "smooth",
               paddingTop: "300px",
               paddingBottom: "300px",
@@ -169,14 +175,17 @@ function Dashboard() {
               marginBottom: "-260px",
             }}
           >
-            {[...dataFilm, ...dataFilm].map((film, index) => (
-              <div key={index} style={{ flex: "0 0 auto" }}>
+            {listTonton.map((film, index) => (
+              <div key={`lanjut-${film.id}-${index}`} style={{ flex: "0 0 auto" }}>
                 <CardLandscape
                   gambar={film.gambar}
                   judul={film.judul}
-                  rating={film.rating}
+                  rating={film.rating || "4.5"}
+                  genre={film.genre}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
+                  isInWatchlist={isInWatchlist(film.judul)}
+                  onToggleWatchlist={() => toggleWatchlist(film)}
                 />
               </div>
             ))}
@@ -192,7 +201,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Top Rating Section */}
+
       <div
         className="container-deretan-film"
         style={{ marginTop: "40px", padding: "0 clamp(16px, 4vw, 58px)" }}
@@ -221,14 +230,19 @@ function Dashboard() {
               margin: "-150px 0",
             }}
           >
-            {[...dataTopRating, ...dataTopRating].map((film, index) => (
-              <div key={index} style={{ flex: "0 0 auto" }}>
+            {dataApiTopRating.map((film, index) => (
+              <div key={`rating-${film.id}-${index}`} style={{ flex: "0 0 auto" }}>
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating || "4.5"}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
+                  isInWatchlist={isInWatchlist(film.judul)}
+                  onToggleWatchlist={() => toggleWatchlist(film)}
                 />
               </div>
             ))}
@@ -244,7 +258,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Trending Section */}
+
       <div
         className="container-deretan-film"
         style={{ marginTop: "40px", padding: "0 clamp(16px, 4vw, 58px)" }}
@@ -271,14 +285,19 @@ function Dashboard() {
               margin: "-150px 0",
             }}
           >
-            {[...dataTrending, ...dataTrending].map((film, index) => (
-              <div key={index} style={{ flex: "0 0 auto" }}>
+            {dataTrending.map((film, index) => (
+              <div key={`trending-${film.id}-${index}`} style={{ flex: "0 0 auto" }}>
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating || "4.5"}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
+                  isInWatchlist={isInWatchlist(film.judul)}
+                  onToggleWatchlist={() => toggleWatchlist(film)}
                 />
               </div>
             ))}
@@ -294,7 +313,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* New Releases Section */}
+
       <div
         className="container-deretan-film"
         style={{
@@ -325,19 +344,19 @@ function Dashboard() {
               margin: "-150px 0",
             }}
           >
-            {[
-              ...dataRilisBaru,
-              ...dataRilisBaru,
-              ...dataRilisBaru,
-              ...dataRilisBaru,
-            ].map((film, index) => (
-              <div key={index} style={{ flex: "0 0 auto" }}>
+            {dataRilisBaru.map((film, index) => (
+              <div key={`rilis-${film.id}-${index}`} style={{ flex: "0 0 auto" }}>
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating || "4.5"}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
+                  isInWatchlist={isInWatchlist(film.judul)}
+                  onToggleWatchlist={() => toggleWatchlist(film)}
                 />
               </div>
             ))}
@@ -355,14 +374,17 @@ function Dashboard() {
 
       <Footer />
 
+
       <DetailFilm
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         filmData={selectedFilm}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={() => handlePlayDanPremium(selectedFilm)}
+        isInWatchlist={isInWatchlist(selectedFilm?.judul)}
+        onToggleWatchlist={() => toggleWatchlist(selectedFilm)}
       />
 
-      {/* 5. PREMIUM POPUP */}
+
       <PremiumPopup
         isOpen={isPremiumOpen}
         onClose={() => setIsPremiumOpen(false)}

@@ -1,3 +1,5 @@
+// DetailSeries Modal Component
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./DetailSeries.css";
@@ -12,7 +14,7 @@ import list3Crimm from "../assets/img-dasboar-film/trent-crimm-list3.png";
 import list4Childer from "../assets/img-dasboar-film/the-childer-list4.png";
 import list5Lines from "../assets/img-dasboar-film/tan-lines-list5.png";
 
-
+// Static episode data
 const dataEpisode = [
   {
     id: 1,
@@ -56,11 +58,22 @@ const dataEpisode = [
   },
 ];
 
-export default function DetailSeries({ isOpen, onClose, filmData }) {
+
+export default function DetailSeries({
+  isOpen,
+  onClose,
+  filmData,
+  isInWatchlist,
+  onToggleWatchlist,
+}) {
   const navigate = useNavigate();
+
+
   const [isMuted, setIsMuted] = useState(true);
 
+
   if (!isOpen) return null;
+
 
   const handlePlaySeries = () => {
     onClose();
@@ -68,33 +81,58 @@ export default function DetailSeries({ isOpen, onClose, filmData }) {
   };
 
   return (
+
     <div className="modal-overlay" onClick={onClose}>
+
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+
         <button className="btn-close-modal" onClick={onClose}>
           ✕
         </button>
 
-        {/* Hero Section */}
+
         <div className="modal-hero">
+
           <img
-            src={fotoFilm || filmData?.gambar}
-            alt="Ted Lasso"
+            src={filmData?.gambar || fotoFilm}
+            alt={filmData?.judul || "Ted Lasso"}
             className="hero-image"
           />
           <div className="hero-gradient"></div>
 
           <div className="hero-info">
-            <h2>Ted Lasso</h2>
+            <h2>{filmData?.judul || "Ted Lasso"}</h2>
 
             <div className="hero-buttons-wrapper">
               <div className="hero-buttons-left">
+
                 <button className="btn-mulai" onClick={handlePlaySeries}>
                   Mulai
                 </button>
-                <button className="btn-circle-outline">+</button>
+
+
+                <button
+                  className={`btn-circle-outline ${isInWatchlist ? "aktif" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (onToggleWatchlist) onToggleWatchlist();
+                  }}
+                  title={
+                    isInWatchlist
+                      ? "Hapus dari Daftar Saya"
+                      : "Tambah ke Daftar Saya"
+                  }
+                  style={{
+                    cursor: "pointer",
+                  }}
+                >
+
+                  {isInWatchlist ? "✕" : "✓"}
+                </button>
               </div>
 
               <div className="hero-buttons-right">
+
                 <button
                   className="btn-circle-outline btn-volume"
                   onClick={() => setIsMuted(!isMuted)}
@@ -110,55 +148,64 @@ export default function DetailSeries({ isOpen, onClose, filmData }) {
           </div>
         </div>
 
-        {/* Film Info */}
+
         <div className="modal-body">
           <div className="info-grid">
+
             <div className="info-left">
               <div className="info-meta">
-                <span>2020</span>
-                <span>10 episode</span>
-                <span className="age-rating">16+</span>
+                <span>{filmData?.tahun || "2020"}</span>
+                <span>{filmData?.episode || "10 episode"}</span>
+                <span className="age-rating">
+                  {filmData?.ratingUmur || "16+"}
+                </span>
               </div>
               <p className="sinopsis">
-                Pelatih sepak bola perguruan tinggi Amerika Ted Lasso pergi ke
-                London untuk mengelola AFC Richmond, tim sepak bola Liga Utama
-                Inggris yang kesulitan.
+                {filmData?.deskripsi ||
+                  "Pelatih sepak bola perguruan tinggi Amerika Ted Lasso pergi ke London untuk mengelola AFC Richmond, tim sepak bola Liga Utama Inggris yang kesulitan."}
               </p>
             </div>
+
 
             <div className="info-right">
               <div className="info-row">
                 <span className="info-label">Cast</span>
                 <span className="info-value">
-                  : Jason Sudeikis, Brett Goldstein, Brendan Hunt, Nick
-                  Mohammed, dan lain-lain
+                  :{" "}
+                  {filmData?.cast ||
+                    "Jason Sudeikis, Brett Goldstein, Brendan Hunt, Nick Mohammed, dan lain-lain"}
                 </span>
               </div>
               <div className="info-row">
                 <span className="info-label">Genre</span>
-                <span className="info-value">: Komedi, Drama, Olahraga</span>
+                <span className="info-value">
+                  : {filmData?.genre || "Komedi, Drama, Olahraga"}
+                </span>
               </div>
               <div className="info-row">
                 <span className="info-label">Pembuat Film</span>
                 <span className="info-value">
-                  : Brendan Hunt, Joe Kelly, Bill Lawrence
+                  :{" "}
+                  {filmData?.pembuatFilm ||
+                    "Brendan Hunt, Joe Kelly, Bill Lawrence"}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Episode List */}
+
           <div className="episode-section">
             <h3 className="episode-header-title">Episode</h3>
 
             <div className="episode-list">
               {dataEpisode.map((ep, index) => (
                 <div key={ep.id} className="episode-item">
+
                   <div className="ep-number">{index + 1}</div>
+
 
                   <div className="ep-thumbnail">
                     <img src={ep.thumb} alt={ep.judul} />
-                    {/* Watch Progress Bar */}
                     <div className="progress-bar-container">
                       <div
                         className="progress-bar-fill"
@@ -166,6 +213,7 @@ export default function DetailSeries({ isOpen, onClose, filmData }) {
                       ></div>
                     </div>
                   </div>
+
 
                   <div className="ep-details">
                     <div className="ep-title-row">

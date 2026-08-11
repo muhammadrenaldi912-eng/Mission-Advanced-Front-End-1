@@ -8,13 +8,13 @@ export default function Footer() {
 
   return (
     <footer className="footer-container">
-      {/* Logo & Copyright */}
+
       <div className="footer-left">
         <img src={logoChild} alt="Chill Logo" className="footer-logo" />
         <p className="footer-copyright">@2023 Chill All Rights Reserved</p>
       </div>
 
-      {/* Genre Menu */}
+
       <div className={`footer-middle ${isGenreOpen ? "open" : ""}`}>
         <div
           className="footer-header-mobile"
@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Help Menu */}
+
       <div className={`footer-right ${isBantuanOpen ? "open" : ""}`}>
         <div
           className="footer-header-mobile"
