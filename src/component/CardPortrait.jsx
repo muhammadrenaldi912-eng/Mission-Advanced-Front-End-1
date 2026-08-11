@@ -21,7 +21,7 @@ export default function CardPortrait({
   const hoverTimer = useRef(null);
   const containerRef = useRef(null);
 
-  // Detect card position relative to viewport edges
+ 
   const detectEdge = useCallback(() => {
     if (!containerRef.current) return "center";
     const rect = containerRef.current.getBoundingClientRect();
@@ -79,7 +79,7 @@ export default function CardPortrait({
         "Thriller",
       ];
 
-      // Use deterministic seed from title length for pure function
+      
       const seed = judul ? judul.length + judul.charCodeAt(0) : 0;
       const index1 = seed % extraGenres.length;
       const index2 = (seed + 3) % extraGenres.length;
