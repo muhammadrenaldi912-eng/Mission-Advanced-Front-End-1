@@ -1,6 +1,3 @@
-// CardPortrait Component — Vertical film card with hover popup
-// Uses useMemo so random genres don't change on re-render
-
 import { useState, useRef, useCallback, useMemo } from "react";
 import "./CardPortrait.css";
 import arrowBottom from "../assets/svg-global/panah-bawah.svg";
@@ -8,7 +5,7 @@ import arrowBottom from "../assets/svg-global/panah-bawah.svg";
 export default function CardPortrait({
   gambar,
   judul,
-  rating,
+
   genre,
   epesodebaru,
   top10,
@@ -56,7 +53,7 @@ export default function CardPortrait({
     if (popupAlign === "right") {
       return { left: "auto", right: "-43%", transform: "translate(0, -50%)" };
     }
-    return { left: "auto%", right: "0", transform: "translate(-50%, -50%)" };
+    return { left: "auto", right: "0", transform: "translate(-50%, -50%)" };
   };
 
   // Pick dynamic genres (memoized to prevent re-randomizing on each render)
@@ -112,21 +109,17 @@ export default function CardPortrait({
       onMouseLeave={handleMouseLeave}
       style={{ zIndex: isExpanded ? 999 : 1 }}
     >
-
       <img
         src={gambar}
         alt={judul || "poster-film"}
         className="foto-portrait"
       />
 
-
       {premium && <div className="label-premium-portrait">Premium</div>}
-
 
       {epesodebaru && (
         <div className="label-episode-portrait">Episode Baru</div>
       )}
-
 
       {top10 && (
         <div className="label-top10-portrait">
@@ -135,16 +128,13 @@ export default function CardPortrait({
         </div>
       )}
 
-
       {isExpanded && (
         <div className="popup-card" style={{ ...getPopupStyle(), top: "50%" }}>
           <img src={gambar} alt="poster-popup" className="popup-gambar" />
 
           <div className="popup-konten">
-
             <div className="popup-tombol">
               <div className="tombol-kiri">
-
                 <button
                   type="button"
                   className="btn-play"
@@ -152,7 +142,6 @@ export default function CardPortrait({
                 >
                   ▶
                 </button>
-
 
                 <button
                   type="button"
@@ -172,18 +161,15 @@ export default function CardPortrait({
                 </button>
               </div>
 
-
               <button type="button" className="btn-more" onClick={onOpenModal}>
                 <img src={arrowBottom} alt="selengkapnya" />
               </button>
             </div>
 
-
             <div className="popup-info">
               <span className="umur">13+</span>
               <span className="episode">16 Episode</span>
             </div>
-
 
             <div className="popup-genre">
               {displayGenres.map((g, index) => (
@@ -194,10 +180,6 @@ export default function CardPortrait({
               ))}
             </div>
 
-
-            <div className="popup-genre" style={{ marginTop: "2px" }}>
-              <span>⭐ {rating || "4.1"}/5.0</span>
-            </div>
           </div>
         </div>
       )}
