@@ -1,7 +1,7 @@
 // CardLandscape Component — Horizontal film card with hover popup
 // Uses useMemo so random genres don't change on re-render
 
-import { useState, useRef, useCallback, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import "./CardLandscape.css";
 import ArrowBottom from "../assets/svg-global/panah-bawah.svg";
 import starIcon from "../assets/svg-global/star-icon.svg";
@@ -20,46 +20,85 @@ export default function CardLandscape({
   onToggleWatchlist,
 }) {
 
+
   const [isExpanded, setIsExpanded] = useState(false);
-  const [popupAlign, setPopupAlign] = useState("center");
   const hoverTimer = useRef(null);
+  const leaveTimer = useRef(null);
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Detect card position relative to viewport edges
-  const detectEdge = useCallback(() => {
-    if (!containerRef.current) return "center";
-    const rect = containerRef.current.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-
-    if (rect.left < 120) return "left";
-    if (rect.right > viewportWidth - 120) return "right";
-
-    return "center";
+  // Deteksi mobile saat mount dan resize
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-
+  // Desktop: hover trigger dengan delay
   const handleMouseEnter = () => {
+    if (isMobile) return;
+    clearTimeout(leaveTimer.current);
     hoverTimer.current = setTimeout(() => {
-      setPopupAlign(detectEdge());
       setIsExpanded(true);
     }, 600);
   };
 
-
   const handleMouseLeave = () => {
+    if (isMobile) return;
     clearTimeout(hoverTimer.current);
-    setIsExpanded(false);
+    leaveTimer.current = setTimeout(() => {
+      setIsExpanded(false);
+    }, 200);
+  };
+
+  // Mobile: klik toggle popup
+  const handleCardClick = () => {
+    if (!isMobile) return;
+    setIsExpanded((prev) => !prev);
   };
 
 
   const getPopupStyle = () => {
-    if (popupAlign === "left") {
-      return { left: "62%", right: "auto", transform: "translate(9%, -50%)" };
+    if (!containerRef.current) {
+      return { left: "50%", right: "auto", transform: "translate(-50%, -50%)" };
     }
-    if (popupAlign === "right") {
-      return { left: "auto", right: "-35%", transform: "translate(0, -50%)" };
+
+    const rect = containerRef.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const popupWidth = Math.min(rect.width * 1.15, viewportWidth - 20);
+    const cardCenterX = rect.left + rect.width / 2;
+    const cardCenterY = rect.top + rect.height / 2;
+
+    // Estimate popup edges if centered
+    const estimatedLeft = cardCenterX - popupWidth / 2;
+    const estimatedRight = cardCenterX + popupWidth / 2;
+
+    if (estimatedLeft < 10) {
+      // Near left edge — fixed, flush left
+      return {
+        position: "fixed",
+        left: "10px",
+        right: "auto",
+        top: `${cardCenterY}px`,
+        transform: "translate(0, -50%)",
+        width: `${popupWidth}px`,
+      };
     }
-    return { left: "auto%", right: "0", transform: "translate(-50%, -50%)" };
+    if (estimatedRight > viewportWidth - 10) {
+      // Near right edge — fixed, flush right
+      return {
+        position: "fixed",
+        left: "auto",
+        right: "10px",
+        top: `${cardCenterY}px`,
+        transform: "translate(0, -50%)",
+        width: `${popupWidth}px`,
+      };
+    }
+
+    // Default: center on card
+    return { left: "50%", right: "auto", transform: "translate(-50%, -50%)" };
   };
 
   // Pick dynamic genres (memoized to prevent re-randomizing on each render)
@@ -113,15 +152,27 @@ export default function CardLandscape({
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={handleCardClick}
       style={{ position: "relative", zIndex: isExpanded ? 9999 : 1 }}
     >
       <div className="wadah-landscape">
 
-        <img src={gambar} alt={judul} className="foto-landscape" />
+        <img src={gambar} alt={judul} className="foto-landscape"
+          loading="lazy"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='438' height='234' fill='%23282828'%3E%3Crect width='438' height='234'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-size='14' font-family='sans-serif'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
+          }}
+        />
 
 
-        {premium && <div className="label-premium-landscape">Premium</div>}
-        {epesodebaru && <div className="epesode-baru">Episode Baru</div>}
+        {/* Badge wrapper — prevents label overlap */}
+        {(premium || epesodebaru) && (
+          <div className="badge-wrapper-landscape">
+            {premium && <div className="label-premium-landscape">Premium</div>}
+            {epesodebaru && <div className="epesode-baru">Episode Baru</div>}
+          </div>
+        )}
         {top10 && <div className="top10">Top 10</div>}
 
 
@@ -143,6 +194,11 @@ export default function CardLandscape({
             src={gambar}
             alt="poster-popup"
             className="popup-gambar-landscape"
+            loading="lazy"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='438' height='210' fill='%23282828'%3E%3Crect width='438' height='210'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-size='14' font-family='sans-serif'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
+            }}
           />
           <div className="popup-konten-landscape">
 

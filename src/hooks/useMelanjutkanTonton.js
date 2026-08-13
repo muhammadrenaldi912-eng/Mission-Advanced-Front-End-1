@@ -1,7 +1,9 @@
 // useMelanjutkanTonton Hook — Manage "Continue Watching" feature via localStorage
 // Played films are moved to the first position (index 0)
+// Uses getLandscapeImage helper to map portrait images to landscape versions
 
 import { useState, useEffect } from "react";
+import { getLandscapeImage } from "../utils/getImageMapping";
 
 export default function useMelanjutkanTonton(dataDefault = []) {
 
@@ -28,6 +30,15 @@ export default function useMelanjutkanTonton(dataDefault = []) {
   const handlePlayFilm = (filmDipilih) => {
     if (!filmDipilih || !filmDipilih.judul) return;
 
+    // Cari gambar landscape via helper — fallback ke gambar portrait asli
+    const gambarLandscape = getLandscapeImage(filmDipilih.judul) || filmDipilih.gambar;
+
+    // Buat object film baru dengan properti gambarLandscape
+    const filmDenganLandscape = {
+      ...filmDipilih,
+      gambarLandscape,
+    };
+
     setListTonton((prevList) => {
 
       const indexAda = prevList.findIndex(
@@ -38,10 +49,11 @@ export default function useMelanjutkanTonton(dataDefault = []) {
 
         const updateList = [...prevList];
         const [filmAktif] = updateList.splice(indexAda, 1);
-        return [filmAktif, ...updateList];
+        // Perbarui gambarLandscape pada film yang sudah ada
+        return [{ ...filmAktif, gambarLandscape }, ...updateList];
       } else {
 
-        return [filmDipilih, ...prevList];
+        return [filmDenganLandscape, ...prevList];
       }
     });
   };

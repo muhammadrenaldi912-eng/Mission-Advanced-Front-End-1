@@ -2,6 +2,7 @@
 
 import "./daftar-saya.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import CardPortrait from "../../component/CardPortrait";
 
 
@@ -17,16 +18,24 @@ export default function DaftarSaya() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedFilm, setSelectedFilm] = useState(null);
   const [isPremiumOpen, setIsPremiumOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const { daftarSaya, hapusDariWatchlist } = useWatchlist();
+  const { daftarSaya, loading, error, hapusDariWatchlist } = useWatchlist();
 
   const handleBukaModal = (filmData) => {
     setSelectedFilm(filmData);
     setIsModalOpen(true);
   };
 
-  const handleBukaPremium = () => {
-    setIsPremiumOpen(true);
+  // Cek status premium dari localStorage
+  const isPremiumActive = () => localStorage.getItem("status_premium") === "aktif";
+
+  const handlePlayDanPremium = (film) => {
+    if (isPremiumActive()) {
+      navigate("/video-player");
+    } else {
+      setIsPremiumOpen(true);
+    }
   };
 
   return (
@@ -37,7 +46,26 @@ export default function DaftarSaya() {
         <h2 className="daftar-saya-title">Daftar Saya</h2>
 
 
-        {daftarSaya.length === 0 ? (
+        {loading ? (
+          <div className="daftar-saya-grid">
+            {[...Array(6)].map((_, i) => (
+              <div key={`skeleton-${i}`} className="grid-khusus">
+                <div className="skeleton-card">
+                  <div className="skeleton-shimmer"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div
+            style={{ textAlign: "center", color: "#e74c3c", padding: "60px 0" }}
+          >
+            <p style={{ fontSize: "18px" }}>{error}</p>
+            <p style={{ fontSize: "14px", color: "#888" }}>
+              Silakan coba muat ulang halaman.
+            </p>
+          </div>
+        ) : daftarSaya.length === 0 ? (
           <div
             style={{ textAlign: "center", color: "#888", padding: "60px 0" }}
           >
@@ -61,7 +89,7 @@ export default function DaftarSaya() {
                   top10={film.top10}
                   premium={film.premium}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
                   isInWatchlist={true}
                   onToggleWatchlist={() => hapusDariWatchlist(film)}
                 />
@@ -78,7 +106,7 @@ export default function DaftarSaya() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         filmData={selectedFilm}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={() => handlePlayDanPremium(selectedFilm)}
         isInWatchlist={true}
         onToggleWatchlist={() => hapusDariWatchlist(selectedFilm)}
       />

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./pembayaran.css";
+import { updateUserPremium } from "../../services/api/userService";
+import { showToast } from "../../component/Toast";
 import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
 
@@ -47,12 +49,20 @@ export default function Pembayaran() {
     alert("Kode Pembayaran berhasil disalin!");
   };
 
-  const handleCekStatusSukses = () => {
+  const handleCekStatusSukses = async () => {
+    // Simpan ke localStorage (backward compatibility)
     localStorage.setItem("status_premium", "aktif");
 
-    alert(
-      "Pembayaran Berhasil diverifikasi! Akunmu sekarang sudah Premium. 🎉",
-    );
+    // Kirim PUT request ke API untuk update status premium
+    const userId = localStorage.getItem("user_id") || "1";
+    try {
+      await updateUserPremium(userId, true);
+      console.log("✅ Status premium berhasil diperbarui di API.");
+      showToast("Pembayaran berhasil! Akunmu sekarang Premium 🎉", "success");
+    } catch (err) {
+      console.warn("⚠️ Gagal update premium ke API, tapi status lokal tetap aktif.", err.message);
+      showToast("Premium aktif secara lokal. Sinkronisasi server tertunda.", "info");
+    }
 
     navigate("/menuProfile");
   };

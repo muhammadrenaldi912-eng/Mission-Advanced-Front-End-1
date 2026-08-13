@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./pages/global.css";
+import Toast from "./component/Toast";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -30,6 +31,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/pembayaran" element={<Pembayaran />} />
         <Route path="/video-player" element={<VideoPlayer />} />
       </Routes>
+      <Toast />
     </BrowserRouter>
   </StrictMode>,
 );

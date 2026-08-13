@@ -28,27 +28,35 @@ import spiderMan from "../../assets/img-dasboar-film/spiderman-potrait.png";
 import Dilan from "../../assets/img-dasboar-film/dilan-1991-potrait.png";
 import Megan from "../../assets/img-dasboar-film/megan-potrait.png";
 
+// Import portrait tambahan untuk melengkapi 7 item per baris
+import blackAdam from "../../assets/img-dasboar-film/black-adam-(21).png";
+import devilAllTime from "../../assets/img-dasboar-film/devil-all-time-(22).png";
+import doctorStrange from "../../assets/img-dasboar-film/multiverse-pf-madness(19).png";
+import xFast from "../../assets/img-dasboar-film/x-fast-may-(4).png";
+import rio from "../../assets/img-dasboar-film/rio-(32).png";
+import stuartLittle from "../../assets/img-dasboar-film/sturart-littel-(24).png";
+
 export const dataFilm = [
   {
     id: 1,
     judul: "Don't Look Up",
     gambar: dontlookupLanscape,
     rating: "4.5",
-    genre: "Komedi",
+    genre: ["Komedi", "Drama", "Sci-Fi"],
   },
   {
     id: 2,
     judul: "The Batman",
     gambar: allOfUsAreDead1,
     rating: "4.2",
-    genre: "Aksi",
+    genre: ["Aksi", "Kriminal", "Thriller"],
   },
   {
     id: 3,
     judul: "Blue Lock",
     gambar: blueLock,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Aksi", "Drama"],
     epesodebaru: true,
   },
   {
@@ -56,7 +64,39 @@ export const dataFilm = [
     judul: "A Man Called Otto",
     gambar: aManOttoCalledOtto,
     rating: "4.3",
-    genre: "Drama",
+    genre: ["Drama", "Komedi", "Romantis"],
+  },
+  {
+    id: 5,
+    judul: "Baymax!",
+    gambar: bayMax,
+    rating: "4.6",
+    genre: ["Animasi", "Komedi", "Fantasi"],
+    top10: true,
+  },
+  {
+    id: 6,
+    judul: "My Hero Academy",
+    gambar: heroAcademi,
+    rating: "4.7",
+    genre: ["Animasi", "Aksi", "Fantasi"],
+    epesodebaru: true,
+  },
+  {
+    id: 7,
+    judul: "Ted Lasso",
+    gambar: tedLasso,
+    rating: "4.9",
+    genre: ["Komedi", "Drama", "Romantis"],
+    top10: true,
+  },
+  {
+    id: 8,
+    judul: "Megan",
+    gambar: Megan,
+    rating: "4.3",
+    genre: ["Horor", "Sci-Fi", "Thriller"],
+    premium: true,
   },
 ];
 
@@ -67,7 +107,7 @@ export const dataTopRating = [
     judul: "Suzume",
     gambar: Suzume,
     rating: "4.9",
-    genre: "Animasi",
+    genre: ["Animasi", "Fantasi", "Drama"],
     epesodebaru: true,
   },
   {
@@ -75,21 +115,21 @@ export const dataTopRating = [
     judul: "Jurassic World",
     gambar: jurassikWorld,
     rating: "4.3",
-    genre: "Aksi",
+    genre: ["Aksi", "Sci-Fi", "Petualangan"],
   },
   {
     id: 3,
     judul: "Sonic The Hedgehog 2",
     gambar: Sonic,
     rating: "4.5",
-    genre: "Petualangan",
+    genre: ["Petualangan", "Komedi", "Animasi"],
   },
   {
     id: 4,
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
     rating: "4.7",
-    genre: "Horor",
+    genre: ["Horor", "Aksi", "Thriller"],
     epesodebaru: true,
   },
   {
@@ -97,7 +137,22 @@ export const dataTopRating = [
     judul: "Big Hero 6",
     gambar: bigHero,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Komedi", "Petualangan"],
+  },
+  {
+    id: 6,
+    judul: "Black Adam",
+    gambar: blackAdam,
+    rating: "4.4",
+    genre: ["Aksi", "Fantasi", "Sci-Fi"],
+    top10: true,
+  },
+  {
+    id: 7,
+    judul: "Spider Man",
+    gambar: spiderMan,
+    rating: "4.5",
+    genre: ["Aksi", "Petualangan", "Sci-Fi"],
   },
 ];
 
@@ -108,7 +163,7 @@ export const dataTrending = [
     judul: "the Tomorrow War",
     gambar: theTomorow,
     rating: "4.4",
-    genre: "Aksi",
+    genre: ["Aksi", "Sci-Fi", "Thriller"],
     top10: true,
   },
   {
@@ -116,7 +171,7 @@ export const dataTrending = [
     judul: "Quantum Mania",
     gambar: quantuMania,
     rating: "4.1",
-    genre: "Aksi",
+    genre: ["Aksi", "Petualangan", "Sci-Fi"],
     top10: true,
   },
   {
@@ -124,7 +179,7 @@ export const dataTrending = [
     judul: "Guardians of the Galaxy",
     gambar: guardiansGalaxy,
     rating: "4.8",
-    genre: "Sci-Fi",
+    genre: ["Sci-Fi", "Petualangan", "Komedi"],
     epesodebaru: true,
   },
   {
@@ -132,7 +187,7 @@ export const dataTrending = [
     judul: "A Man Called Otto",
     gambar: aManCalled,
     rating: "4.5",
-    genre: "Drama",
+    genre: ["Drama", "Komedi", "Romantis"],
     top10: true,
   },
   {
@@ -140,8 +195,23 @@ export const dataTrending = [
     judul: "little Mermaid",
     gambar: littleMermaid,
     rating: "4.0",
-    genre: "Fantasi",
+    genre: ["Fantasi", "Romantis", "Drama"],
     top10: true,
+  },
+  {
+    id: 6,
+    judul: "Doctor Strange",
+    gambar: doctorStrange,
+    rating: "4.6",
+    genre: ["Aksi", "Fantasi", "Sci-Fi"],
+    top10: true,
+  },
+  {
+    id: 7,
+    judul: "X-Fast",
+    gambar: xFast,
+    rating: "4.2",
+    genre: ["Aksi", "Thriller", "Kriminal"],
   },
 ];
 
@@ -152,7 +222,7 @@ export const dataRilisBaru = [
     judul: "Duty After School",
     gambar: dutyAfterSchool,
     rating: "4.7",
-    genre: "Aksi",
+    genre: ["Aksi", "Horor", "Drama"],
     epesodebaru: true,
   },
   {
@@ -160,7 +230,7 @@ export const dataRilisBaru = [
     judul: "little Mermaid",
     gambar: littleMermaid,
     rating: "4.2",
-    genre: "Fantasi",
+    genre: ["Fantasi", "Romantis", "Drama"],
     epesodebaru: true,
   },
   {
@@ -168,7 +238,7 @@ export const dataRilisBaru = [
     judul: "Big Hero 6",
     gambar: bigHero,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Komedi", "Petualangan"],
     top10: true,
   },
   {
@@ -176,7 +246,7 @@ export const dataRilisBaru = [
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
     rating: "4.8",
-    genre: "Horor",
+    genre: ["Horor", "Aksi", "Thriller"],
     epesodebaru: true,
   },
   {
@@ -184,8 +254,22 @@ export const dataRilisBaru = [
     judul: "Missing",
     gambar: missing,
     rating: "4.4",
-    genre: "Misteri",
+    genre: ["Misteri", "Thriller", "Drama"],
     top10: true,
+  },
+  {
+    id: 6,
+    judul: "Rio",
+    gambar: rio,
+    rating: "4.3",
+    genre: ["Animasi", "Komedi", "Petualangan"],
+  },
+  {
+    id: 7,
+    judul: "Stuart Little",
+    gambar: stuartLittle,
+    rating: "4.1",
+    genre: ["Komedi", "Fantasi", "Petualangan"],
   },
 ];
 
@@ -196,7 +280,7 @@ export const datadaftarSaya = [
     judul: "All of Us Are Dead",
     gambar: allOfUsAreDead,
     rating: "4.8",
-    genre: "Horor",
+    genre: ["Horor", "Aksi", "Thriller"],
     epesodebaru: true,
   },
   {
@@ -204,14 +288,14 @@ export const datadaftarSaya = [
     judul: "Baymax!",
     gambar: bayMax,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Komedi", "Fantasi"],
   },
   {
     id: 3,
     judul: "My Hero Academy",
     gambar: heroAcademi,
     rating: "4.7",
-    genre: "Animasi",
+    genre: ["Animasi", "Aksi", "Fantasi"],
     epesodebaru: true,
   },
   {
@@ -219,7 +303,7 @@ export const datadaftarSaya = [
     judul: "Blue Lock",
     gambar: blueLock,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Aksi", "Drama"],
     epesodebaru: true,
   },
   {
@@ -227,7 +311,7 @@ export const datadaftarSaya = [
     judul: "Ted Lasso",
     gambar: tedLasso,
     rating: "4.9",
-    genre: "Komedi",
+    genre: ["Komedi", "Drama", "Romantis"],
     top10: true,
     epesodebaru: true,
   },
@@ -236,7 +320,7 @@ export const datadaftarSaya = [
     judul: "Duty After School",
     gambar: dutyAfterSchool,
     rating: "4.7",
-    genre: "Aksi",
+    genre: ["Aksi", "Horor", "Drama"],
     top10: true,
     epesodebaru: true,
   },
@@ -245,7 +329,7 @@ export const datadaftarSaya = [
     judul: "Suzume",
     gambar: Suzume,
     rating: "4.9",
-    genre: "Animasi",
+    genre: ["Animasi", "Fantasi", "Drama"],
     top10: true,
   },
   {
@@ -253,7 +337,7 @@ export const datadaftarSaya = [
     judul: "Guardian Of The Galaxy",
     gambar: guardiansGalaxy,
     rating: "4.8",
-    genre: "Sci-Fi",
+    genre: ["Sci-Fi", "Petualangan", "Komedi"],
     top10: true,
   },
   {
@@ -261,28 +345,28 @@ export const datadaftarSaya = [
     judul: "Spider Man",
     gambar: spiderMan,
     rating: "4.5",
-    genre: "Aksi",
+    genre: ["Aksi", "Petualangan", "Sci-Fi"],
   },
   {
     id: 10,
     judul: "Sonic 2",
     gambar: Sonic,
     rating: "4.4",
-    genre: "Petualangan",
+    genre: ["Petualangan", "Komedi", "Animasi"],
   },
   {
     id: 11,
     judul: "Megan",
     gambar: Megan,
     rating: "4.3",
-    genre: "Horor",
+    genre: ["Horor", "Sci-Fi", "Thriller"],
   },
   {
     id: 12,
     judul: "Dilan 1991",
     gambar: Dilan,
     rating: "4.5",
-    genre: "Romantis",
+    genre: ["Romantis", "Drama", "Komedi"],
   },
 ];
 
@@ -292,7 +376,7 @@ export const pageProfil = [
     judul: "All Of Us Dead",
     gambar: allOfUsAreDead,
     rating: "4.8",
-    genre: "Horor",
+    genre: ["Horor", "Aksi", "Thriller"],
     epesodebaru: true,
   },
   {
@@ -300,7 +384,7 @@ export const pageProfil = [
     judul: "Bay Max",
     gambar: bayMax,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Komedi", "Fantasi"],
     epesodebaru: true,
   },
   {
@@ -308,7 +392,7 @@ export const pageProfil = [
     judul: "My Hero Academy",
     gambar: heroAcademi,
     rating: "4.7",
-    genre: "Animasi",
+    genre: ["Animasi", "Aksi", "Fantasi"],
     epesodebaru: true,
   },
   {
@@ -316,7 +400,7 @@ export const pageProfil = [
     judul: "Blue Lock",
     gambar: blueLock,
     rating: "4.6",
-    genre: "Animasi",
+    genre: ["Animasi", "Aksi", "Drama"],
     epesodebaru: true,
   },
   {
@@ -324,7 +408,7 @@ export const pageProfil = [
     judul: "Ted Lasso",
     gambar: tedLasso,
     rating: "4.9",
-    genre: "Komedi",
+    genre: ["Komedi", "Drama", "Romantis"],
     epesodebaru: true,
   },
   {
@@ -332,7 +416,7 @@ export const pageProfil = [
     judul: "Duty After School",
     gambar: dutyAfterSchool,
     rating: "4.7",
-    genre: "Aksi",
+    genre: ["Aksi", "Horor", "Drama"],
     epesodebaru: true,
   },
 ];

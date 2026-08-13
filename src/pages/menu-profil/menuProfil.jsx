@@ -1,6 +1,8 @@
 import { useState, useRef } from "react";
 import "./menuProfil.css";
 import { useNavigate } from "react-router-dom";
+import { updateUserProfile } from "../../services/api/userService";
+import { showToast } from "../../component/Toast";
 
 import Navbar from "../../component/navbar";
 import Footer from "../../component/footer";
@@ -16,6 +18,7 @@ import avatarDefault from "../../assets/icon-dashboard/icon-profile.png";
 import iconFile from "../../assets/svg-global/icon-file.svg";
 
 import warningIcon from "../../assets/svg-global/Warning-icon.svg";
+import useWatchlist from "../../hooks/useWatchlist";
 
 export default function MenuProfil() {
   const navigate = useNavigate();
@@ -32,8 +35,18 @@ export default function MenuProfil() {
 
   const [isPremiumOpen, setIsPremiumOpen] = useState(false);
 
-  const handleBukaPremium = () => {
-    setIsPremiumOpen(true);
+  const { toggleWatchlist, isInWatchlist } = useWatchlist();
+
+  // Cek status premium dari localStorage
+  const isPremiumActive = () => localStorage.getItem("status_premium") === "aktif";
+
+  const handlePlayDanPremium = (film) => {
+    if (isPremiumActive()) {
+      // Premium aktif — langsung navigasi ke video player
+      navigate("/video-player");
+    } else {
+      setIsPremiumOpen(true);
+    }
   };
 
 
@@ -42,7 +55,9 @@ export default function MenuProfil() {
   );
 
 
-  const [email] = useState("Muhammad.Renaldi912@gmail.com");
+  const [email, setEmail] = useState(
+    () => localStorage.getItem("profil_email") || "Muhammad.Renaldi912@gmail.com",
+  );
 
   const [password, setPassword] = useState(
     () => localStorage.getItem("profil_password") || "12345678",
@@ -67,47 +82,111 @@ export default function MenuProfil() {
     fileInputRef.current.click();
   };
 
-  const handleGantiFoto = (e) => {
+  // Kompresi gambar via HTML5 Canvas (maks 800px, JPEG quality 0.6)
+  const compressImage = (file) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let width = img.width;
+          let height = img.height;
+          const maxSize = 800;
+
+          // Maintain aspect ratio, max 800px
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.6);
+          resolve(compressedBase64);
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleGantiFoto = async (e) => {
     const file = e.target.files[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        alert("Ukuran file terlalu besar! Maksimal 2MB.");
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Ukuran file terlalu besar! Maksimal 5MB.");
         return;
       }
 
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const hasilBase64 = reader.result;
+      try {
+        const hasilBase64 = await compressImage(file);
         setFotoProfil(hasilBase64);
 
         try {
           localStorage.setItem("profil_foto", hasilBase64);
-          console.log(
-            "PROFIL: Foto berhasil disimpan.",
-          );
+          console.log("PROFIL: Foto berhasil dikompresi dan disimpan.");
           window.dispatchEvent(new Event("avatarBerubah"));
         } catch (error) {
-          console.error(
-            "PROFIL ERROR: Gagal menyimpan foto. Storage penuh.",
-            error,
-          );
-          alert(
-            "Gagal simpan ke memori. Coba pakai foto yang ukurannya lebih kecil lagi (dibawah 1MB).",
-          );
+          console.error("PROFIL ERROR: Gagal menyimpan foto. Storage penuh.", error);
+          alert("Gagal simpan ke memori. Coba pakai foto yang ukurannya lebih kecil lagi.");
         }
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        console.error("PROFIL ERROR: Gagal mengompresi gambar.", err);
+        alert("Gagal memproses gambar. Coba foto lain.");
+      }
     }
   };
 
 
-  const handleSimpan = () => {
-    localStorage.setItem("profil_nama", nama);
-    localStorage.setItem("profil_password", password);
-    localStorage.setItem("profil_foto", fotoProfil);
+  const [isLoading, setIsLoading] = useState(false);
 
-    window.dispatchEvent(new Event("avatarBerubah"));
-    alert("Data Profil Berhasil Disimpan! ✅");
+
+  const handleSimpan = async () => {
+    setIsLoading(true);
+    try {
+      const userId = localStorage.getItem("user_id") || "1";
+      const payload = {
+        nama,
+        email,
+        password,
+        foto: fotoProfil,
+      };
+
+      await updateUserProfile(userId, payload);
+
+      // Simpan ke localStorage setelah API sukses
+      localStorage.setItem("profil_nama", nama);
+      localStorage.setItem("profil_email", email);
+      localStorage.setItem("profil_password", password);
+      localStorage.setItem("profil_foto", fotoProfil);
+
+      window.dispatchEvent(new Event("avatarBerubah"));
+      showToast("Data Profil Berhasil Disimpan! ✅", "success");
+    } catch (err) {
+      console.warn("⚠️ Gagal update profil ke API:", err.message);
+      // Fallback: tetap simpan ke localStorage
+      localStorage.setItem("profil_nama", nama);
+      localStorage.setItem("profil_email", email);
+      localStorage.setItem("profil_password", password);
+      localStorage.setItem("profil_foto", fotoProfil);
+      window.dispatchEvent(new Event("avatarBerubah"));
+      showToast("Profil disimpan lokal. Sinkronisasi server tertunda.", "info");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
 
@@ -150,7 +229,7 @@ export default function MenuProfil() {
                 </button>
                 <span className="maks-size">
                   <img src={iconFile} className="iconFile" alt="ikon file" />{" "}
-                  Maksimal 2MB
+                  Maksimal 5MB
                 </span>
               </div>
             </div>
@@ -179,9 +258,19 @@ export default function MenuProfil() {
 
 
               <div className="form-group">
-                <div className="input-box read-only">
+                <div className="input-box">
                   <label>Email</label>
-                  <input type="email" value={email} readOnly />
+                  <span
+                    className="icon-edit"
+                    style={{ cursor: "pointer" }}
+                  >
+                    ✎
+                  </span>
+                  <input
+                    type="email"
+                    value={email}
+                    readOnly
+                  />
                 </div>
               </div>
 
@@ -205,8 +294,8 @@ export default function MenuProfil() {
                 </div>
               </div>
 
-              <button className="btn-simpan-profil" onClick={handleSimpan}>
-                Simpan
+              <button className="btn-simpan-profil" onClick={handleSimpan} disabled={isLoading}>
+                {isLoading ? "Menyimpan..." : "Simpan"}
               </button>
             </div>
           </div>
@@ -270,11 +359,16 @@ export default function MenuProfil() {
               <div key={index} className="grid-item">
                 <CardPortrait
                   gambar={film.gambar}
+                  judul={film.judul}
+                  rating={film.rating}
+                  genre={film.genre}
                   epesodebaru={film.epesodebaru}
                   top10={film.top10}
                   premium={film.premium}
                   onOpenModal={() => handleBukaModal(film)}
-                  onPlayClick={handleBukaPremium}
+                  onPlayClick={() => handlePlayDanPremium(film)}
+                  isInWatchlist={isInWatchlist(film.judul)}
+                  onToggleWatchlist={() => toggleWatchlist(film)}
                 />
               </div>
             ))}
@@ -288,7 +382,9 @@ export default function MenuProfil() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         filmData={selectedFilm}
-        onPlayClick={handleBukaPremium}
+        onPlayClick={() => handlePlayDanPremium(selectedFilm)}
+        isInWatchlist={isInWatchlist(selectedFilm?.judul)}
+        onToggleWatchlist={() => toggleWatchlist(selectedFilm)}
       />
 
 

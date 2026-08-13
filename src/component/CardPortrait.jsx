@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useMemo } from "react";
+import { useState, useRef, useCallback, useMemo, useEffect } from "react";
 import "./CardPortrait.css";
 import arrowBottom from "../assets/svg-global/panah-bawah.svg";
 
@@ -17,43 +17,86 @@ export default function CardPortrait({
 }) {
 
   const [isExpanded, setIsExpanded] = useState(false);
-  const [popupAlign, setPopupAlign] = useState("center");
   const hoverTimer = useRef(null);
+  const leaveTimer = useRef(null);
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
 
- 
-  const detectEdge = useCallback(() => {
-    if (!containerRef.current) return "center";
-    const rect = containerRef.current.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-
-    if (rect.left < 120) return "left";
-    if (rect.right > viewportWidth - 120) return "right";
-
-    return "center";
+  // Deteksi mobile saat mount dan resize
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Boundary Constraint: hitung posisi popup berdasarkan rect kartu
+  const getPopupStyle = useCallback(() => {
+    if (!containerRef.current) {
+      return { left: "50%", right: "auto", transform: "translate(-50%, -50%)" };
+    }
+
+    const rect = containerRef.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const popupWidth = viewportWidth <= 480 ? 180 : viewportWidth <= 768 ? 220 : 320;
+
+    // Estimasi posisi popup jika di-center terhadap kartu
+    const cardCenterX = rect.left + rect.width / 2;
+    const cardCenterY = rect.top + rect.height / 2;
+    const estimatedLeft = cardCenterX - popupWidth / 2;
+    const estimatedRight = cardCenterX + popupWidth / 2;
+
+    // Clamping: cek apakah menembus batas layar
+    if (estimatedLeft < 0) {
+      // Popup menembus batas kiri — tempel di kiri layar
+      return {
+        position: "fixed",
+        left: "10px",
+        right: "auto",
+        top: `${cardCenterY}px`,
+        transform: "translate(0, -50%)",
+        transformOrigin: "left center",
+        width: `${popupWidth}px`,
+      };
+    }
+    if (estimatedRight > viewportWidth) {
+      // Popup menembus batas kanan — tempel di kanan layar
+      return {
+        position: "fixed",
+        left: "auto",
+        right: "10px",
+        top: `${cardCenterY}px`,
+        transform: "translate(0, -50%)",
+        transformOrigin: "right center",
+        width: `${popupWidth}px`,
+      };
+    }
+
+    // Default: posisikan di tengah kartu
+    return { left: "50%", right: "auto", transform: "translate(-50%, -50%)", transformOrigin: "center center" };
+  }, []);
+
+  // Desktop: hover trigger dengan delay
   const handleMouseEnter = () => {
+    if (isMobile) return;
+    clearTimeout(leaveTimer.current);
     hoverTimer.current = setTimeout(() => {
-      setPopupAlign(detectEdge());
       setIsExpanded(true);
     }, 600);
   };
 
   const handleMouseLeave = () => {
+    if (isMobile) return;
     clearTimeout(hoverTimer.current);
-    setIsExpanded(false);
+    leaveTimer.current = setTimeout(() => {
+      setIsExpanded(false);
+    }, 200);
   };
 
-
-  const getPopupStyle = () => {
-    if (popupAlign === "left") {
-      return { left: "56%", right: "auto", transform: "translate(2%, -50%)" };
-    }
-    if (popupAlign === "right") {
-      return { left: "auto", right: "-43%", transform: "translate(0, -50%)" };
-    }
-    return { left: "auto", right: "0", transform: "translate(-50%, -50%)" };
+  // Mobile: klik toggle popup
+  const handleCardClick = () => {
+    if (!isMobile) return;
+    setIsExpanded((prev) => !prev);
   };
 
   // Pick dynamic genres (memoized to prevent re-randomizing on each render)
@@ -107,18 +150,28 @@ export default function CardPortrait({
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={handleCardClick}
       style={{ zIndex: isExpanded ? 999 : 1 }}
     >
       <img
         src={gambar}
         alt={judul || "poster-film"}
         className="foto-portrait"
+        loading="lazy"
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450' fill='%23282828'%3E%3Crect width='300' height='450'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-size='14' font-family='sans-serif'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
+        }}
       />
 
-      {premium && <div className="label-premium-portrait">Premium</div>}
-
-      {epesodebaru && (
-        <div className="label-episode-portrait">Episode Baru</div>
+      {/* Badge wrapper — prevents label overlap */}
+      {(premium || epesodebaru || top10) && (
+        <div className="badge-wrapper-portrait">
+          {premium && <div className="label-premium-portrait">Premium</div>}
+          {epesodebaru && (
+            <div className="label-episode-portrait">Episode Baru</div>
+          )}
+        </div>
       )}
 
       {top10 && (
@@ -130,7 +183,13 @@ export default function CardPortrait({
 
       {isExpanded && (
         <div className="popup-card" style={{ ...getPopupStyle(), top: "50%" }}>
-          <img src={gambar} alt="poster-popup" className="popup-gambar" />
+          <img src={gambar} alt="poster-popup" className="popup-gambar"
+            loading="lazy"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450' fill='%23282828'%3E%3Crect width='300' height='450'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23555' font-size='14' font-family='sans-serif'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
+            }}
+          />
 
           <div className="popup-konten">
             <div className="popup-tombol">
@@ -138,7 +197,10 @@ export default function CardPortrait({
                 <button
                   type="button"
                   className="btn-play"
-                  onClick={onPlayClick}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (onPlayClick) onPlayClick();
+                  }}
                 >
                   ▶
                 </button>
@@ -161,7 +223,10 @@ export default function CardPortrait({
                 </button>
               </div>
 
-              <button type="button" className="btn-more" onClick={onOpenModal}>
+              <button type="button" className="btn-more" onClick={(e) => {
+                e.stopPropagation();
+                if (onOpenModal) onOpenModal();
+              }}>
                 <img src={arrowBottom} alt="selengkapnya" />
               </button>
             </div>

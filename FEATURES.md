@@ -14,12 +14,12 @@ menggunakan **React + Vite**. Aplikasi ini memiliki fitur-fitur berikut:
 
 - Login & Register (dengan validasi dan toggle password visibility)
 - Dashboard (Beranda) dengan hero banner & slider film/series carousel
-- Halaman Film & Series terpisah (dengan infinite scroll slider)
-- Detail Film / Detail Series (modal popup)
+- Halaman Film & Series terpisah (dengan slider standar + panah smooth transition)
+- Detail Film / Detail Series (modal popup dengan hero landscape otomatis)
 - Daftar Saya (Watchlist) — simpan film favorit (localStorage)
 - Melanjutkan Tonton — riwayat film yang sedang ditonton (localStorage)
-- Filter Genre — saring film/series berdasarkan genre (dropdown 2 kolom)
-- Profil Pengguna — ubah nama, foto (base64 upload), password
+- Filter Genre — saring film/series berdasarkan genre (dropdown 2 kolom, **URL Query Params**)
+- Profil Pengguna — ubah nama, foto (**HTML5 Canvas compression**, maks 5MB), password
 - Halaman Premium — paket langganan (Individual, Berdua, Keluarga)
 - Halaman Pembayaran — 2-step flow (pilih metode → konfirmasi & countdown timer)
 - Video Player — custom player lengkap (play/pause, rewind, skip, speed, subtitle, volume, fullscreen, episode list)
@@ -85,18 +85,25 @@ project-root/
     │   ├── PremiumPopup.css
     │   ├── navbar.jsx             # Navigasi atas (logo, menu, profil dropdown)
     │   ├── navbar.css
+    │   ├── Toast.jsx              # Komponen toast notification global
+    │   ├── Toast.css
     │   ├── footer.jsx             # Footer (genre grid, bantuan, copyright)
     │   └── footer.css
     │
     ├── hooks/                     # Custom React Hooks (3 file)
     │   ├── useFilms.js            # Fetch data film dari API + fallback lokal + CRUD
-    │   ├── useWatchlist.js        # CRUD Daftar Saya (localStorage)
-    │   └── useMelanjutkanTonton.js# CRUD Melanjutkan Tonton (localStorage)
+    │   ├── useWatchlist.js        # CRUD Daftar Saya via MockAPI (GET/POST/DELETE)
+    │   └── useMelanjutkanTonton.js# Melanjutkan Tonton + landscape image mapping
+    │
+    ├── utils/                     # Helper utilities
+    │   └── getImageMapping.js     # Mapping judul film → gambar landscape
     │
     ├── services/                  # Layer service (koneksi API)
     │   └── api/
     │       ├── axiosInstance.js    # Konfigurasi Axios (base URL, interceptors, timeout)
-    │       └── filmService.js     # Fungsi CRUD: GET, GET by ID, POST, PUT, DELETE
+    │       ├── filmService.js     # Fungsi CRUD film: GET, GET by ID, POST, PUT, DELETE
+    │       ├── watchlistService.js # Fungsi CRUD watchlist: GET, POST, DELETE
+    │       └── userService.js     # Fungsi user: GET, PUT (premium + profil)
     │
     └── pages/                     # Halaman-halaman utama (11 subdirektori + 1 CSS)
         ├── global.css             # CSS global (saat ini kosong)
@@ -166,8 +173,8 @@ project-root/
 | `melanjutkanTonton`     | Array[]   | Menyimpan riwayat film yang ditonton  |
 | `profil_nama`           | String    | Nama pengguna (default: "Willem")     |
 | `profil_password`       | String    | Kata sandi pengguna (default: "12345678") |
-| `profil_foto`           | String    | Foto profil (base64, maks 2MB)        |
-| `status_premium`        | String    | Status langganan (`"aktif"` / null)   |
+| `profil_foto`           | String    | Foto profil (base64 terkompresi via Canvas, upload maks 5MB) |
+| `status_premium`        | String    | Status langganan (`"aktif"` / null) — bypass PremiumPopup |
 | `auth_token`            | String    | Token autentikasi (untuk interceptor) |
 
 ### 4.3 Alur State antar Komponen
@@ -240,9 +247,9 @@ project-root/
 
 | Operasi | Fungsi | Penjelasan |
 |---------|--------|------------|
-| **FILTER** | `filterByGenre(list)` | Filter array film menggunakan `.filter()` berdasarkan `item.genre` |
-| **FILTER (Array)** | `filterByGenre(list)` (Series) | Support genre array: `.some()` + case-insensitive |
-| **RESET** | `setSelectedGenre("Semua")` | Tampilkan semua film jika genre = "Semua" |
+| **FILTER** | `filterByGenre(list)` | Filter array film: support Array genre (`.some()`) + String genre (`.includes()`) |
+| **URL PARAMS** | `useSearchParams` | State genre disimpan di URL: `?genre=NamaGenre` (react-router-dom) |
+| **RESET** | `handleSelectGenre("Semua")` | Hapus query param, tampilkan semua film |
 
 ### 5.5 Profil Pengguna
 
@@ -250,7 +257,7 @@ project-root/
 |---------|--------|------------|
 | **GET** (Read) | `useState(() => localStorage.getItem(...))` | Baca data profil saat mount (nama, password, foto) |
 | **UPDATE** | `handleSimpan()` | Simpan nama, password, foto ke localStorage |
-| **UPLOAD** | `handleGantiFoto(e)` | Upload foto via FileReader → base64 → localStorage (maks 2MB) |
+| **UPLOAD** | `handleGantiFoto(e)` | Upload foto → Canvas compression (maks 800px, JPEG 0.6) → base64 → localStorage (maks 5MB) |
 | **EVENT** | `window.dispatchEvent("avatarBerubah")` | Notifikasi Navbar untuk update avatar |
 
 ### 5.6 Pembayaran / Premium
@@ -289,10 +296,14 @@ Didefinisikan di `src/main.jsx` menggunakan `BrowserRouter` + `Routes`:
 - **Props**: `gambar`, `judul`, `genre`, `epesodebaru`, `top10`, `premium`, `isInWatchlist`, `onToggleWatchlist`, `onOpenModal`, `onPlayClick`
 - **Fitur**:
   - Hover popup dengan delay **600ms** (`setTimeout`)
-  - Deteksi tepi viewport (left/right/center) via `getBoundingClientRect()`
+  - **Boundary Constraint (Clamping)**: Estimasi posisi popup 320px — jika menembus tepi kiri/kanan viewport, diposisikan 10px dari tepi (fixed position)
+  - **UX Delay**: `onMouseLeave` 200ms delay agar popup tidak langsung hilang
+  - **Mobile Responsif**: Deteksi `window.innerWidth <= 768` — ganti hover ke `onClick` toggle
+  - **stopPropagation**: Semua tombol popup (Play, Watchlist, Panah Bawah) mencegah event bocor
   - Label dinamis: Premium, Episode Baru, Top 10
   - Genre deterministik (seed dari `judul.length + judul.charCodeAt(0)`) — stabil antar render via `useMemo`
   - Tombol: Play (▶), Watchlist toggle (✓/✕), Selengkapnya (panah bawah)
+  - `loading="lazy"` pada semua tag `<img>`
 
 ### 7.2 CardLandscape (`component/CardLandscape.jsx`)
 - **Dipakai di**: Dashboard, Film, Series (baris "Melanjutkan Tonton")
@@ -302,16 +313,17 @@ Didefinisikan di `src/main.jsx` menggunakan `BrowserRouter` + `Routes`:
   - Info: judul + rating (★ icon) + episode label
   - Progress bar durasi (hardcoded "1j 50m")
   - Genre deterministik via `useMemo`
+  - `loading="lazy"` pada semua tag `<img>`
 
 ### 7.3 DetailFilm (`component/DetailFilm.jsx`)
 - **Dipakai di**: Dashboard, Film, Daftar Saya, Profil
 - **Props**: `isOpen`, `onClose`, `filmData`, `onPlayClick`, `isInWatchlist`, `onToggleWatchlist`
 - **Fitur**:
   - Modal overlay (klik luar = tutup)
-  - Hero image + vignette gradient
+  - Hero image otomatis: menggunakan `getLandscapeImage()` helper — fallback ke portrait
   - Tombol: Mulai, Watchlist toggle, Volume toggle
   - Info: tahun, durasi, rating umur, synopsis
-  - Cast, Genre, Pembuat Film
+  - Cast, Genre (support Array: `genre.join(' • ')`), Pembuat Film
   - Rekomendasi Serupa (dari `popUpFilm` data statis)
 
 ### 7.4 DetailSeries (`component/DetailSeries.jsx`)
@@ -360,10 +372,11 @@ Didefinisikan di `src/main.jsx` menggunakan `BrowserRouter` + `Routes`:
 - **Dipakai di**: Film, Series (internal sub-component)
 - **Props**: `title`, `data`, `isLandscape`, `onOpenModal`, `onPlayClick`, `isFilmInWatchlist`, `onToggleWatchlist`
 - **Fitur**:
-  - **Infinite scroll**: data di-triple (`[...data, ...data, ...data]`)
-  - Deteksi tepi scroll untuk seamless loop (auto-jump ke set tengah)
+  - **Data asli** (tanpa duplikasi — menghindari React duplicate key warning)
+  - Panah slider kiri/kanan dengan **smooth transition** (`opacity` 0→1, `pointerEvents`, transisi 0.3s)
+  - Toleransi 5px untuk deteksi scroll edge (browser decimal rounding)
   - Support CardPortrait (portrait) & CardLandscape (landscape)
-  - Scrollbar tersembunyi (`overflowX: "hidden"`)
+  - Scrollbar otomatis (`overflowX: "auto"`) + `onScroll` handler
 
 ---
 
@@ -394,27 +407,30 @@ Didefinisikan di `src/main.jsx` menggunakan `BrowserRouter` + `Routes`:
 
 ### 8.4 Film (`pages/film/film.jsx`)
 - **Hero Banner**: "Avatar The Way of Water"
-- **GenreDropdown** filter di atas hero
-- **5 Slider Carousel** (menggunakan `SectionSlider` dengan infinite scroll):
+- **GenreDropdown** filter di atas hero (normal flow, tanpa sticky)
+- **5 Slider Carousel** (menggunakan `SectionSlider` dengan data asli + panah smooth transition):
   1. Melanjutkan Tonton Film (CardLandscape)
   2. Film Persembahan Chill (CardPortrait)
   3. Top Rating Film Hari ini (CardPortrait)
   4. Film Trending (CardPortrait)
   5. Rilis Baru (CardPortrait)
-- Filter genre aktif di semua section
-- Modal: DetailFilm + PremiumPopup
+- Filter genre via **URL Query Params** (`useSearchParams`): `?genre=NamaGenre`
+- Genre data: **Array 3 string** per film — filter menggunakan `.some()`
+- **Premium bypass**: jika `status_premium === "aktif"`, skip PremiumPopup
+- Modal: DetailFilm (hero landscape otomatis via `getLandscapeImage`) + PremiumPopup
 
 ### 8.5 Series (`pages/series/series.jsx`)
 - **Hero Banner**: "Happiness"
-- **GenreDropdown** filter di atas hero
-- **5 Slider Carousel** (SectionSlider infinite scroll):
+- **GenreDropdown** filter di atas hero (normal flow, tanpa sticky)
+- **5 Slider Carousel** (SectionSlider data asli + panah smooth transition):
   1. Melanjutkan Tonton Series (CardLandscape)
   2. Series Persembahan Chill (CardPortrait)
   3. Top Rating Series Hari ini (CardPortrait)
   4. Series Trending (CardPortrait)
   5. Rilis Baru (CardPortrait)
-- Filter genre support tipe Array & String
-- Modal: **DetailSeries** (bukan DetailFilm)
+- Filter genre via **URL Query Params** (`useSearchParams`): `?genre=NamaGenre`
+- Genre data: **Array 3 string** per film — support `.some()` + `.includes()` fallback
+- Modal: **DetailSeries** (hero landscape otomatis via `getLandscapeImage`)
 - Klik "Main" → navigasi `/video-player` (bukan PremiumPopup)
 
 ### 8.6 Daftar Saya (`pages/daftar-saya/daftar-saya.jsx`)
@@ -425,8 +441,9 @@ Didefinisikan di `src/main.jsx` menggunakan `BrowserRouter` + `Routes`:
 
 ### 8.7 Profil (`pages/menu-profil/menuProfil.jsx`)
 - **2-column layout**: Profil (kiri) + Status Langganan (kanan)
-- Edit: Nama (text input), Email (read-only), Kata Sandi
-- Upload foto profil (FileReader, base64, maks 2MB)
+- Edit: Nama (text input), Email (**read-only**), Kata Sandi
+- Upload foto profil (**HTML5 Canvas compression**: maks 800px, JPEG 0.6, upload maks **5MB**)
+- **Premium bypass**: jika `status_premium === "aktif"`, klik Play langsung ke `/video-player`
 - Status Premium:
   - ✅ Aktif: kartu "Akun Premium Individual ✨" + tanggal berakhir
   - ❌ Non-aktif: kartu warning + tombol "Mulai Berlangganan"
@@ -488,7 +505,7 @@ VITE_API_URL=https://6a7b10648c69b3eb4a17d744.mockapi.io/api/v1
 | `id`         | `Object ID`               | ID unik penanda setiap film/series |
 | `judul`      | `lorem.words`             | Judul film / series |
 | `gambar`     | `image.avatar` / `image.url` | URL gambar poster / thumbnail |
-| `genre`      | `lorem.word`              | Kategori genre (Aksi, Drama, Horor, dll.) |
+| `genre`      | `lorem.word` / Array    | Kategori genre — **Array 3 string** (contoh: `["Aksi", "Komedi", "Drama"]`) |
 | `rating`     | `lorem.word` / `number`   | Nilai rating film (contoh: `"4.5"`) |
 | `deskripsi`  | `lorem.sentence`          | Sinopsis ringkas pada modal detail |
 | `epesodebaru`| `datatype.boolean`        | Badge label *"Episode Baru"* (`true`/`false`) |
@@ -567,9 +584,9 @@ Interceptors:
 | Export           | Jumlah Item | Dipakai di           | Tipe Card     |
 |------------------|-------------|----------------------|---------------|
 | `dataFilm`       | 4           | Dashboard (Lanjut)   | CardLandscape |
-| `dataTopRating`  | 5           | Dashboard (Top)      | CardPortrait  |
-| `dataTrending`   | 5           | Dashboard (Trending) | CardPortrait  |
-| `dataRilisBaru`  | 5           | Dashboard (Rilis)    | CardPortrait  |
+| `dataTopRating`  | 7           | Dashboard (Top)      | CardPortrait  |
+| `dataTrending`   | 7           | Dashboard (Trending) | CardPortrait  |
+| `dataRilisBaru`  | 7           | Dashboard (Rilis)    | CardPortrait  |
 | `datadaftarSaya` | 12          | *(tidak dipakai)*    | —             |
 | `pageProfil`     | 6           | Profil (bawah)       | CardPortrait  |
 
@@ -578,10 +595,10 @@ Interceptors:
 | Export                 | Jumlah Item | Dipakai di                | Tipe Card     |
 |------------------------|-------------|---------------------------|---------------|
 | `dataSeriesLanjut`     | 4           | Film & Series (Lanjut)    | CardLandscape |
-| `dataSeriesPersembahan`| 5           | Film & Series (Persembahan)| CardPortrait |
-| `dataTopRatingSeries`  | 5           | Film & Series (Top)       | CardPortrait  |
-| `dataSeriesTrending`   | 5           | Film & Series (Trending)  | CardPortrait  |
-| `dataSeriesRilisBaru`  | 5           | Film & Series (Rilis)     | CardPortrait  |
+| `dataSeriesPersembahan`| 7           | Film & Series (Persembahan)| CardPortrait |
+| `dataTopRatingSeries`  | 7           | Film & Series (Top)       | CardPortrait  |
+| `dataSeriesTrending`   | 7           | Film & Series (Trending)  | CardPortrait  |
+| `dataSeriesRilisBaru`  | 7           | Film & Series (Rilis)     | CardPortrait  |
 | `popUpFilm`            | 3           | DetailFilm (Rekomendasi)  | Grid card     |
 
 ---
@@ -654,7 +671,8 @@ Gambar poster portrait dan landscape untuk semua film/series yang ditampilkan di
 | **Halaman** | `dashboard.jsx`, `film.jsx`, `series.jsx`, `daftar-saya.jsx` |
 | **Komponen** | `CardPortrait.jsx`, `CardLandscape.jsx`, `GenreDropdown.jsx`, `DetailFilm.jsx`, `DetailSeries.jsx` |
 | **Hooks** | `useFilms.js`, `useWatchlist.js`, `useMelanjutkanTonton.js` |
-| **Services** | `axiosInstance.js`, `filmService.js` |
+| **Services** | `axiosInstance.js`, `filmService.js`, `watchlistService.js`, `userService.js` |
+| **Utils** | `getImageMapping.js` |
 | **Data** | `data-film-dashboard.jsx`, `data-film-series.jsx` |
 
 ---
@@ -664,16 +682,17 @@ Gambar poster portrait dan landscape untuk semua film/series yang ditampilkan di
 | Metrik | Jumlah |
 |--------|--------|
 | **Total Halaman** | 10 halaman |
-| **Total Komponen Reusable** | 8 komponen (+ 1 SectionSlider internal) |
+| **Total Komponen Reusable** | 9 komponen (+ Toast + 1 SectionSlider internal) |
 | **Total Custom Hooks** | 3 hooks |
-| **Total Service Functions** | 5 fungsi API |
-| **Total File JSX** | 20 file |
-| **Total File CSS** | 17 file |
-| **Total File JS** | 5 file (3 hooks + 2 services) |
+| **Total Service Functions** | 8 fungsi API (film: 5, watchlist: 3, user: 3) |
+| **Total Utility Helpers** | 1 file (getImageMapping.js) |
+| **Total File JSX** | 21 file |
+| **Total File CSS** | 18 file |
+| **Total File JS** | 7 file (3 hooks + 3 services + 1 utils) |
 | **Total Routes** | 10 routes |
-| **Total localStorage Keys** | 7 keys |
+| **Total localStorage Keys** | 8 keys |
 | **Genre yang Tersedia** | 14 genre |
-| **Data Film Statis** | ~50 entri film/series |
+| **Data Film Statis** | ~68 entri film/series (7 per baris) |
 
 ---
 

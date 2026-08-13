@@ -2,7 +2,7 @@
 
 import "../dashboard/dashboard.css";
 import { useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import CardLandscape from "../../component/CardLandscape";
 import CardPortrait from "../../component/CardPortrait";
 
@@ -32,7 +32,7 @@ import nonAktiveSpeaker from "../../assets/svg-global/speaker-nonaktive.svg";
 import IconPanahKanan from "../../assets/svg-global/panah-kanan-carousel.svg";
 import IconPanahKiri from "../../assets/svg-global/panah-kiri-carousel.svg";
 
-// Reusable slider sub-component with infinite scroll effect
+// Reusable slider sub-component (tanpa infinite scroll duplikat)
 function SectionSlider({
   title,
   data,
@@ -43,46 +43,30 @@ function SectionSlider({
   onToggleWatchlist,
 }) {
   const sliderRef = useRef(null);
+  const [showLeftArrow, setShowLeftArrow] = useState(false);
+  const [showRightArrow, setShowRightArrow] = useState(true);
 
 
   if (!data || data.length === 0) return null;
 
-  // Triple data array for infinite scroll effect
-  const tripledData = [...data, ...data, ...data];
-
+  // Cek posisi scroll untuk hide/show panah
+  const handleScroll = () => {
+    if (!sliderRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
+    setShowLeftArrow(scrollLeft > 0);
+    // Toleransi 5px untuk browser decimal rounding
+    setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 5);
+  };
 
   const geserKiri = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth } = sliderRef.current;
-    const oneSetWidth = scrollWidth / 3;
-
-    if (scrollLeft <= 50) {
-      sliderRef.current.style.scrollBehavior = "auto";
-      sliderRef.current.scrollLeft = scrollLeft + oneSetWidth;
-      setTimeout(() => {
-        sliderRef.current.style.scrollBehavior = "smooth";
-        sliderRef.current.scrollLeft -= 500;
-      }, 20);
-    } else {
+    if (sliderRef.current) {
       sliderRef.current.style.scrollBehavior = "smooth";
       sliderRef.current.scrollLeft -= 500;
     }
   };
 
-
   const geserKanan = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = sliderRef.current;
-    const oneSetWidth = scrollWidth / 3;
-
-    if (scrollLeft + clientWidth >= scrollWidth - 50) {
-      sliderRef.current.style.scrollBehavior = "auto";
-      sliderRef.current.scrollLeft = scrollLeft - oneSetWidth;
-      setTimeout(() => {
-        sliderRef.current.style.scrollBehavior = "smooth";
-        sliderRef.current.scrollLeft += 500;
-      }, 20);
-    } else {
+    if (sliderRef.current) {
       sliderRef.current.style.scrollBehavior = "smooth";
       sliderRef.current.scrollLeft += 500;
     }
@@ -103,10 +87,16 @@ function SectionSlider({
         {title}
       </h3>
       <div style={{ position: "relative", width: "100%" }}>
+
         <button
           className="panah-slider panah-kiri"
           onClick={geserKiri}
-          style={{ zIndex: 99 }}
+          style={{
+            zIndex: 99,
+            opacity: showLeftArrow ? 1 : 0,
+            pointerEvents: showLeftArrow ? "auto" : "none",
+            transition: "opacity 0.3s ease",
+          }}
         >
           <img src={IconPanahKiri} alt="Kiri" />
         </button>
@@ -114,10 +104,11 @@ function SectionSlider({
         <div
           ref={sliderRef}
           className="hilangkan-scrollbar"
+          onScroll={handleScroll}
           style={{
             display: "flex",
             gap: "16px",
-            overflowX: "hidden",
+            overflowX: "auto",
             scrollBehavior: "smooth",
             paddingTop: isLandscape ? "300px" : "150px",
             paddingBottom: isLandscape ? "300px" : "150px",
@@ -125,14 +116,14 @@ function SectionSlider({
             marginBottom: isLandscape ? "-260px" : "-150px",
           }}
         >
-          {tripledData.map((film, index) => (
+          {data.map((film, index) => (
             <div
               key={`${film.id || film.judul}-${index}`}
               style={{ flex: "0 0 auto" }}
             >
               {isLandscape ? (
                 <CardLandscape
-                  gambar={film.gambar}
+                  gambar={film.gambarLandscape || film.gambar}
                   judul={film.judul}
                   rating={film.rating}
                   genre={film.genre}
@@ -165,7 +156,12 @@ function SectionSlider({
         <button
           className="panah-slider panah-kanan"
           onClick={geserKanan}
-          style={{ zIndex: 99 }}
+          style={{
+            zIndex: 99,
+            opacity: showRightArrow ? 1 : 0,
+            pointerEvents: showRightArrow ? "auto" : "none",
+            transition: "opacity 0.3s ease",
+          }}
         >
           <img src={IconPanahKanan} alt="Kanan" />
         </button>
@@ -177,8 +173,19 @@ function SectionSlider({
 
 export default function Series() {
   const [isMuted, setIsMuted] = useState(false);
-  const [selectedGenre, setSelectedGenre] = useState("Semua");
   const navigate = useNavigate();
+
+  // Genre filter via URL search params
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedGenre = searchParams.get("genre") || "Semua";
+
+  const handleSelectGenre = (genre) => {
+    if (genre === "Semua") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ genre });
+    }
+  };
 
 
   const { toggleWatchlist, isInWatchlist } = useWatchlist();
@@ -237,7 +244,7 @@ export default function Series() {
 
         <GenreDropdown
           selectedGenre={selectedGenre}
-          onSelectGenre={setSelectedGenre}
+          onSelectGenre={handleSelectGenre}
         />
 
         <img src={topSeries} alt="top-film" className="top-film" />
@@ -259,7 +266,7 @@ export default function Series() {
                     judul: "Happiness",
                     gambar: topSeries,
                     rating: "4.6",
-                    genre: "Thriller",
+                    genre: ["Thriller", "Horor", "Drama"],
                   })
                 }
               >

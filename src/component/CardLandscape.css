@@ -31,17 +31,25 @@
 }
 
 
-.epesode-baru {
+/* Badge Wrapper — prevents label overlap */
+.badge-wrapper-landscape {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 5;
+}
+
+.epesode-baru {
   background-color: rgba(26, 54, 115, 1);
   color: white;
   padding: 5px 10px;
   font-size: 14px;
   font-weight: 500;
   border-radius: 20px;
-  z-index: 5;
+  width: fit-content;
 }
 
 .top10 {
@@ -100,6 +108,7 @@
   top: 50%;
   left: 50%;
   width: 100%;
+  max-width: calc(100vw - 20px);
   height: fit-content;
   background-color: #181a1c;
   border-radius: 18px;
@@ -231,27 +240,25 @@
 }
 
 .label-premium-landscape {
-  position: absolute;
-  top: 16px;
-  left: 16px;
   background-color: rgba(183, 162, 7, 1);
   color: rgba(255, 255, 255, 1);
   font-size: 11px;
   font-weight: bold;
   padding: 5px 10px;
-  border-radius: 4px;
-  z-index: 2;
+  border-radius: 24px;
+  width: fit-content;
 }
+
 
 
 @keyframes smoothPopup {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.9);
+    scale: 0.9;
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.15);
+    scale: 1.15;
   }
 }
 
@@ -302,11 +309,15 @@
     height: 159px;
   }
 
+  .badge-wrapper-landscape {
+    top: 8px;
+    left: 8px;
+    gap: 4px;
+  }
+
   .epesode-baru {
     font-size: 11px;
     padding: 3px 8px;
-    top: 10px;
-    left: 10px;
   }
 
   .top10 {
@@ -331,8 +342,6 @@
   .label-premium-landscape {
     font-size: 9px;
     padding: 3px 7px;
-    top: 10px;
-    left: 10px;
   }
 
   .popup-gambar-landscape {

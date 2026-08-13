@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./DetailSeries.css";
+import { getLandscapeImage } from "../utils/getImageMapping";
 
 
 import speakerAtive from "../assets/svg-global/speaker-aktive.svg";
@@ -74,6 +75,9 @@ export default function DetailSeries({
 
   if (!isOpen) return null;
 
+  // Cari gambar landscape via helper — fallback ke gambar portrait asli
+  const heroImage = getLandscapeImage(filmData?.judul) || filmData?.gambar || fotoFilm;
+
 
   const handlePlaySeries = () => {
     onClose();
@@ -94,7 +98,7 @@ export default function DetailSeries({
         <div className="modal-hero">
 
           <img
-            src={filmData?.gambar || fotoFilm}
+            src={heroImage}
             alt={filmData?.judul || "Ted Lasso"}
             className="hero-image"
           />
@@ -179,7 +183,7 @@ export default function DetailSeries({
               <div className="info-row">
                 <span className="info-label">Genre</span>
                 <span className="info-value">
-                  : {filmData?.genre || "Komedi, Drama, Olahraga"}
+                  : {Array.isArray(filmData?.genre) ? filmData.genre.join(' • ') : (filmData?.genre || "Komedi, Drama, Olahraga")}
                 </span>
               </div>
               <div className="info-row">

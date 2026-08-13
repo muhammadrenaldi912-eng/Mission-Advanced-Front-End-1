@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import "./DetailFilm.css";
+import { getLandscapeImage } from "../utils/getImageMapping";
 
 
 import speakerAtive from "../assets/svg-global/speaker-aktive.svg";
@@ -23,6 +24,9 @@ function DetailFilm({
 
   if (!isOpen) return null;
 
+  // Cari gambar landscape via helper — fallback ke gambar portrait asli
+  const heroImage = getLandscapeImage(filmData?.judul) || filmData?.gambar || galaxyVol;
+
   const handleContentClick = (e) => {
     e.stopPropagation();
   };
@@ -42,7 +46,7 @@ function DetailFilm({
 
         <div className="modal-hero">
           <img
-            src={filmData?.gambar || galaxyVol}
+            src={heroImage}
             alt={filmData?.judul || "hero-banner"}
             className="hero-image"
           />
@@ -131,7 +135,7 @@ function DetailFilm({
               <div className="info-row">
                 <span className="info-label">Genre</span>
                 <span className="info-value">
-                  : {filmData?.genre || "Aksi, Petualangan, Komedi"}
+                  : {Array.isArray(filmData?.genre) ? filmData.genre.join(' • ') : (filmData?.genre || "Aksi, Petualangan, Komedi")}
                 </span>
               </div>
               <div className="info-row">
